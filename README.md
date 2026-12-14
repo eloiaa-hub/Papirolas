@@ -2,6 +2,11 @@
 
 Programa para **aprender papiroflexia y doblar figuras**, pensado para usarlo en clase. Funciona sin conexión: basta con abrir `index.html` en Chrome, Edge o Firefox.
 
+## Manual
+
+- [Manual en HTML](manual/manual.html)
+- [Manual en PDF](manual/manual.pdf)
+
 ## Qué incluye
 
 - **Aprender**: qué es la papiroflexia, el papel y consejos, los símbolos de los diagramas (valle, monte, marcar, dar la vuelta, girar, cortar), pliegues básicos animados (valle, monte, marcar y desdoblar, escalonado, invertido interior y exterior, dar la vuelta), otros pliegues, bases tradicionales y matemáticas con papel.
@@ -19,6 +24,7 @@ css/estilos.css   Estilos
 js/motor.js       Motor de plegado plano: caras, capas, simetrías y operaciones
 js/figuras.js     Figuras y demostraciones (datos)
 js/app.js         Dibujo SVG, visor, Aprender y Taller libre
+manual/           Manual de uso (HTML y PDF) con capturas
 ```
 
 Son scripts normales (sin módulos ni servidor), así que funciona con doble clic.
