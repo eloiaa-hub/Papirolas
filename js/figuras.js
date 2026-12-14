@@ -112,6 +112,43 @@ const MODELOS=[
  {t:'Haz lo mismo con la esquina derecha, simétrica.',ops:[{f:'valle',onto:s=>{const O=s.p(.5,.5),E=ejes(O,s.p(0,0));return [s.p(1,0),at(O,E,.342,.94)];}}]}
  ],fin:'¡Ya tienes la flor! Pégala en un palito o haz un tallo con otro papel verde.'},
 
+{id:'pez',nombre:'Pez',grupo:'Figuras fáciles',nivel:2,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',
+ desc:'Un pez con la cola abierta. Se parece mucho al gato: ¡fíjate en las diferencias!',
+ pasos:[
+ {t:'Cara blanca arriba y el papel en rombo. Sube la esquina de abajo hasta la de arriba.',ops:[{f:'valle',onto:s=>[s.p(1,1),s.p(0,0)]}]},
+ {t:'Lleva las esquinas izquierda y derecha hasta la punta de arriba.',ops:[{f:'valle',onto:s=>[s.p(0,1),s.p(0,0)]},{f:'valle',onto:s=>[s.p(1,0),s.p(0,0)]}]},
+ {t:'Abre hacia fuera las puntas de las dos solapas: serán las aletas de la cola.',ops:[
+  {f:'valle',linea:s=>{const O=s.p(.5,.5),T=s.p(0,0);return [lerp(O,T,.5),lerp(s.p(0,.5),T,.62)];},mover:s=>s.p(0,1),sel:(x,y)=>x<.5&&y>.5},
+  {f:'valle',linea:s=>{const O=s.p(.5,.5),T=s.p(0,0);return [lerp(O,T,.5),lerp(s.p(.5,0),T,.62)];},mover:s=>s.p(1,0),sel:(x,y)=>x>.5&&y<.5}]},
+ {t:'Gira el modelo para que la cola quede a la derecha.',ops:[{f:'rotar',ang:90}]},
+ {t:'Dobla hacia atrás la punta de la cabeza para que quede chata.',ops:[{f:'monte',linea:s=>{const O=s.p(.5,.5),T=s.p(0,0),Q=lerp(O,T,.07),d=nrm(sub(T,O));return [Q,add(Q,[-d[1],d[0]])];},mover:s=>s.p(.5,.5)}]}
+ ],fin:'Dibuja el ojo y, si quieres, unas escamas. ¡Glu, glu!',
+ deco:s=>{const C=mid(s.p(0,.5),s.p(.5,0)),T=s.p(0,0),E=ejes(C,T);return [{t:'c',p:at(C,E,-.12,-.55),r:.05*E.a,f:'#222'}];}},
+
+{id:'velero',nombre:'Velero',grupo:'Figuras fáciles',nivel:1,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',
+ desc:'Un barco de vela en tres pliegues.',
+ pasos:[
+ {t:'Cara blanca arriba y el papel en rombo. Sube la esquina de abajo hasta la de arriba: será la vela.',ops:[{f:'valle',onto:s=>[s.p(1,1),s.p(0,0)]}]},
+ {t:'Sube una tira de abajo (todas las capas) para hacer el casco.',ops:[{f:'valle',linea:s=>horiz(lerp(s.p(.5,.5),s.p(0,0),.3)),mover:s=>s.p(.5,.5)}]},
+ {t:'Dobla hacia atrás la parte derecha de la vela para que quede más fina.',ops:[{f:'monte',linea:s=>{const T=s.p(0,0),O=s.p(.5,.5),a=dist(O,T),X=add(T,[a*.12,0]);return [X,add(X,[0,1])];},mover:s=>add(s.p(0,0),[.3,.2]),sel:(x,y)=>Math.abs(x+y-1)>.3}]}
+ ],fin:'¡A navegar! Si lo haces con papel de colores puedes montar una flota.'},
+
+{id:'cisne',nombre:'Cisne',grupo:'Figuras fáciles',nivel:3,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',
+ desc:'Sale de la base cometa. Tiene pliegues invertidos para el cuello.',
+ pasos:[
+ {t:'Cara blanca arriba y en rombo. Marca la diagonal vertical (izquierda sobre derecha y desdobla).',ops:[{f:'marcar',onto:s=>[s.p(0,1),s.p(1,0)]}]},
+ {t:'Lleva los bordes de arriba a la línea central (base cometa).',ops:[
+  {f:'valle',onto:s=>[s.p(0,1),lerp(s.p(0,0),s.p(1,1),1/R2)]},{f:'valle',onto:s=>[s.p(1,0),lerp(s.p(0,0),s.p(1,1),1/R2)]}]},
+ {t:'Da la vuelta.',ops:[{f:'girar'}]},
+ {t:'Vuelve a llevar los bordes largos hasta la línea central: la punta de arriba queda muy fina.',ops:[
+  {f:'valle',onto:s=>[s.p(.4142,1),lerp(s.p(0,0),s.p(1,1),.7654)]},{f:'valle',onto:s=>[s.p(1,.4142),lerp(s.p(0,0),s.p(1,1),.7654)]}]},
+ {t:'Baja la punta fina hasta la punta ancha de abajo.',ops:[{f:'valle',onto:s=>[s.p(0,0),s.p(1,1)]}]},
+ {t:'Vuelve a subir un trocito de la punta: será la cabeza.',ops:[{f:'valle',linea:s=>horiz(lerp(s.p(1,1),s.p(.5,.5),.3)),mover:s=>s.p(0,0),sel:(x,y)=>x+y<1}]},
+ {t:'Dobla el modelo por la mitad hacia atrás (monte), por la línea central.',ops:[{f:'monte',linea:s=>[s.p(.5,.5),s.p(1,1)],mover:s=>add(s.p(.5,.5),[-.05,.05])}]},
+ {t:'Gira el modelo para que el doblez central quede abajo.',ops:[{f:'rotar',ang:-90}]},
+ {t:'Levanta el cuello con un pliegue invertido exterior: el cuello gira hacia arriba.',ops:[{f:'exterior',linea:s=>{const M=lerp(s.p(.5,.5),s.p(1,1),.1);return [M,add(M,[.7,-.7])];},mover:s=>s.p(1,1),sel:(x,y)=>x+y<1}]}
+ ],fin:'Abre un poco la base para que se sostenga de pie. ¡Un cisne elegante!'},
+
 {id:'corazon',nombre:'Corazón',grupo:'Figuras fáciles',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
  desc:'Perfecto para regalar con un mensaje escrito por detrás.',
  pasos:[
@@ -129,6 +166,75 @@ const MODELOS=[
   {f:'valle',linea:s=>[[.805,.125],[.875,.195]],mover:s=>[.875,.125],selCur:(x,y)=>x>.51}]}
  ],fin:'¡Listo! Puedes escribir un mensaje en la parte de atrás.'}
 ];
+
+/* ---------- Pliegues 3D: base preliminar, base pájaro y grulla ----------
+   Los pliegues aplastado y pétalo se calculan como pliegues «compuestos»: cada zona del papel se refleja por su línea,
+   las capas se ordenan como en el papel real y la animación es una transición entre los dos estados. */
+const QD=(x,y)=>(y<.5?'T':'B')+(x<.5?'L':'R');
+/* Geometría de la base preliminar: C arriba (centro del papel), K abajo (las cuatro esquinas), unidades = media diagonal */
+function G(s){const C=s.p(.5,.5),d=.5/R2,O=add(C,[0,d]);return {C,O,d,P:(x,y)=>add(O,[x*d,-y*d])};}
+const tieneTag=(f,t)=>!!(f.tag&&f.tag.includes(t));
+const PL=[-(2-R2),R2-1],PR=[2-R2,R2-1];
+function pasosPreliminar(){return [
+ {t:'Cara blanca hacia arriba. Marca las dos medianas con pliegues valle (dobla por la mitad en los dos sentidos y desdobla).',ops:[
+  {f:'marcar',linea:s=>[[0,.5],[1,.5]],mover:s=>[.5,.1]},{f:'marcar',linea:s=>[[.5,0],[.5,1]],mover:s=>[.1,.5]}]},
+ {t:'Da la vuelta (cara de color arriba).',ops:[{f:'girar'}]},
+ {t:'Marca las dos diagonales con pliegues valle (dobla y desdobla).',ops:[
+  {f:'marcar',linea:s=>[s.p(0,0),s.p(1,1)],mover:s=>s.p(1,0)},{f:'marcar',linea:s=>[s.p(1,0),s.p(0,1)],mover:s=>s.p(0,0)}]},
+ {t:'Da la vuelta otra vez (cara blanca arriba): las medianas se ven como valles y las diagonales como montes.',ops:[{f:'girar'}]},
+ {t:'Recoge el papel: empuja el centro hacia abajo y junta las cuatro esquinas abajo. Las diagonales se doblan hacia dentro y las medianas quedan en los bordes. Aplasta: es la base preliminar (cuadrada).',
+  tip:'Si cuesta, dobla primero por una diagonal (triángulo) y aplasta cada mitad del triángulo hasta formar un cuadrado.',ops:[{f:'compuesto',
+  subs:[{f:'valle',onto:s=>[s.p(.5,0),s.p(.5,1)]},{f:'valle',linea:s=>[[.5,0],[.5,1]],mover:s=>[.9,.9]},{f:'rotar',ang:-45},
+   {f:'partir',linea:s=>{const g=G(s);return [g.C,g.P(0,-1)];}},
+   {f:'ordenar',z:(x,y,cx,cy)=>{const q=QD(x,y),izq=cx<.25;return izq?{BR:4,TR:3,BL:2,TL:1}[q]:{BR:4,BL:3,TR:2,TL:1}[q];}}],
+  lineas:s=>[['valle',[.5,0],[.5,.5]],['valle',[.5,.5],[.5,1]],['monte',[0,0],[.5,.5]],['monte',[.5,.5],[1,1]],['monte',[1,0],[.5,.5]],['monte',[.5,.5],[0,1]]].map(l=>[l[0],s.p(...l[1]),s.p(...l[2])]),
+  flechas:s=>[[s.p(0,0),mid(s.p(.5,.5),s.p(1,1))],[s.p(1,0),mid(s.p(.5,.5),s.p(1,1))]]}]}];}
+/* Pliegue pétalo de la capa de delante. q: cuadrante de delante; qi/qd: capa compañera a la izquierda/derecha; sufijo para las etiquetas */
+function pasosPetalo(q,qi,qd,suf,detras){const E=suf;return [
+ {t:`Lleva los bordes de abajo de la capa de delante hasta la línea central y desdobla. Baja también la punta de arriba por encima, marca y desdobla.${detras?' (Igual que por el otro lado.)':''}`,ops:[
+  {f:'marcar',linea:s=>{const g=G(s);return [g.P(0,-1),g.P(...PL)];},mover:s=>G(s).P(-.9,0),sel:(x,y)=>[q,qi].includes(QD(x,y))},
+  {f:'marcar',linea:s=>{const g=G(s);return [g.P(0,-1),g.P(...PR)];},mover:s=>G(s).P(.9,0),sel:(x,y)=>[q,qd].includes(QD(x,y))},
+  {f:'marcar',linea:s=>{const g=G(s);return [g.P(...PL),g.P(...PR)];},mover:s=>G(s).P(0,.9),sel:(x,y)=>QD(x,y)===q}]},
+ {t:'Pliegue pétalo: levanta la punta de abajo de la capa de delante por la marca horizontal y llévala hacia arriba; los lados se meten hacia el centro por las marcas. Aplasta.',
+  tip:'Sujeta la parte de arriba con un dedo mientras levantas la punta. Los bordes tienen que quedar juntos en el centro.',ops:[{f:'compuesto',
+  subs:[{f:'valle',linea:s=>{const g=G(s);return [g.P(...PL),g.P(...PR)];},mover:s=>G(s).P(0,-.6),sel:(x,y)=>QD(x,y)===q,tag:'petalo'+E,
+    lim:s=>{const g=G(s),K=g.P(0,-1);return [[K,g.P(...PL),g.O],[K,g.P(...PR),g.O]];}},
+   {f:'valle',linea:s=>{const g=G(s);return [g.P(0,-1),g.P(...PL)];},mover:s=>G(s).P(-.9,0),sel:(x,y,f)=>[q,qi].includes(QD(x,y))&&!tieneTag(f,'petalo'+E),tag:'patI'+E,
+    lim:s=>{const g=G(s);return [[g.P(...PL),g.P(...PR),g.P(0,-1)]];}},
+   {f:'valle',linea:s=>{const g=G(s);return [g.P(0,-1),g.P(...PR)];},mover:s=>G(s).P(.9,0),sel:(x,y,f)=>[q,qd].includes(QD(x,y))&&!tieneTag(f,'petalo'+E),tag:'patD'+E,
+    lim:s=>{const g=G(s);return [[g.P(...PL),g.P(...PR),g.P(0,-1)]];}}],
+  lineas:s=>{const g=G(s),K=g.P(0,-1);return [['valle',g.P(...PL),g.P(...PR)],['monte',K,g.P(...PL)],['monte',K,g.P(...PR)]];},
+  flechas:s=>{const g=G(s);return [[g.P(0,-.95),g.P(0,1.75)],[g.P(-.95,.02),g.P(-.12,.3)],[g.P(.95,.02),g.P(.12,.3)]];}}]}];}
+function pasosPajaro(){return pasosPreliminar().concat(pasosPetalo('BR','TR','BL','D',false),[{t:'Da la vuelta.',ops:[{f:'girar'}]}],pasosPetalo('TL','TR','BL','T',true));}
+/* Estrechar las patas: lleva el borde exterior de la solapa de delante a la línea central */
+function estrechar(tagI,tagD){const bis=(g,pt)=>{const K=g.P(0,-1),A=g.P(0,R2-1);return add(K,nrm(add(nrm(sub(g.P(...pt),K)),nrm(sub(A,K)))));};
+ return [{f:'valle',linea:s=>{const g=G(s);return [g.P(0,-1),bis(g,PL)];},mover:s=>lerp(G(s).P(...PL),G(s).P(0,-1),.15),sel:(x,y,f)=>tieneTag(f,tagI),
+   lim:s=>{const g=G(s);return [[g.P(...PL),g.P(...PR),g.P(0,-1)]];}},
+  {f:'valle',linea:s=>{const g=G(s);return [g.P(0,-1),bis(g,PR)];},mover:s=>lerp(G(s).P(...PR),G(s).P(0,-1),.15),sel:(x,y,f)=>tieneTag(f,tagD),
+   lim:s=>{const g=G(s);return [[g.P(...PL),g.P(...PR),g.P(0,-1)]];}}];}
+function pata(lado,tag){/* pliegue invertido interior de una pata (lado -1 izquierda, +1 derecha) */
+ const lin=s=>{const g=G(s),Q=g.P(0,.25),down=[0,1],tgt=nrm([lado*.42*1,-.9]);return [Q,add(Q,nrm(add(down,tgt)))];};
+ return {f:'interior',linea:lin,mover:s=>add(G(s).P(0,-1),[lado*.004,0]),tag,
+  lim:s=>{const g=G(s);return [[g.C,g.P(0,-1),g.P(lado,0)]];}};}
+const GRULLA=pasosPajaro().concat([
+ {t:'Estrecha las patas: lleva los bordes exteriores de la parte de abajo (capa de delante) hasta la línea central.',ops:estrechar('patID','patDD')},
+ {t:'Da la vuelta.',ops:[{f:'girar'}]},
+ {t:'Estrecha también las patas por este lado.',ops:estrechar('patIT','patDT')},
+ {t:'Haz un pliegue invertido interior con cada pata: súbelas entre las capas, una hacia cada lado. Serán el cuello y la cola.',ops:[pata(-1,'cuello'),pata(1,'cola')]},
+ {t:'Haz otro pliegue invertido interior en la punta del cuello para formar la cabeza.',ops:[{f:'interior',
+  linea:s=>{const g=G(s),Q=g.P(0,.25),dir=nrm(add([0,1],nrm([-.42,-.9]))),T1=reflP(Q,dir,g.P(0,-1)),Hh=lerp(T1,Q,.2),nd=nrm(sub(T1,Hh)),hd=nrm([-.95,.3]);return [Hh,add(Hh,nrm(add(nd,hd)))];},
+  mover:s=>{const g=G(s),Q=g.P(0,.25),dir=nrm(add([0,1],nrm([-.42,-.9])));return reflP(Q,dir,g.P(0,-1));},sel:(x,y,f)=>tieneTag(f,'cuello')}]},
+ {t:'Baja las alas: la de delante hacia delante y la de detrás hacia atrás, por la línea horizontal.',ops:[
+  {f:'valle',linea:s=>{const g=G(s);return [g.P(...PL),g.P(...PR)];},mover:s=>G(s).P(0,1.6),sel:(x,y,f)=>tieneTag(f,'petaloT')},
+  {f:'monte',linea:s=>{const g=G(s);return [g.P(...PL),g.P(...PR)];},mover:s=>G(s).P(0,1.6),sel:(x,y,f)=>tieneTag(f,'petaloD')}]}
+]);
+MODELOS.push(
+ {id:'preliminar',nombre:'Base preliminar',grupo:'Bases',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',desc:'Base de la grulla, la rana y el lirio. Se recoge con las marcas.',pasos:pasosPreliminar(),
+  fin:'Esta es la base preliminar (o base cuadrada): las esquinas sueltas abajo y el centro del papel arriba.'},
+ {id:'pajaro',nombre:'Base pájaro',grupo:'Bases',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',desc:'Base preliminar + dos pliegues pétalo.',pasos:pasosPajaro(),
+  fin:'Esta es la base pájaro. De ella salen la grulla, el pájaro que bate las alas y muchas más figuras.'},
+ {id:'grulla',nombre:'Grulla',grupo:'Figuras avanzadas',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',desc:'La figura más famosa del origami, símbolo de paz y buena suerte.',pasos:GRULLA,
+  fin:'Separa un poco las alas y sopla por el agujero de abajo para inflar el cuerpo. Dice la leyenda que quien dobla mil grullas puede pedir un deseo.'});
 
 /* Demostraciones de pliegues para «Aprender» */
 const DEMOS=[
