@@ -16,11 +16,16 @@ Programa para **aprender papiroflexia y doblar figuras**, pensado para usarlo en
   - Bases: *Base preliminar, Base pájaro* (con pliegues aplastado y pétalo)
   - Figuras fáciles: *Vaso, Sombrero, Avión dardo, Comecocos, Cara de perro, Cara de gato, Tulipán, Pez, Velero, Cisne, Corazón*
   - Clásicas: *Casa, Pajarita, Barco*
-  - Figuras avanzadas: *Grulla, Pájaro que bate las alas*
+  - Bases: *Base rana*
+  - Figuras avanzadas: *Grulla, Pájaro que bate las alas, Lirio, Rana*
   - Modulares y 3D: *Molinillo, Caja masu, Estrella ninja*
 - **Vista 3D** (capas separadas o figura abierta), **modo clase** para la pizarra digital y **lectura en voz alta** de los pasos.
 - **Imprimir / exportar**: diagrama, fichas para el alumno (escribir o dibujar los pasos), hoja con las líneas del modelo para recortar y doblar, y patrón de pliegues en **SVG** o **DXF** para la láser o la CNC.
 - **Taller libre**: un papel virtual (cuadrado, rombo, A4 o tira) que se dobla con el ratón, en modo «punto sobre punto» o «línea por 2 puntos». Hace pliegues valle, monte, marcar, invertido interior y exterior, y cortes, en todas las capas o solo en la de encima. Puntos de referencia de tercios, cuartos y cruces de marcas, adornos (ojos, nariz, líneas) y pantalla táctil. Cada pliegue queda apuntado como un paso que puedes explicar, reordenar o borrar, ver en el visor o en 3D, imprimir, exportar y guardar (`.papiro.json`).
+
+## Autores y enlaces
+
+Cada figura indica su diseño junto al título (todas las actuales son **tradicionales**; si se añade un diseño de autor, se pone `autor:'Nombre'` en su definición). La pestaña **🔗 Enlaces** reúne webs para seguir aprendiendo: Jo Nakashima, OrigamiArt.Us, Origami Resource Center, Origami.me, OrigamiUSA, British Origami Society, Gilad's Origami Page, Robert J. Lang, Origami Heaven (Unamuno), EMOZ (Zaragoza) y Web Japan Kids.
 
 ## Estructura
 

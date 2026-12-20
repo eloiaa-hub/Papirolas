@@ -42,7 +42,7 @@ async function playStep(){const m=V.m;if(V.busy)return;
 function pararAuto(){V.auto=false;$('#vAuto').textContent='⏵⏵ Todo seguido';}
 function anterior(){if(V.busy||V.k===0)return;pararAuto();V.k--;drawStep();}
 function loadModel(m){V.m=m;V.k=0;pararAuto();
- $('#vTitulo').textContent=m.def.nombre;$('#vNivel').textContent=m.def.nivel?'★'.repeat(m.def.nivel)+'☆'.repeat(3-m.def.nivel):'';
+ $('#vTitulo').textContent=m.def.nombre;$('#vAutor').textContent='Diseño: '+(m.def.autor||(m.def.id==='taller'?'tuyo':'tradicional'));$('#vNivel').textContent=m.def.nivel?'★'.repeat(m.def.nivel)+'☆'.repeat(3-m.def.nivel):'';
  $('#vDots').innerHTML=m.steps.map((s,i)=>`<i title="Paso ${i+1}"></i>`).join('')+'<i title="Resultado"></i>';
  $$('#vDots i').forEach((d,i)=>d.onclick=()=>{if(V.busy)return;pararAuto();V.k=i;drawStep();});
  $$('.mcard').forEach(c=>c.classList.toggle('on',c.dataset.id===m.def.id));drawStep();}

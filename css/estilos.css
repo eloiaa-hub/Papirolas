@@ -127,3 +127,10 @@ body.clase .lienzo{cursor:pointer}
 #print .hueco{height:52mm;border:1.5px dashed #aaa;border-radius:6px;display:flex;align-items:center;justify-content:center;text-align:center;color:#999;font-size:11px;padding:8px}
 #print .hoja{display:flex;justify-content:center;margin-top:6mm}
 #print .hoja svg{max-width:100%;height:auto}
+
+/* v3 */
+.autor{font-size:13px;color:var(--muted);background:#f1ece2;border-radius:6px;padding:2px 8px}
+a.enlace{display:block;text-decoration:none;color:inherit;transition:border-color .15s}
+a.enlace:hover{border-color:var(--acc2)}
+a.enlace small{display:block;color:var(--acc2);font-size:12px;margin-top:6px;word-break:break-all}
+.chip{display:inline-block;font-size:11px;background:#eaf3f3;color:#24585b;border-radius:6px;padding:1px 7px}

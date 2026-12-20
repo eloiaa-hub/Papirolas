@@ -27,6 +27,10 @@ const MALLAS={
   o.push(q([[-L,H,.01],[0,H,.12],[-b,0,.06]],[-1,0,0],'f'),q([[L,H,.01],[0,H,.12],[b,0,.06]],[1,0,0],'f'));
   o.push(q([[-L,H,-.01],[0,H,-.12],[-b,0,-.06]],[-1,0,0],'f'),q([[L,H,-.01],[0,H,-.12],[b,0,-.06]],[1,0,0],'f'));
   o.push(q([[-.22,H,0],[.22,H,0],[0,H+.42,0]],[0,0,1],'f'));return o;},
+ lirio(){const o=[];for(let k=0;k<4;k++){const a=k*Math.PI/2+Math.PI/4,c=Math.cos(a),sn=Math.sin(a),pc=Math.cos(a+Math.PI/2)*.07,ps=Math.sin(a+Math.PI/2)*.07;
+   const base=[0,0,0],p1=[pc,.35,ps],p2=[-pc,.35,-ps],t1=[c*.18+pc*.6,.6,sn*.18+ps*.6],t2=[c*.18-pc*.6,.6,sn*.18-ps*.6],tip=[c*.42,.62,sn*.42],tip2=[c*.5,.48,sn*.5];
+   o.push(q([base,p1,p2],[c,0,sn],'f'),q([p1,t1,tip,t2,p2],[c,.3,sn],'f'),q([tip,tip2,t1],[c,.6,sn],'f'));}
+  o.push(q([[0,0,0],[.012,-.55,0],[-.012,-.55,0]],[0,0,1],'f'));return o;},
  comecocos(){const o=[];for(const sx of [-1,1])for(const sz of [-1,1]){const cx=sx*.25,cz=sz*.25,a=[cx,.34,cz];
   const b=[[cx-.24,0,cz-.24],[cx+.24,0,cz-.24],[cx+.24,0,cz+.24],[cx-.24,0,cz+.24]];
   for(let i=0;i<4;i++){const p1=b[i],p2=b[(i+1)%4];const mx=(p1[0]+p2[0])/2-cx,mz=(p1[2]+p2[2])/2-cz;o.push(q([p1,p2,a],[mx,.5,mz],'f'));}}return o;}

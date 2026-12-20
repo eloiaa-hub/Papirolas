@@ -16,6 +16,7 @@
   <button data-tab="aprender" class="on">📘 Aprender</button>
   <button data-tab="figuras">🦢 Figuras paso a paso</button>
   <button data-tab="taller">✋ Taller libre</button>
+  <button data-tab="enlaces">🔗 Enlaces</button>
   <button data-tab="ayuda">❓ Ayuda</button>
  </nav>
  <div class="colores">
@@ -80,7 +81,7 @@
  <aside id="lista"></aside>
  <div class="visor">
   <div class="visorTop">
-   <h2 id="vTitulo"></h2><span id="vNivel" class="estrellas"></span>
+   <h2 id="vTitulo"></h2><span id="vNivel" class="estrellas"></span><span id="vAutor" class="autor"></span>
    <div class="sp"></div>
    <label><input type="checkbox" id="vZoom" checked> Zoom automático</label>
    <label><input type="checkbox" id="vMarcas" checked> Ver marcas</label>
@@ -185,6 +186,35 @@
  </div>
 </section>
 
+<section id="tab-enlaces" class="tab"><div class="doc">
+ <h2>Enlaces de interés</h2>
+ <p>Webs para seguir aprendiendo, encontrar diagramas y conocer a los autores. Se abren en una pestaña nueva y necesitan conexión a internet.</p>
+ <p class="nota"><b>Respeta a los autores.</b> Las figuras tradicionales son de todos, pero los diseños de autor pertenecen a su creador: cuando dobles uno, di de quién es («diseño de …») y no copies sus diagramas sin permiso. En Papirolas, cada figura indica su diseño junto al título.</p>
+ <h2>Las webs que propuso el profesor</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="https://jonakashima.com.br/category/diagrams/" target="_blank" rel="noopener"><h4>Jo Nakashima · Diagramas</h4><p>Diagramas de figuras diseñadas por Jo Nakashima: dragón oriental, libélula, mantis, araña, corazón fácil, flamenco… Desde nivel sencillo hasta complejo. Muchas tienen también vídeo en su canal.</p><span class="chip">Diseños de Jo Nakashima</span><small>jonakashima.com.br/category/diagrams/</small></a>
+  <a class="tarj enlace" href="https://origami-art.us/instructions/126-ladybug-in-flight" target="_blank" rel="noopener"><h4>OrigamiArt.Us · Mariquita en vuelo</h4><p>Mariquita con las alas abiertas, nivel avanzado, en diagrama PDF (papel bicolor de 30 × 30 cm). La web tiene muchas más instrucciones: animales, flores, modular, kusudama, kirigami…</p><span class="chip">Nivel avanzado</span><small>origami-art.us/instructions/126-ladybug-in-flight</small></a>
+ </div>
+ <h2>Diagramas y bases</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="https://origami-resource-center.com/" target="_blank" rel="noopener"><h4>Origami Resource Center</h4><p>Bases explicadas paso a paso (molino, pájaro, rana…), diagramas gratuitos y una lista de bases de datos de diagramas.</p><small>origami-resource-center.com/</small></a>
+  <a class="tarj enlace" href="https://origami.me/" target="_blank" rel="noopener"><h4>Origami.me</h4><p>Instrucciones con fotos y diagramas de figuras tradicionales y de autor, incluida la pajarita, y una guía de los pliegues básicos.</p><small>origami.me/</small></a>
+  <a class="tarj enlace" href="https://origamiusa.org" target="_blank" rel="noopener"><h4>OrigamiUSA · Diagramas gratuitos</h4><p>La sociedad de origami de Estados Unidos: colección de diagramas en PDF gratuitos y su revista en línea.</p><small>origamiusa.org</small></a>
+  <a class="tarj enlace" href="https://britishorigami.org/" target="_blank" rel="noopener"><h4>British Origami Society</h4><p>La sociedad británica: sección para aprender con diagramas y vídeos sencillos gratuitos.</p><small>britishorigami.org/</small></a>
+ </div>
+ <h2>Para buscar figuras y autores</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="https://giladorigami.com" target="_blank" rel="noopener"><h4>Gilad's Origami Page</h4><p>Enorme base de datos de figuras, diseñadores y libros, con reseñas y fotos. Muy útil para saber quién diseñó cada figura y en qué libro está.</p><small>giladorigami.com</small></a>
+  <a class="tarj enlace" href="https://langorigami.com/" target="_blank" rel="noopener"><h4>Robert J. Lang</h4><p>Uno de los grandes maestros: arte, matemáticas y ciencia del origami, patrones de pliegues de sus obras. Sus diagramas están en sus libros.</p><span class="chip">Matemáticas y origami</span><small>langorigami.com/</small></a>
+ </div>
+ <h2>Historia, museos y para clase</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="http://www.origamiheaven.com/historyunamuno.htm" target="_blank" rel="noopener"><h4>Origami Heaven (David Mitchell) · Unamuno</h4><p>Historia de la papiroflexia: Miguel de Unamuno y las pajaritas, y muchos artículos sobre figuras tradicionales europeas.</p><small>www.origamiheaven.com/historyunamuno.htm</small></a>
+  <a class="tarj enlace" href="https://www.zaragoza.es/sede/portal/turismo/servicio/monumento/943" target="_blank" rel="noopener"><h4>EMOZ · Escuela Museo Origami de Zaragoza</h4><p>El primer museo de origami de Europa, en el Centro de Historias de Zaragoza. Exposiciones que cambian cada pocos meses y talleres.</p><span class="chip">Visita en España</span><small>www.zaragoza.es/sede/portal/turismo/servicio/monumento/943</small></a>
+  <a class="tarj enlace" href="https://web-japan.org/kidsweb/virtual/origami/exploring02m.html" target="_blank" rel="noopener"><h4>Web Japan Kids · Origami</h4><p>Mariposa, velero y molinillo tradicionales japoneses con los símbolos de los diagramas explicados. Muy sencillo para empezar.</p><span class="chip">Para los más pequeños</span><small>web-japan.org/kidsweb/virtual/origami/exploring02m.html</small></a>
+ </div>
+</div></section>
+
 <!-- ================= AYUDA ================= -->
 <section id="tab-ayuda" class="tab"><div class="doc">
  <h2>Cómo usar el programa</h2>
@@ -197,7 +227,7 @@
   <li><b>⏵⏵ Todo seguido</b> reproduce la figura entera. Con <b>Velocidad</b> la haces más lenta o más rápida.</li>
   <li>Las barritas de abajo te llevan a cualquier paso.</li>
   <li><b>🖨 Imprimir / exportar</b>: diagrama completo, <b>fichas para el alumno</b> (escribir la explicación o dibujar los pasos), <b>hoja con las líneas</b> del modelo para recortar y doblar, y el <b>patrón de pliegues</b> en SVG o DXF (capas VALLE, MONTE, CORTE y BORDE) para marcarlo con la láser. En el diálogo de impresión puedes elegir «Guardar como PDF».</li>
-  <li><b>🧊 Ver en 3D</b>: la figura con las capas separadas, o abierta (vaso, avión, sombrero, comecocos, barco y caja masu). Arrastra para girar y usa la rueda para acercar.</li>
+  <li><b>🧊 Ver en 3D</b>: la figura con las capas separadas, o abierta (vaso, avión, sombrero, comecocos, barco, caja masu y lirio). Arrastra para girar y usa la rueda para acercar.</li>
   <li><b>🖥 Modo clase</b>: pantalla completa con letra grande para la pizarra digital o el proyector. Tocar el dibujo o pulsar el mando de presentaciones avanza un paso.</li>
   <li><b>🔈 Leer en voz alta</b>: el programa lee cada paso (usa las voces en español del sistema).</li>
   <li>En pantallas táctiles, desliza el dedo sobre el dibujo para pasar de paso.</li>

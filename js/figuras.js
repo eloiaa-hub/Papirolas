@@ -410,6 +410,85 @@ MODELOS.push({id:'pajaroalas',nombre:'Pájaro que bate las alas',grupo:'Figuras 
  desc:'Desde la base pájaro. Al tirar de la cola, las alas suben y bajan.',pasos:PAJARO_ALAS,
  fin:'Sujeta el pájaro por la base del cuello y tira suavemente de la cola: ¡las alas baten!'});
 
+/* ---------- Base rana: cuatro aplastados con su pétalo (lirio y rana) ----------
+   En unidades de la base preliminar (G): aplastar una solapa lleva su borde al eje; el pliegue sale del centro C
+   hacia S=(∓(2-√2), -(√2-1)). El pétalo del rombo resultante se dobla por la horizontal del centro (y=0) y su punta cae en C. */
+const SQ=[-(2-R2),-(R2-1)],QQ=[-(R2-1),0];
+const conTag=t=>(x,y,f)=>tieneTag(f,t);
+const algunSQ=f=>!!(f.tag&&f.tag.some(t=>/^sq\d$/.test(t)));
+function aplastarSolapa(lado,qf,qb,t,txt,tip){const S=s=>G(s).P(lado*-SQ[0],SQ[1]);
+ const ladoLim=s=>{const g=G(s);return [[g.C,g.P(0,-1),g.P(lado,0)]];};
+ return {t:txt,tip,ops:[{f:'compuesto',subs:[
+  {f:'etiquetar',tag:t,sel:(x,y,f)=>[qf,qb].includes(QD(x,y))&&!algunSQ(f),lim:ladoLim},
+  {f:'valle',linea:s=>[G(s).C,S(s)],mover:s=>G(s).P(lado*.9,0),sel:(x,y,f)=>tieneTag(f,t)&&QD(x,y)===qf,lim:ladoLim},
+  {f:'valle',linea:s=>[G(s).C,S(s)],mover:s=>G(s).P(lado*.9,0),sel:(x,y,f)=>tieneTag(f,t)&&QD(x,y)===qb,lim:ladoLim},
+  {f:'valle',linea:s=>[G(s).C,G(s).P(0,-1)],mover:s=>G(s).P(lado*.4,0),sel:(x,y,f)=>tieneTag(f,t)&&QD(x,y)===qb,lim:ladoLim}],
+  lineas:s=>{const g=G(s);return [['valle',g.C,S(s)],['valle',g.C,g.P(-lado*-SQ[0]*-1*-1,SQ[1])],['monte',g.C,g.P(lado,0)]];},
+  flechas:s=>{const g=G(s);return [[g.P(lado*.95,.05),g.P(lado*.08,-.3)]];}}]};}
+function petaloRombo(t,txt){const Ql=s=>G(s).P(...QQ),Qr=s=>G(s).P(-QQ[0],0),K=s=>G(s).P(0,-1),H=s=>[G(s).P(-1,0),G(s).P(1,0)];
+ return {t:txt,tip:'Igual que en la base pájaro, pero sobre el rombo estrecho: la punta de abajo sube hasta arriba del todo.',ops:[{f:'compuesto',subs:[
+  {f:'valle',linea:H,mover:s=>G(s).P(0,-.6),sel:conTag(t),tag:'pt'+t,lim:s=>[[K(s),Ql(s),G(s).P(0,-.5)],[K(s),Qr(s),G(s).P(0,-.5)]]},
+  {f:'valle',linea:s=>[K(s),Ql(s)],mover:s=>G(s).P(-.45,-.25),sel:(x,y,f)=>tieneTag(f,t)&&!tieneTag(f,'pt'+t),tag:'pi'+t,lim:s=>[[...H(s),K(s)]]},
+  {f:'valle',linea:s=>[K(s),Qr(s)],mover:s=>G(s).P(.45,-.25),sel:(x,y,f)=>tieneTag(f,t)&&!tieneTag(f,'pt'+t),tag:'pd'+t,lim:s=>[[...H(s),K(s)]]}],
+  lineas:s=>[['valle',...H(s)],['monte',K(s),Ql(s)],['monte',K(s),Qr(s)]],
+  flechas:s=>[[G(s).P(0,-.95),G(s).P(0,.92)]]}]};}
+function pasarPagina(t,haciaIzq,txt){/* pliegue «libro»: las capas de una solapa pasan de un lado al otro */
+ const lado=haciaIzq?1:-1;
+ return {t:txt,ops:[{f:'valle',linea:s=>[G(s).C,G(s).P(0,-1)],mover:s=>G(s).P(lado*.3,0),sel:conTag(t),lim:s=>{const g=G(s);return [[g.C,g.P(0,-1),g.P(lado,0)]];}}]};}
+function pasosBaseRana(){return pasosPreliminar().concat([
+ aplastarSolapa(-1,'BR','TR','sq1','Pliegue aplastado: levanta la solapa de la izquierda hasta que quede de pie, ábrela por dentro y aplástala para que su borde quede sobre la línea central.','Las dos mitades del rombo que se forma tienen que ser iguales.'),
+ petaloRombo('sq1','Haz un pliegue pétalo en el rombo: lleva sus bordes de abajo al centro levantando la punta de abajo hasta arriba.'),
+ pasarPagina('sq1',true,'Pasa la mitad derecha hacia la izquierda, como la página de un libro.'),
+ aplastarSolapa(1,'BR','BL','sq2','Aplasta igual la solapa de la derecha.'),
+ petaloRombo('sq2','Pliegue pétalo en este rombo.'),
+ {t:'Da la vuelta.',ops:[{f:'girar'}]},
+ aplastarSolapa(-1,'TL','TR','sq3','Aplasta la solapa de la izquierda.'),
+ petaloRombo('sq3','Pliegue pétalo.'),
+ pasarPagina('sq3',true,'Pasa la mitad derecha hacia la izquierda.'),
+ aplastarSolapa(1,'TL','BL','sq4','Aplasta la última solapa.'),
+ petaloRombo('sq4','Último pliegue pétalo. ¡Ya tienes la base rana!')]);}
+MODELOS.push({id:'baserana',nombre:'Base rana',grupo:'Bases',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
+ desc:'Base preliminar + cuatro aplastados + cuatro pétalos. Base del lirio y de la rana.',pasos:pasosBaseRana(),
+ fin:'Esta es la base rana: cuatro puntas arriba y cuatro abajo.'});
+
+/* Estrechar las cuatro caras de la base rana: los bordes de abajo (de K a Q) van a la línea central */
+const N11=[-Math.sin(Math.PI/16),Math.cos(Math.PI/16)];
+/* Marco tomado del contorno cuando el centro del papel se ha movido: arriba la línea de las esquinas (y=0) y abajo K (y=-1) */
+function Gbox(s){const b=stateBox(s.st),d=b.y1-b.y0,O=[(b.x0+b.x1)/2,b.y0];return {C:O,O,d,P:(x,y)=>add(O,[x*d,-y*d])};}
+function estrecharRana(txt,Gf0){let fijo=null;const Gf=Gf0?(s=>fijo||(fijo=Gf0(s))):G;const K=s=>Gf(s).P(0,-1),lin=(s,l)=>{const g=Gf(s);return [K(s),g.P(l*N11[0]*1.6,-1+N11[1]*1.6)];};
+ const H=s=>[Gf(s).P(-1,0),Gf(s).P(1,0)];
+ return {t:txt,tip:'En el papel se hace cara por cara: estrecha, pasa página, estrecha... hasta las cuatro.',ops:[
+  {f:'valle',linea:s=>lin(s,1),mover:s=>Gf(s).P(-.3,-.3),lim:s=>[[...H(s),K(s)]],tag:'ni'},
+  {f:'valle',linea:s=>lin(s,-1),mover:s=>Gf(s).P(.3,-.3),lim:s=>[[...H(s),K(s)]],tag:'nd'}]};}
+const esPetalo=(...ts)=>(x,y,f)=>ts.some(t=>tieneTag(f,'pt'+t));
+MODELOS.push(
+ {id:'lirio',nombre:'Lirio',grupo:'Figuras avanzadas',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
+  desc:'Flor tradicional que sale de la base rana. Ideal para hacer ramos.',
+  pasos:pasosBaseRana().concat([
+   {t:'Baja las solapas de arriba: las de delante hacia delante y las de detrás hacia atrás, por la línea de las esquinas.',tip:'En el papel: baja la de delante, pasa página y baja la siguiente; da la vuelta y repite.',ops:[
+    {f:'valle',linea:s=>[G(s).P(-1,0),G(s).P(1,0)],mover:s=>G(s).P(0,.7),sel:(x,y,f)=>tieneTag(f,'sq3')||tieneTag(f,'sq4')},
+    {f:'monte',linea:s=>[G(s).P(-1,0),G(s).P(1,0)],mover:s=>G(s).P(0,.7),sel:(x,y,f)=>tieneTag(f,'sq1')||tieneTag(f,'sq2')}]},
+   estrecharRana('Estrecha las cuatro caras: lleva los bordes de cada cara hasta la línea central. Quedan cuatro pétalos largos y finos.',Gbox),
+   {t:'Da la vuelta al modelo de arriba abajo: los pétalos quedan arriba.',ops:[{f:'rotar',ang:180}]}]),
+  fin:'Separa los cuatro pétalos y enróllalos hacia fuera con un lápiz para que se curven. Míralo en «Ver en 3D». ¡Lirio terminado! Con un tallo de alambre o un palito tienes una flor de verdad.'},
+ {id:'rana',nombre:'Rana',grupo:'Figuras avanzadas',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
+  desc:'La rana tradicional, desde la base rana: cuatro patas y cuerpo que se infla.',
+  pasos:pasosBaseRana().concat([
+   estrecharRana('Estrecha las cuatro caras: lleva los bordes de abajo de cada cara hasta la línea central.'),
+   {t:'Patas traseras: haz un pliegue invertido interior con cada punta de abajo, hacia los lados.',ops:[-1,1].map(l=>({f:'interior',
+    linea:s=>{const Q=G(s).P(0,-.35),tgt=nrm([l*.85,-.53]);return [Q,add(Q,nrm(add([0,1],tgt)))];},mover:s=>add(G(s).P(0,-1),[l*.004,0]),tag:l<0?'pti':'ptd',
+    lim:s=>{const g=G(s);return [[g.C,g.P(0,-1),g.P(l,0)]];}}))},
+   {t:'Pies traseros: otro pliegue invertido en la punta de cada pata, hacia abajo.',ops:[-1,1].map(l=>({f:'interior',
+    linea:s=>{const g=G(s),Q=g.P(0,-.35),dir=nrm(add([0,1],nrm([l*.85,-.53]))),T1=reflP(Q,dir,g.P(0,-1)),Hh=lerp(T1,Q,.25),nd=nrm(sub(T1,Hh)),hd=[0,1];return [Hh,add(Hh,nrm(add(nd,hd)))];},
+    mover:s=>{const g=G(s),Q=g.P(0,-.35),dir=nrm(add([0,1],nrm([l*.85,-.53])));return reflP(Q,dir,g.P(0,-1));},sel:(x,y,f)=>tieneTag(f,l<0?'pti':'ptd')}))},
+   {t:'Patas delanteras: abre hacia los lados los dos pétalos de delante, en diagonal.',ops:[
+    {f:'valle',linea:s=>{const g=G(s),O=g.P(0,0);return [O,add(O,nrm([-.45,-1]))];},mover:s=>G(s).P(0,.8),sel:esPetalo('sq4')},
+    {f:'valle',linea:s=>{const g=G(s),O=g.P(0,0);return [O,add(O,nrm([.45,-1]))];},mover:s=>G(s).P(0,.8),sel:esPetalo('sq3')}]},
+   {t:'Baja hacia atrás los dos pétalos que quedan arriba: será la espalda.',ops:[{f:'monte',linea:s=>[G(s).P(-1,.15),G(s).P(1,.15)],mover:s=>G(s).P(0,.8),sel:esPetalo('sq1','sq2')}]}]),
+  fin:'Sopla con cuidado por el agujero de abajo para inflar el cuerpo y dibújale los ojos. ¡Rana terminada!',
+  deco:s=>{const g=G(s);return [{t:'c',p:g.P(-.1,.08),r:.045*g.d,f:'#222'},{t:'c',p:g.P(.1,.08),r:.045*g.d,f:'#222'}];}}
+);
+
 /* Demostraciones de pliegues para «Aprender» */
 const DEMOS=[
 {id:'dValle',nombre:'Pliegue valle',texto:'El papel se dobla hacia ti: el pliegue queda hundido como un valle. Línea de trazos y flecha de punta llena.',papel:{w:1,h:1},inicio:'recto',cara:'color',

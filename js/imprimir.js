@@ -13,7 +13,7 @@ const CAB_ALUMNO='<div class="alumno"><span>Nombre: ____________________________
 /* modo: 'diag' (diagrama completo), 'txt' (ficha: escribe la explicación), 'dib' (ficha: dibuja los pasos pares) */
 function printModel(m,modo){modo=modo||'diag';const opt={invert:m.def.cara==='blanco',marcas:true};
  const tit={diag:'',txt:' · Ficha: escribe qué hay que hacer',dib:' · Ficha: dibuja cómo queda'}[modo];
- let h=`<h1>${esc(m.def.nombre)}${tit}</h1>${modo!=='diag'?CAB_ALUMNO:''}<div class="sub">${esc(m.def.desc||'')} · Papirolas</div><div class="pg">`;
+ let h=`<h1>${esc(m.def.nombre)}${tit}</h1>${modo!=='diag'?CAB_ALUMNO:''}<div class="sub">${esc(m.def.desc||'')} · Diseño: ${esc(m.def.autor||'tradicional')} · Papirolas</div><div class="pg">`;
  m.steps.forEach((step,k)=>{const view=fitView(statePts(m.states[k]).concat(annArrows(step)));
   const o=Object.assign({},opt,{extra:sw=>step.ops.map(x=>annotSVG(x.r,x.before,view,sw)).join('')});
   let fig=svgOf(view,itemsStatic(m.states[k]),o),txt=`<div class="t">${esc(step.txt)}</div>`;
