@@ -7,7 +7,7 @@ Orden pedido: 10, 5, 2, 3, 1, 8, 9, 6, 4, 11, 12, 7.
 - [x] 2 Mis figuras conseguidas
 - [x] 3 QR en las fichas impresas
 - [x] 1 Idiomas: castellano, valencià, English en el programa (el manual traducido se hace al final, con todas las mejoras)
-- [ ] 8 Modulares con montaje animado
+- [x] 8 Modulares con montaje animado
 - [ ] 9 Más figuras tradicionales
 - [ ] 6 Matemáticas con papiroflexia
 - [ ] 4 Exportar la animación en vídeo WebM

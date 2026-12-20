@@ -204,3 +204,4 @@ a.mcard.ext{text-decoration:none;color:inherit}
 
 #bIdioma{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--headTxt);border-radius:6px;padding:4px 4px;font:inherit;font-size:12px;cursor:pointer}
 #bIdioma option{color:#000}
+#m3dTiempo{display:inline-flex;gap:6px;align-items:center}#m3dTiempo input{width:180px}

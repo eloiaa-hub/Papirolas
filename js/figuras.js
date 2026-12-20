@@ -490,6 +490,38 @@ MODELOS.push(
 );
 
 /* Diseños de Jo Nakashima: solo enlaces a sus diagramas en su web (jonakashima.com.br). Los diagramas son suyos. */
+/* ---------- Modulares con montaje animado (módulo sonobe y estrella de 8 puntas) ---------- */
+function pasosSonobe(n){return [
+ {t:'Cara blanca hacia arriba. Marca la línea central vertical (dobla por la mitad y desdobla).',ops:[{f:'marcar',linea:s=>[s.p(.5,0),s.p(.5,1)],mover:s=>s.p(0,.5)}]},
+ {t:'Lleva los bordes izquierdo y derecho a la línea central, marca y desdobla.',ops:[
+  {f:'marcar',linea:s=>[s.p(.25,0),s.p(.25,1)],mover:s=>s.p(0,.5)},{f:'marcar',linea:s=>[s.p(.75,0),s.p(.75,1)],mover:s=>s.p(1,.5)}]},
+ {t:'Dobla la esquina de abajo a la izquierda y la de arriba a la derecha hasta las marcas de los cuartos.',tip:'Siempre las mismas dos esquinas en todos los módulos: si no, no encajan.',ops:[
+  {f:'valle',linea:s=>[s.p(0,.75),s.p(.25,1)],mover:s=>s.p(0,1)},{f:'valle',linea:s=>[s.p(.75,0),s.p(1,.25)],mover:s=>s.p(1,0)}]},
+ {t:'Vuelve a llevar los bordes izquierdo y derecho a la línea central, por las marcas.',ops:[
+  {f:'valle',linea:s=>[s.p(.25,0),s.p(.25,1)],mover:s=>s.p(0,.5)},{f:'valle',linea:s=>[s.p(.75,0),s.p(.75,1)],mover:s=>s.p(1,.5)}]},
+ {t:'Lleva la esquina de arriba a la izquierda hasta el borde derecho, y la de abajo a la derecha hasta el borde izquierdo. Marca bien y desdobla.',ops:[
+  {f:'marcar',linea:s=>[s.p(.75,0),s.p(.25,.5)],mover:s=>s.p(.25,0)},{f:'marcar',linea:s=>[s.p(.25,1),s.p(.75,.5)],mover:s=>s.p(.75,1)}]},
+ {t:'Vuelve a doblar esas dos esquinas por las marcas y mételas por debajo de la solapa del otro lado: queda un paralelogramo.',tip:'En el papel, la punta se esconde dentro del bolsillo; aquí se ve doblada encima.',ops:[
+  {f:'valle',linea:s=>[s.p(.75,0),s.p(.25,.5)],mover:s=>s.p(.25,0)},{f:'valle',linea:s=>[s.p(.25,1),s.p(.75,.5)],mover:s=>s.p(.75,1)}]},
+ {t:'Da la vuelta.',ops:[{f:'girar'}]},
+ {t:'Lleva cada punta a la esquina contraria para formar un cuadrado, marca y desdobla. ¡Módulo terminado! Haz '+n+' iguales.',tip:'Las dos puntas son las pestañas; los bolsillos están debajo de las solapas.',ops:[
+  {f:'marcar',linea:s=>[s.p(.75,.5),s.p(.5,.25)],mover:s=>s.p(.75,0)},{f:'marcar',linea:s=>[s.p(.25,.5),s.p(.5,.75)],mover:s=>s.p(.25,1)}]}];}
+MODELOS.push(
+ {id:'cubo6',nombre:'Cubo sonobe (6 piezas)',grupo:'Modulares y 3D',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',montaje:'cubo6',papeles:6,min:30,baseT:'modular',autor:'Mitsunobu Sonobe (módulo)',kw:'modular cubo sonobe',
+  desc:'Seis módulos sonobe iguales forman un cubo, sin pegamento. Mejor con tres colores (dos papeles de cada).',pasos:pasosSonobe(6),
+  fin:'Haz 6 módulos y encájalos: cada pestaña entra en el bolsillo de otro módulo, y cada cara del cubo es el cuadrado central de un módulo. Pulsa «🧊 Ver en 3D» para ver el montaje animado.'},
+ {id:'kusu12',nombre:'Estrella sonobe (12 piezas)',grupo:'Modulares y 3D',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',montaje:'kusu12',papeles:12,min:50,baseT:'modular',autor:'Mitsunobu Sonobe (módulo)',kw:'modular kusudama octaedro estrellado sonobe',
+  desc:'Doce módulos sonobe forman un octaedro estrellado: ocho pirámides de tres caras. Mejor con tres colores.',pasos:pasosSonobe(12),
+  fin:'Con 12 módulos, dobla cada uno por la diagonal de su cuadrado y monta pirámides de tres: cada pestaña entra en un bolsillo. Pulsa «🧊 Ver en 3D» para ver el montaje animado.'},
+ {id:'anillo8',nombre:'Estrella de 8 puntas (8 piezas)',grupo:'Modulares y 3D',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',montaje:'anillo8',papeles:8,min:20,baseT:'modular',kw:'modular anillo corona rueda',
+  desc:'Ocho módulos triangulares encajados en anillo forman una estrella. Queda muy bien con dos colores alternos.',
+  pasos:[
+  {t:'Cara blanca hacia arriba. Dobla por la mitad subiendo el borde de abajo hasta el de arriba.',ops:[{f:'valle',linea:s=>[s.p(0,.5),s.p(1,.5)],mover:s=>s.p(.5,1)}]},
+  {t:'Marca la línea central vertical (dobla por la mitad y desdobla).',ops:[{f:'marcar',linea:s=>[s.p(.5,0),s.p(.5,.5)],mover:s=>s.p(0,.25)}]},
+  {t:'Baja las dos esquinas de arriba hasta el centro del borde de abajo: queda un triángulo.',ops:[
+   {f:'valle',linea:s=>[s.p(.5,0),s.p(0,.5)],mover:s=>s.p(0,0)},{f:'valle',linea:s=>[s.p(.5,0),s.p(1,.5)],mover:s=>s.p(1,0)}]},
+  {t:'Dobla el triángulo por la mitad, la izquierda sobre la derecha. ¡Módulo terminado! Haz 8 iguales.',tip:'Entre las capas quedan dos bolsillos: ahí entra la punta del módulo siguiente.',ops:[{f:'valle',linea:s=>[s.p(.5,0),s.p(.5,.5)],mover:s=>s.p(0,.5)}]}],
+  fin:'Mete la punta de cada módulo en el bolsillo del siguiente, siempre girando hacia el mismo lado, hasta cerrar el anillo de 8. Pulsa «🧊 Ver en 3D» para ver el montaje animado.'});
 const NAKASHIMA=[{"es": "Dragón oriental", "en": "Eastern Dragon", "nivel": "intermedio", "url": "https://jonakashima.com.br/2024/01/01/origami-eastern-dragon/"}, {"es": "Calavera de papel higiénico", "en": "Toilet Paper Skull", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2023/10/02/toilet-paper-skull/"}, {"es": "Gato de papel higiénico", "en": "Toilet Paper Cat", "nivel": "sencillo", "url": "https://jonakashima.com.br/2023/07/26/toilet-paper-cat/"}, {"es": "Caca de papel higiénico", "en": "Toilet Paper Poop", "nivel": "", "url": "https://jonakashima.com.br/2023/07/06/toilet-paper-poop/"}, {"es": "Marcapáginas calavera", "en": "Skull Bookmark", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2023/06/13/origami-skull-bookmark/"}, {"es": "Libélula", "en": "Dragonfly", "nivel": "intermedio", "url": "https://jonakashima.com.br/2023/03/18/origami-dragonfly/"}, {"es": "Corazón fácil", "en": "Easy Origami Heart", "nivel": "fácil", "url": "https://jonakashima.com.br/2023/02/10/easy-origami-heart/"}, {"es": "Mantis religiosa", "en": "Praying Mantis", "nivel": "complejo", "url": "https://jonakashima.com.br/2023/02/01/origami-praying-mantis/"}, {"es": "Emoji alienígena", "en": "Alien Emoji", "nivel": "sencillo", "url": "https://jonakashima.com.br/2022/11/20/origami-alien-emoji/"}, {"es": "Hormiga", "en": "Ant", "nivel": "complejo", "url": "https://jonakashima.com.br/2022/10/13/origami-ant/"}, {"es": "Araña", "en": "Spider", "nivel": "complejo", "url": "https://jonakashima.com.br/2022/08/02/origami-spider/"}, {"es": "Emoji calavera", "en": "Skull Emoji", "nivel": "sencillo", "url": "https://jonakashima.com.br/2022/05/15/origami-skull-emoji/"}, {"es": "Serpiente", "en": "Snake", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2022/04/14/origami-snake/"}, {"es": "Lazo / pajarita de cuello", "en": "Ribbon / Bow tie", "nivel": "", "url": "https://jonakashima.com.br/2022/02/20/origami-ribbon-bow-tie/"}, {"es": "Ganso", "en": "Goose", "nivel": "", "url": "https://jonakashima.com.br/2022/02/15/origami-goose/"}, {"es": "Cuchillo / espada", "en": "Knife / Sword", "nivel": "", "url": "https://jonakashima.com.br/2022/02/15/origami-knife-sword/"}, {"es": "Pavo", "en": "Turkey", "nivel": "intermedio", "url": "https://jonakashima.com.br/2021/11/26/origami-turkey/"}, {"es": "Flamenco", "en": "Flamingo", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2021/11/10/origami-flamingo/"}];
 
 /* Demostraciones de pliegues para «Aprender» */

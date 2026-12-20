@@ -16,7 +16,7 @@ function tr(s,...a){let r=s;
 function numLoc(v,dec){return v.toLocaleString(LOCALE[LANG],{maximumFractionDigits:dec==null?1:dec});}
 /* textos de las figuras: se traducen una vez al arrancar */
 function traducirDatos(){if(LANG==='es')return;
- for(const d of MODELOS){d.nombre=tr(d.nombre);if(d.desc)d.desc=tr(d.desc);if(d.fin)d.fin=tr(d.fin);if(d.autorTxt)d.autorTxt=tr(d.autorTxt);}
+ for(const d of MODELOS){d.nombre=tr(d.nombre);if(d.desc)d.desc=tr(d.desc);if(d.fin)d.fin=tr(d.fin);if(d.autor)d.autor=tr(d.autor);}
  for(const d of DEMOS){d.nombre=tr(d.nombre);if(d.texto)d.texto=tr(d.texto);}
  for(const n of NAKASHIMA){n.es=LANG==='en'?n.en:tr(n.es);}}
 /* HTML fijo de la página: bloques largos enteros y el resto texto a texto */
