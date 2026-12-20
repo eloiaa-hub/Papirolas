@@ -92,6 +92,8 @@
     <select id="fTiempo" title="Tiempo aproximado para alguien que empieza"><option value="">Cualquier tiempo</option><option value="5">Hasta 5 min</option><option value="10">Hasta 10 min</option><option value="15">Hasta 15 min</option><option value="99">Más de 15 min</option></select>
     <select id="fPap" title="Número de papeles"><option value="">Nº de papeles</option><option value="1">Un papel</option><option value="2">Varios papeles</option></select>
    </div>
+   <div class="ffila"><label class="chkP" title="Oculta las figuras que ya has marcado como conseguidas"><input type="checkbox" id="fPend"> Solo las que me faltan</label></div>
+   <div id="pgBarra" title="Tu progreso (pulsa para empezar de cero)"></div>
    <div class="ffila"><span id="fCuenta"></span><button id="fLimpiar" title="Quitar todos los filtros">✕ Quitar filtros</button></div>
   </div>
   <div id="lista"></div>
@@ -111,7 +113,7 @@
    <button id="vSalirClase" class="prim">✕ Salir del modo clase</button>
   </div>
   <div id="vSvg" class="lienzo"></div>
-  <div class="pasoBox"><div class="pasoNum" id="vNum"></div><div class="pasoTxt" id="vTxt"></div></div>
+  <div class="pasoBox"><div class="pasoNum" id="vNum"></div><div class="pasoTxt" id="vTxt"></div><button id="vHecha" hidden>☆ ¡La he conseguido!</button></div>
   <div class="ctrl">
    <button id="vIni" title="Volver al principio">⏮</button>
    <button id="vAnt">◀ Anterior</button>
@@ -310,6 +312,7 @@
 <script src="js/visor.js"></script>
 <script src="js/imprimir.js"></script>
 <script src="js/tamano.js"></script>
+<script src="js/progreso.js"></script>
 <script src="js/vista3d.js"></script>
 <script src="js/aprender.js"></script>
 <script src="js/taller.js"></script>

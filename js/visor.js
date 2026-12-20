@@ -27,6 +27,7 @@ function drawStep(){const m=V.m,k=V.k,n=m.steps.length,el=$('#vSvg'),view=viewFo
   opt.extra=sw=>decoSVG(deco,sw);el.innerHTML=svgOf(view,itemsStatic(st),opt);
   $('#vNum').textContent='¡Terminado!';$('#vTxt').innerHTML=esc(m.def.fin||'¡Figura terminada!');$('#vPlay').textContent='↺ Otra vez';decir='Terminado. '+(m.def.fin||'');}
  $('#vAnt').disabled=k===0;
+ if($('#vHecha')){const real=MODELOS.some(d=>d.id===m.def.id);$('#vHecha').hidden=!(real&&k>=n);if(real&&k>=n)pintarProgreso();}
  $$('#vDots i').forEach((d,i)=>{d.className=i<k?'hecho':i===k?'on':'';});
  hablar(decir);}
 async function playStep(){const m=V.m;if(V.busy)return;
@@ -99,7 +100,7 @@ function modoClase(on){V.clase=on;document.body.classList.toggle('clase',on);
  setTimeout(()=>{if(V.m&&!V.busy)drawStep();},120);}
 
 function initVisor(){
- initFiltros();buildList();leyenda();initTamano();
+ initFiltros();buildList();initProgreso();leyenda();initTamano();
  $('#vPlay').onclick=()=>{pararAuto();playStep();};
  $('#vAnt').onclick=anterior;
  $('#vIni').onclick=()=>{if(V.busy)return;pararAuto();V.k=0;drawStep();};

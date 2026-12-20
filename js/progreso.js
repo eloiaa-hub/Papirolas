@@ -1,0 +1,31 @@
+/* Papirolas · «Mis figuras conseguidas»: el alumno marca las figuras que ya sabe hacer (se guarda en este navegador) */
+'use strict';
+const HECHAS=new Set();
+try{(JSON.parse(localStorage.getItem('papiro_hechas')||'[]')||[]).forEach(id=>HECHAS.add(id));}catch(e){}
+function estaHecha(id){return HECHAS.has(id);}
+function guardarHechas(){try{localStorage.setItem('papiro_hechas',JSON.stringify([...HECHAS]));}catch(e){}}
+function marcarHecha(id,on){if(on===undefined)on=!HECHAS.has(id);if(on)HECHAS.add(id);else HECHAS.delete(id);guardarHechas();pintarProgreso();
+ if(on){const d=MODELOS.find(x=>x.id===id);if(d)celebrar(d);}}
+function celebrar(d){const niv=d.nivel,del=MODELOS.filter(x=>x.nivel===niv),ok=del.filter(x=>HECHAS.has(x.id)).length;
+ const nom=['','fáciles','de nivel medio','avanzadas'][niv];
+ toast(ok===del.length?`🏅 ¡Enhorabuena! Ya sabes hacer todas las figuras ${nom}.`:`✓ «${d.nombre}» conseguida. Llevas ${ok} de ${del.length} figuras ${nom}.`);}
+function toast(t){let e=$('#toast');if(!e){e=document.createElement('div');e.id='toast';document.body.appendChild(e);}
+ e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),3200);}
+function pintarProgreso(){
+ $$('#lista .mcard:not(.ext)').forEach(c=>{const on=HECHAS.has(c.dataset.id);c.classList.toggle('conseguida',on);const b=c.querySelector('.hecho');if(b){b.classList.toggle('on',on);b.title=on?'Conseguida (pulsa para quitar la marca)':'Marcar como conseguida';}});
+ const tot=MODELOS.length,ok=MODELOS.filter(d=>HECHAS.has(d.id)).length;
+ let h=`<span class="pgTot" title="Figuras que ya sabes hacer">🏆 ${ok}/${tot}</span>`;
+ for(const n of [1,2,3]){const del=MODELOS.filter(d=>d.nivel===n),k=del.filter(d=>HECHAS.has(d.id)).length;
+  h+=`<span class="pgNiv${k===del.length?' completo':''}" title="${['','Fáciles','Nivel medio','Avanzadas'][n]}: ${k} de ${del.length}"><i>${'★'.repeat(n)}</i><span class="pgBar"><span style="width:${Math.round(100*k/del.length)}%"></span></span></span>`;}
+ $('#pgBarra').innerHTML=h;
+ if(V.m&&V.m.def&&$('#vHecha')){const id=V.m.def.id,on=HECHAS.has(id);$('#vHecha').hidden=!MODELOS.some(d=>d.id===id);
+  $('#vHecha').classList.toggle('on',on);$('#vHecha').textContent=on?'✓ Conseguida':'☆ ¡La he conseguido!';}
+ if(typeof filtrarLista==='function'&&$('#fPend')&&$('#fPend').checked)filtrarLista();}
+function initProgreso(){
+ $$('#lista .mcard:not(.ext)').forEach(c=>{const b=document.createElement('button');b.className='hecho';b.textContent='✓';
+  b.onclick=ev=>{ev.stopPropagation();marcarHecha(c.dataset.id);};c.appendChild(b);});
+ $('#fPend').onchange=filtrarLista;
+ $('#vHecha').onclick=()=>{if(V.m)marcarHecha(V.m.def.id);};
+ $('#pgBarra').onclick=()=>{const ok=HECHAS.size;if(!ok){toast('Marca con ✓ las figuras que ya sabes hacer.');return;}
+  if(confirm(`Llevas ${ok} figuras conseguidas en este navegador.\n\n¿Quieres borrar todas las marcas y empezar de cero?`)){HECHAS.clear();guardarHechas();pintarProgreso();filtrarLista();}};
+ pintarProgreso();}
