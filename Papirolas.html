@@ -81,7 +81,21 @@
 
 <!-- ================= FIGURAS ================= -->
 <section id="tab-figuras" class="tab">
- <aside id="lista"></aside>
+ <aside id="colLista">
+  <div id="filtros">
+   <input type="search" id="fBusca" placeholder="🔍 Buscar figura…" autocomplete="off">
+   <div class="ffila">
+    <select id="fNivel" title="Dificultad"><option value="">Todos los niveles</option><option value="1">★ Fácil</option><option value="2">★★ Medio</option><option value="3">★★★ Avanzado</option></select>
+    <select id="fBase" title="Base de la que sale la figura"></select>
+   </div>
+   <div class="ffila">
+    <select id="fTiempo" title="Tiempo aproximado para alguien que empieza"><option value="">Cualquier tiempo</option><option value="5">Hasta 5 min</option><option value="10">Hasta 10 min</option><option value="15">Hasta 15 min</option><option value="99">Más de 15 min</option></select>
+    <select id="fPap" title="Número de papeles"><option value="">Nº de papeles</option><option value="1">Un papel</option><option value="2">Varios papeles</option></select>
+   </div>
+   <div class="ffila"><span id="fCuenta"></span><button id="fLimpiar" title="Quitar todos los filtros">✕ Quitar filtros</button></div>
+  </div>
+  <div id="lista"></div>
+ </aside>
  <div class="visor">
   <div class="visorTop">
    <h2 id="vTitulo"></h2><span id="vNivel" class="estrellas"></span><span id="vAutor" class="autor"></span>
@@ -91,6 +105,7 @@
    <button id="vVoz" title="Lee cada paso en voz alta">🔈 Leer en voz alta</button>
    <button id="v3d" title="Ver la figura en 3D">🧊 Ver en 3D</button>
    <button id="vClase" title="Pantalla completa con letra grande, para la pizarra digital o el proyector">🖥 Modo clase</button>
+   <button id="vTam" title="Calcula cuánto mide la figura con tu papel, o qué papel necesitas">📏 Tamaño</button>
    <button id="vPrint" title="Diagrama, fichas, hoja con las líneas y patrón SVG/DXF">🖨 Imprimir / exportar ▾</button>
    <button id="vTaller" title="Abre el taller con el papel tal y como está en este paso">✋ Seguir en el taller</button>
    <button id="vSalirClase" class="prim">✕ Salir del modo clase</button>
@@ -264,6 +279,17 @@
  <button data-a="svg">⬇ Patrón de pliegues (SVG)</button>
  <button data-a="dxf">⬇ Patrón para láser / CNC (DXF)</button>
 </div>
+<div id="menuTam" class="pop tam">
+ <b>📏 Calculadora de tamaño</b>
+ <label>Tu papel <select id="tzPapel"></select></label>
+ <label id="tzLadoBox" hidden><span id="tzLadoTxt">Lado</span> <input type="number" id="tzLado" min="1" max="300" step="0.5" value="15"> cm</label>
+ <p id="tzRes"></p>
+ <hr>
+ <b>Quiero que mida</b>
+ <label>Lo más largo de la figura <input type="number" id="tzQuiero" min="1" max="300" step="0.5" value="10"> cm</label>
+ <p id="tzNec"></p>
+ <p class="tzNota" id="tzEsc"></p>
+</div>
 <div id="modal3d" class="modal"><div class="caja">
  <div class="mhead"><b id="m3dTit">Vista 3D</b>
   <div class="seg" id="m3dModo"><button data-v="abierta" id="m3dAbierta">Figura abierta</button><button data-v="capas">Capas separadas</button></div>
@@ -279,9 +305,11 @@
 <script src="js/lib/three-bundle.js"></script>
 <script src="js/motor.js"></script>
 <script src="js/figuras.js"></script>
+<script src="js/meta.js"></script>
 <script src="js/dibujo.js"></script>
 <script src="js/visor.js"></script>
 <script src="js/imprimir.js"></script>
+<script src="js/tamano.js"></script>
 <script src="js/vista3d.js"></script>
 <script src="js/aprender.js"></script>
 <script src="js/taller.js"></script>

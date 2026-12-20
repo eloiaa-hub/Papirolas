@@ -51,12 +51,44 @@ function thumbSVG(def){const m=getModel(def),st=m.states[m.states.length-1];cons
 const GRUPOS=['Preparar el papel','Bases','Figuras fáciles','Clásicas','Figuras avanzadas','Modulares y 3D'];
 function buildList(){let h='',g='';
  const lista=MODELOS.slice().sort((a,b)=>GRUPOS.indexOf(a.grupo)-GRUPOS.indexOf(b.grupo));
- for(const d of lista){if(d.grupo!==g){g=d.grupo;h+=`<h4>${esc(g)}</h4>`;}
-  h+=`<div class="mcard" data-id="${d.id}"><div class="th"></div><div><b>${esc(d.nombre)}</b><span><span class="estrellas">${'★'.repeat(d.nivel)}</span> · ${d.pasos.length} pasos</span></div></div>`;}
- h+=`<h4>Diseños de Jo Nakashima <span style="text-transform:none;letter-spacing:0">(en su web)</span></h4><p class="extNota">Diagramas de Jo Nakashima, que se abren en <b>jonakashima.com.br</b>. Son diseños suyos: cítalo al doblarlos.</p>`;
- for(const n of NAKASHIMA)h+=`<a class="mcard ext" href="${n.url}" target="_blank" rel="noopener" title="Abrir el diagrama en la web de Jo Nakashima"><div class="th ext">↗</div><div><b>${esc(n.es)}</b><span>${esc(n.en)}${n.nivel?' · '+esc(n.nivel):''}<br>Diseño: Jo Nakashima</span></div></a>`;
+ for(const d of lista){if(d.grupo!==g){g=d.grupo;h+=`<h4 data-g="${esc(g)}">${esc(g)}</h4>`;}
+  const mt=metaDe(d);
+  h+=`<div class="mcard" data-id="${d.id}" data-g="${esc(g)}"><div class="th"></div><div class="mtx"><b>${esc(d.nombre)}</b><span><span class="estrellas">${'★'.repeat(d.nivel)}</span> · ${d.pasos.length} pasos · ${mt.min} min${mt.pap>1?' · '+mt.pap+' papeles':''}</span></div></div>`;}
+ h+=`<h4 data-g="nk">Diseños de Jo Nakashima <span style="text-transform:none;letter-spacing:0">(en su web)</span></h4><p class="extNota" data-g="nk">Diagramas de Jo Nakashima, que se abren en <b>jonakashima.com.br</b>. Son diseños suyos: cítalo al doblarlos.</p>`;
+ NAKASHIMA.forEach((n,i)=>{h+=`<a class="mcard ext" data-nk="${i}" data-g="nk" href="${n.url}" target="_blank" rel="noopener" title="Abrir el diagrama en la web de Jo Nakashima"><div class="th ext">↗</div><div class="mtx"><b>${esc(n.es)}</b><span>${esc(n.en)}${n.nivel?' · '+esc(n.nivel):''}<br>Diseño: Jo Nakashima</span></div></a>`;});
+ h+=`<p class="vacio" hidden>Ninguna figura cumple los filtros.</p>`;
  $('#lista').innerHTML=h;
- $$('.mcard:not(.ext)').forEach(c=>{const d=MODELOS.find(x=>x.id===c.dataset.id);c.querySelector('.th').innerHTML=thumbSVG(d);c.onclick=()=>{if(V.busy)return;loadModel(getModel(d));};});}
+ $$('.mcard:not(.ext)').forEach(c=>{const d=MODELOS.find(x=>x.id===c.dataset.id);c.querySelector('.th').innerHTML=thumbSVG(d);c.onclick=ev=>{if(ev.target.closest('.hecho'))return;if(V.busy)return;loadModel(getModel(d));};});
+ filtrarLista();}
+/* ---- buscador y filtros ---- */
+function filtrosActivos(){return {q:plano($('#fBusca').value.trim()),niv:$('#fNivel').value,base:$('#fBase').value,t:$('#fTiempo').value,pap:$('#fPap').value,pend:$('#fPend')?$('#fPend').checked:false};}
+function pasaFiltro(d,F){const mt=metaDe(d);
+ if(F.niv&&d.nivel!==+F.niv)return false;
+ if(F.base&&mt.b!==F.base)return false;
+ if(F.t){const t=+F.t;if(t===99?mt.min<=15:mt.min>t)return false;}
+ if(F.pap&&(F.pap==='1'?mt.pap!==1:mt.pap<2))return false;
+ if(F.pend&&typeof estaHecha==='function'&&estaHecha(d.id))return false;
+ if(F.q){const txt=plano([d.nombre,d.desc,d.grupo,BASES_T[mt.b],mt.kw,d.autor].join(' '));if(!F.q.split(/\s+/).every(w=>txt.includes(w)))return false;}
+ return true;}
+function filtrarLista(){if(!$('#fBusca'))return;const F=filtrosActivos();let n=0,tot=0;const vis={};
+ $$('#lista .mcard:not(.ext)').forEach(c=>{const d=MODELOS.find(x=>x.id===c.dataset.id);tot++;const ok=pasaFiltro(d,F);c.hidden=!ok;if(ok){n++;vis[c.dataset.g]=1;}});
+ const soloTexto=!F.base&&!F.t&&!F.pap&&!F.pend;
+ $$('#lista .mcard.ext').forEach(c=>{const k=NAKASHIMA[+c.dataset.nk];tot++;let ok=soloTexto;
+  if(ok&&F.niv)ok=nivelNk(k.nivel)===+F.niv;
+  if(ok&&F.q){const txt=plano(k.es+' '+k.en+' '+k.nivel+' jo nakashima');ok=F.q.split(/\s+/).every(w=>txt.includes(w));}
+  c.hidden=!ok;if(ok){n++;vis.nk=1;}});
+ $$('#lista h4,#lista .extNota').forEach(e=>e.hidden=!vis[e.dataset.g]);
+ const activo=!!(F.q||F.niv||F.base||F.t||F.pap||F.pend);
+ $('#filtros').classList.toggle('activo',activo);
+ $('#fCuenta').textContent=activo?`${n} de ${tot} figuras`:`${tot} figuras`;
+ $('#lista .vacio').hidden=n>0;}
+function initFiltros(){
+ const usadas=new Set(MODELOS.map(d=>metaDe(d).b));
+ $('#fBase').innerHTML='<option value="">Todas las bases</option>'+Object.keys(BASES_T).filter(k=>usadas.has(k)).map(k=>`<option value="${k}">${esc(BASES_T[k])}</option>`).join('');
+ ['#fBusca','#fNivel','#fBase','#fTiempo','#fPap'].forEach(s=>$(s).addEventListener(s==='#fBusca'?'input':'change',filtrarLista));
+ $('#fBusca').addEventListener('keydown',ev=>{if(ev.key==='Escape'){$('#fBusca').value='';filtrarLista();$('#fBusca').blur();}
+  if(ev.key==='Enter'){const c=$('#lista .mcard:not(.ext):not([hidden])');if(c)c.click();}});
+ $('#fLimpiar').onclick=()=>{$('#fBusca').value='';['#fNivel','#fBase','#fTiempo','#fPap'].forEach(s=>$(s).value='');if($('#fPend'))$('#fPend').checked=false;filtrarLista();};}
 function leyenda(){const mk=(k,txt)=>{const E=ESTILO[k];return `<span><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="${E.c}" stroke-width="2" stroke-dasharray="${E.d.map(v=>v*1.3).join(' ')}"/></svg> ${txt}</span>`;};
  $('#leyenda').innerHTML=mk('valle','Valle')+mk('monte','Monte')+mk('cortar','Corte');}
 
@@ -67,7 +99,7 @@ function modoClase(on){V.clase=on;document.body.classList.toggle('clase',on);
  setTimeout(()=>{if(V.m&&!V.busy)drawStep();},120);}
 
 function initVisor(){
- buildList();leyenda();
+ initFiltros();buildList();leyenda();initTamano();
  $('#vPlay').onclick=()=>{pararAuto();playStep();};
  $('#vAnt').onclick=anterior;
  $('#vIni').onclick=()=>{if(V.busy)return;pararAuto();V.k=0;drawStep();};
@@ -75,7 +107,7 @@ function initVisor(){
   V.auto=true;$('#vAuto').textContent='⏸ Parar';if(V.k>=V.m.steps.length){V.k=0;drawStep();}setTimeout(playStep,300);};
  $('#vVel').oninput=()=>V.speed=+$('#vVel').value;
  $('#vZoom').onchange=()=>drawStep();$('#vMarcas').onchange=()=>drawStep();
- $('#vPrint').onclick=ev=>{ev.stopPropagation();abrirMenuImprimir(V.m,ev.currentTarget);};
+ $('#vPrint').onclick=ev=>{ev.stopPropagation();$('#menuTam').style.display='none';abrirMenuImprimir(V.m,ev.currentTarget);};
  $('#v3d').onclick=()=>abrir3D(V.m);
  $('#vClase').onclick=()=>modoClase(true);$('#vSalirClase').onclick=()=>modoClase(false);
  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&V.clase)modoClase(false);});
@@ -95,4 +127,5 @@ function teclasVisor(ev){
  if(['ArrowRight',' ','PageDown','Enter'].includes(ev.key)){ev.preventDefault();pararAuto();playStep();}
  else if(['ArrowLeft','PageUp','Backspace'].includes(ev.key)){ev.preventDefault();anterior();}
  else if(ev.key==='Home'){$('#vIni').click();}
+ else if(ev.key==='/'){ev.preventDefault();$('#fBusca').focus();}
  else if(ev.key==='Escape'&&V.clase)modoClase(false);}

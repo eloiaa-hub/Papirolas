@@ -31,7 +31,16 @@ main{height:calc(100% - 46px)}
 .tab{display:none;height:100%}
 .tab.on{display:flex}
 /* ---- Figuras ---- */
-#lista{width:270px;min-width:220px;overflow:auto;border-right:1px solid var(--line);background:var(--panel);padding:10px}
+#colLista{width:280px;min-width:230px;display:flex;flex-direction:column;border-right:1px solid var(--line);background:var(--panel)}
+#filtros{padding:9px 10px 7px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:5px}
+#filtros input[type=search]{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);font:inherit}
+#filtros .ffila{display:flex;gap:5px;align-items:center}
+#filtros select{flex:1;min-width:0;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--panel2);font:inherit;font-size:12px}
+#filtros #fCuenta{flex:1;font-size:12px;color:var(--muted)}
+#filtros #fLimpiar{font-size:11px;padding:3px 7px}
+#filtros.activo #fLimpiar{border-color:var(--acc);color:var(--acc)}
+#lista{flex:1;overflow:auto;padding:4px 10px 10px}
+#lista .vacio{padding:14px 6px;color:var(--muted)}
 #lista h4{margin:14px 4px 6px;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 .mcard{display:flex;gap:9px;align-items:center;padding:6px;border-radius:9px;cursor:pointer;border:1px solid transparent}
 .mcard:hover{background:var(--hover)}
@@ -123,7 +132,7 @@ button.on{background:var(--accl);border-color:var(--acc);color:var(--acc)}
 #c3d{flex:1;width:100%;min-height:0;display:block;touch-action:none}
 .m3dHint{font-size:12px;color:var(--muted);padding:6px 14px;border-top:1px solid var(--line)}
 /* modo clase: para la pizarra digital o el proyector */
-body.clase header nav,body.clase .colores,body.clase #lista,body.clase .visorTop label,body.clase .visorTop button:not(#vSalirClase):not(#vVoz),body.clase #leyenda,body.clase #vVel,body.clase .ctrl label{display:none!important}
+body.clase header nav,body.clase .colores,body.clase #colLista,body.clase .visorTop label,body.clase .visorTop button:not(#vSalirClase):not(#vVoz),body.clase #leyenda,body.clase #vVel,body.clase .ctrl label{display:none!important}
 body.clase #vSalirClase{display:inline-block}
 body.clase main{height:calc(100% - 46px)}
 body.clase .visorTop h2{font-size:30px}
@@ -151,3 +160,14 @@ a.enlace small{display:block;color:var(--acc2);font-size:12px;margin-top:6px;wor
 a.mcard.ext{text-decoration:none;color:inherit}
 .th.ext{display:grid;place-items:center;font-size:22px;color:var(--acc)}
 .extNota{font-size:12px;color:var(--muted);margin:0 4px 6px}
+
+[hidden]{display:none!important}
+/* calculadora de tamaño */
+.pop.tam{width:320px}
+.pop.tam p{margin:6px 3px;line-height:1.45}
+.pop.tam input[type=number]{width:70px;font:inherit;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--panel2)}
+.pop.tam .tzBig{font-size:17px;color:var(--acc)}
+.pop.tam .tzNota{font-size:12px;color:var(--muted)}
+.pop.tam b{text-transform:none;letter-spacing:0;display:inline;font-size:inherit;color:inherit;margin:0}
+.pop.tam>b:first-child,.pop.tam hr+b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin:4px 2px 6px}
+.pop.tam label{white-space:nowrap}
