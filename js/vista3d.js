@@ -81,8 +81,8 @@ function encuadrar3D(dir){const v=V3.T;if(!v)return;const T=v.T,box=new T.Box3()
  v.ctl.target.copy(sph.center);v.ctl.update();pedir3D();}
 function abrir3D(m){V3.m=m;const tiene=!!MALLAS[m.def.id];$('#m3dAbierta').disabled=!tiene;V3.modo=tiene?'abierta':'capas';
  $$('#m3dModo button').forEach(b=>b.classList.toggle('on',b.dataset.v===V3.modo));
- $('#m3dTit').textContent='Vista 3D · '+m.def.nombre;$('#modal3d').style.display='flex';
- if(!window.THREE){$('#m3dHint').textContent='No se ha podido cargar la librería 3D (js/lib/three-bundle.js).';return;}
+ $('#m3dTit').textContent=tr('Vista 3D')+' · '+m.def.nombre;$('#modal3d').style.display='flex';
+ if(!window.THREE){$('#m3dHint').textContent=tr('No se ha podido cargar la librería 3D (js/lib/three-bundle.js).');return;}
  iniciar3D();ajustar3D();construir3D();encuadrar3D();}
 function dibujar3D(){construir3D();}
 function initVista3D(){

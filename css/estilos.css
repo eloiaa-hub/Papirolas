@@ -201,3 +201,6 @@ a.mcard.ext{text-decoration:none;color:inherit}
 #print .qr~.sub{min-height:17mm}
 #print .qr~.alumno~.sub{min-height:10mm}
 #print.sinQR .qr~.sub{min-height:0}
+
+#bIdioma{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:var(--headTxt);border-radius:6px;padding:4px 4px;font:inherit;font-size:12px;cursor:pointer}
+#bIdioma option{color:#000}

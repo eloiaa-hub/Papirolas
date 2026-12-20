@@ -61,8 +61,8 @@ function annotSVG(r,st,view,sw){
  if(!r)return '';
  const fs=view[3]*.055;
  const label=t=>`<text x="${f4(view[0]+view[2]*.5)}" y="${f4(view[1]+fs*1.25)}" font-size="${f4(fs)}" text-anchor="middle" fill="#2f6f73" font-weight="700" font-family="system-ui,Arial">${t}</text>`;
- if(r.f==='girar')return label('⟲ Da la vuelta al modelo');
- if(r.f==='rotar')return label(`${r.ang<0?'⟲':'⟳'} Gira el modelo ${Math.abs(r.ang)}°`);
+ if(r.f==='girar')return label(tr('⟲ Da la vuelta al modelo'));
+ if(r.f==='rotar')return label((r.ang<0?'⟲ ':'⟳ ')+tr('Gira el modelo {0}°',Math.abs(r.ang)));
  if(r.f==='compuesto'){let s='';for(const l of r.ann||[]){const d=nrm(sub(l.b,l.a)),e=dist(l.a,l.b)*.06;s+=lineSVG(sub(l.a,mulS(d,e)),add(l.b,mulS(d,e)),l.f,sw);}
   for(const a of r.arrows||[])s+=arrowSVG(a[0],a[1],sw,a[2]||'valle');return s;}
  const b=stateBox(st),m=Math.max(b.x1-b.x0,b.y1-b.y0)*.07;b.x0-=m;b.y0-=m;b.x1+=m;b.y1+=m;

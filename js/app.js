@@ -5,6 +5,7 @@ function setTab(t){$$('#nav button').forEach(b=>b.classList.toggle('on',b.datase
 function redrawAll(){$$('.mcard:not(.ext)').forEach(c=>{const d=MODELOS.find(x=>x.id===c.dataset.id);if(d)c.querySelector('.th').innerHTML=thumbSVG(d);});
  if(V.m&&!V.busy)drawStep();tDraw();buildAprender();if($('#modal3d').style.display==='flex')construir3D();}
 function init(){
+ traducirDatos();traducirPagina();
  try{const c=JSON.parse(localStorage.getItem('papiro_col')||'null');if(c){COL.front=c.front;COL.back=c.back;$('#colFront').value=c.front;$('#colBack').value=c.back;}}catch(e){}
  const guardaCol=()=>{redrawAll();try{localStorage.setItem('papiro_col',JSON.stringify(COL));}catch(e){}};
  $('#colFront').oninput=()=>{COL.front=$('#colFront').value;guardaCol();};
@@ -13,7 +14,7 @@ function init(){
  try{const t=localStorage.getItem('papiro_tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}
  $('#bTema').onclick=()=>{const d=document.documentElement;d.dataset.theme=d.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('papiro_tema',d.dataset.theme);}catch(e){}
   if($('#modal3d').style.display==='flex')colores3D();};
- initVisor();buildAprender();initTaller();initImprimir();initVista3D();
+ initIdioma();initVisor();buildAprender();initTaller();initImprimir();initVista3D();
  loadModel(getModel(MODELOS.find(d=>d.id==='vaso')));
  abrirDesdeEnlace();window.addEventListener('hashchange',abrirDesdeEnlace);
  document.addEventListener('keydown',ev=>{

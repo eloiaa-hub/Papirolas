@@ -1,10 +1,10 @@
 /* Papirolas · Taller libre: papel virtual para doblar con ratón o dedo, crear y editar diagramas */
 'use strict';
 const T={st:null,base:null,hist:[],redo:[],steps:[],deco:[],phase:0,A:null,B:null,hover:null,shift:false,mode:'pp',tipo:'valle',capas:'todas',
- inv:false,busy:false,view:null,snaps:[],snapsX:[],extra:false,decoTool:null,decoA:null,titulo:'Mi figura',touch:false};
+ inv:false,busy:false,view:null,snaps:[],snapsX:[],extra:false,decoTool:null,decoA:null,titulo:'',touch:false};
 const PAPELES={cuad:{w:1,h:1,i:'recto'},rombo:{w:1,h:1,i:'rombo'},a4v:{w:1,h:R2,i:'recto'},a4h:{w:R2,h:1,i:'recto'},tira:{w:1,h:.25,i:'recto'}};
 function tNuevo(baseSt,titulo){const p=PAPELES[$('#tPapel').value];
- T.base=baseSt?cloneSt(baseSt):paperNew(p.w,p.h,p.i);T.st=cloneSt(T.base);T.hist=[];T.redo=[];T.steps=[];T.deco=[];T.titulo=titulo||'Mi figura';
+ T.base=baseSt?cloneSt(baseSt):paperNew(p.w,p.h,p.i);T.st=cloneSt(T.base);T.hist=[];T.redo=[];T.steps=[];T.deco=[];T.titulo=titulo||tr('Mi figura');
  T.inv=$('#tCara').value==='blanco';tCancel();tFit();tList();tDraw();}
 function tFit(){T.view=fitView(statePts(T.st),.3);tSnaps();}
 /* ---- puntos de referencia ---- */
@@ -23,12 +23,12 @@ function tSnaps(){const pts=[],ext=[];const has=(L,p)=>L.some(q=>dist(q,p)<1e-5)
  T.snaps=pts;T.snapsX=ext;}
 function tCancel(){T.phase=0;T.A=null;T.B=null;T.decoA=null;tMsg();}
 function tMsg(){
- if(T.decoTool){const D={ojo:'Pincha donde quieras poner un <b>ojo</b>.',nariz:'Pincha donde quieras poner la <b>nariz</b>.',linea:T.decoA?'Pincha el <b>final</b> de la línea.':'Pincha el <b>principio</b> de la línea (bigote, boca...).',borrar:'Pincha un adorno para <b>borrarlo</b>.'};
-  $('#tMsg').innerHTML=`🎨 ${D[T.decoTool]} <span style="opacity:.7">· Los adornos se mueven con el papel · vuelve a pulsar el botón para dejar de decorar</span>`;return;}
- const M={pp:['Pincha el <b>punto que quieres mover</b>.','Ahora pincha <b>dónde tiene que llegar</b> ese punto.'],
-  '2p':['Pincha el <b>primer punto</b> de la línea de pliegue.','Pincha el <b>segundo punto</b> de la línea.','Pasa por un lado y <b>pincha la parte que se mueve</b>.']};
- const tipoTxt={valle:'valle',monte:'monte',marcar:'marcar y desdoblar',interior:'invertido interior',exterior:'invertido exterior',cortar:'cortar'}[T.tipo];
- $('#tMsg').innerHTML=`${M[T.mode][T.phase]||''} <span style="opacity:.7">· Pliegue: <b>${tipoTxt}</b> · Capas: <b>${T.capas==='sup'?'solo la de encima':'todas'}</b> · <kbd>Esc</kbd> cancela</span>`;}
+ if(T.decoTool){const D={ojo:tr('Pincha donde quieras poner un <b>ojo</b>.'),nariz:tr('Pincha donde quieras poner la <b>nariz</b>.'),linea:T.decoA?tr('Pincha el <b>final</b> de la línea.'):tr('Pincha el <b>principio</b> de la línea (bigote, boca...).'),borrar:tr('Pincha un adorno para <b>borrarlo</b>.')};
+  $('#tMsg').innerHTML=`🎨 ${D[T.decoTool]} <span style="opacity:.7">· ${tr('Los adornos se mueven con el papel · vuelve a pulsar el botón para dejar de decorar')}</span>`;return;}
+ const M={pp:[tr('Pincha el <b>punto que quieres mover</b>.'),tr('Ahora pincha <b>dónde tiene que llegar</b> ese punto.')],
+  '2p':[tr('Pincha el <b>primer punto</b> de la línea de pliegue.'),tr('Pincha el <b>segundo punto</b> de la línea.'),tr('Pasa por un lado y <b>pincha la parte que se mueve</b>.')]};
+ const tipoTxt=tr({valle:'valle',monte:'monte',marcar:'marcar y desdoblar',interior:'invertido interior',exterior:'invertido exterior',cortar:'cortar'}[T.tipo]);
+ $('#tMsg').innerHTML=`${M[T.mode][T.phase]||''} <span style="opacity:.7">· ${tr('Pliegue:')} <b>${tipoTxt}</b> · ${tr('Capas:')} <b>${T.capas==='sup'?tr('solo la de encima'):tr('todas')}</b> · <kbd>Esc</kbd> ${tr('cancela')}</span>`;}
 function tWorld(ev){const el=$('#tSvg'),r=el.getBoundingClientRect(),v=T.view;const s=Math.min(r.width/v[2],r.height/v[3]);
  const ox=r.left+(r.width-v[2]*s)/2,oy=r.top+(r.height-v[3]*s)/2;return {p:[v[0]+(ev.clientX-ox)/s,v[1]+(ev.clientY-oy)/s],s};}
 function tSnap(p,s){if(T.shift)return p;let best=null,bd=(T.touch?26:14)/s;for(const q of T.snaps.concat(T.snapsX)){const d=dist(p,q);if(d<bd){bd=d;best=q;}}return best||p;}
@@ -59,14 +59,14 @@ function tDraw(){const el=$('#tSvg'),v=T.view;if(!v)return;
  el.innerHTML=svgOf(v,itemsStatic(T.st),opt);}
 const SER=r=>({f:r.f,P:r.P,u:r.u,sign:r.sign,capas:r.capas,arrow:r.arrow,ang:r.ang});
 async function tApply(r){if(!r||T.busy)return;const res=applyOp(T.st,r);
- if(!res.anim&&r.f!=='girar'&&r.f!=='rotar'){$('#tMsg').innerHTML='⚠️ Ese pliegue no mueve ningún trozo de papel. Prueba con otra línea u otro lado.';tCancel();setTimeout(tMsg,2200);tDraw();return;}
+ if(!res.anim&&r.f!=='girar'&&r.f!=='rotar'){$('#tMsg').innerHTML=tr('⚠️ Ese pliegue no mueve ningún trozo de papel. Prueba con otra línea u otro lado.');tCancel();setTimeout(tMsg,2200);tDraw();return;}
  T.busy=true;const before=T.st;const vF=T.view,vT=fitView(statePts(res.st),.3);
  await animateOp($('#tSvg'),{anim:res.anim},vF,vT,{invert:T.inv,marcas:true},1);
  T.hist.push(before);T.redo=[];T.st=res.st;const ser=SER(r);
  T.steps.push({r:ser,txt:tTxt(ser)});T.busy=false;tCancel();tFit();tList();tDraw();}
-function tTxt(r){const c=r.capas==='sup'?' (solo la capa de encima)':'';
- return {valle:'Pliegue valle'+c,monte:'Pliegue monte'+c,marcar:'Marca y desdobla'+c,interior:'Pliegue invertido interior',exterior:'Pliegue invertido exterior',cortar:'Corta por la línea',girar:'Da la vuelta al modelo',rotar:'Gira el modelo '+Math.abs(r.ang)+'°'}[r.f]||r.f;}
-function tList(){$('#tPasos').innerHTML=T.steps.map((s,i)=>`<li><div class="pfila"><input data-i="${i}" value="${esc(s.txt)}"><button data-up="${i}" title="Subir">▲</button><button data-dn="${i}" title="Bajar">▼</button><button data-del="${i}" title="Borrar este paso">✕</button></div></li>`).join('')||'<li style="list-style:none;margin-left:-22px;color:#7a7168">Aún no hay pasos. ¡Haz tu primer pliegue!</li>';
+function tTxt(r){const c=r.capas==='sup'?' '+tr('(solo la capa de encima)'):'';
+ return {valle:tr('Pliegue valle')+c,monte:tr('Pliegue monte')+c,marcar:tr('Marca y desdobla')+c,interior:tr('Pliegue invertido interior'),exterior:tr('Pliegue invertido exterior'),cortar:tr('Corta por la línea'),girar:tr('Da la vuelta al modelo'),rotar:tr('Gira el modelo {0}°',Math.abs(r.ang))}[r.f]||r.f;}
+function tList(){$('#tPasos').innerHTML=T.steps.map((s,i)=>`<li><div class="pfila"><input data-i="${i}" value="${esc(s.txt)}"><button data-up="${i}" title="${tr('Subir')}">▲</button><button data-dn="${i}" title="${tr('Bajar')}">▼</button><button data-del="${i}" title="${tr('Borrar este paso')}">✕</button></div></li>`).join('')||`<li style="list-style:none;margin-left:-22px;color:#7a7168">${tr('Aún no hay pasos. ¡Haz tu primer pliegue!')}</li>`;
  $$('#tPasos input').forEach(inp=>inp.oninput=()=>{T.steps[+inp.dataset.i].txt=inp.value;});
  $$('#tPasos [data-up]').forEach(b=>b.onclick=()=>tMover(+b.dataset.up,-1));
  $$('#tPasos [data-dn]').forEach(b=>b.onclick=()=>tMover(+b.dataset.dn,1));
@@ -76,7 +76,7 @@ function tList(){$('#tPasos').innerHTML=T.steps.map((s,i)=>`<li><div class="pfil
 function tReplay(steps){let st=cloneSt(T.base);const hist=[];let vacios=0;
  for(const s of steps){const res=applyOp(st,s.r);if(!res.anim&&s.r.f!=='girar'&&s.r.f!=='rotar')vacios++;hist.push(st);st=res.st;}
  T.steps=steps;T.hist=hist;T.st=st;T.redo=[];tCancel();tFit();tList();tDraw();
- if(vacios){$('#tMsg').innerHTML=`⚠️ ${vacios===1?'Un paso ya no mueve':vacios+' pasos ya no mueven'} ningún trozo de papel con el nuevo orden. Revisa la secuencia o deshazlo.`;}}
+ if(vacios){$('#tMsg').innerHTML=(vacios===1?tr('⚠️ Un paso ya no mueve ningún trozo de papel con el nuevo orden. Revisa la secuencia o deshazlo.'):tr('⚠️ {0} pasos ya no mueven ningún trozo de papel con el nuevo orden. Revisa la secuencia o deshazlo.',vacios));}}
 function tMover(i,d){const j=i+d;if(T.busy||j<0||j>=T.steps.length)return;const s=T.steps.slice();[s[i],s[j]]=[s[j],s[i]];tReplay(s);}
 function tBorrar(i){if(T.busy)return;const s=T.steps.slice();s.splice(i,1);tReplay(s);}
 function tUndo(){if(T.busy||!T.hist.length)return;T.redo.push(T.steps.pop());T.st=T.hist.pop();tCancel();tFit();tList();tDraw();}
@@ -84,7 +84,7 @@ function tRedo(){if(T.busy||!T.redo.length)return;const s=T.redo.pop();const res
 function tModel(){let st=cloneSt(T.base);const states=[st],steps=[];
  for(const s of T.steps){const res=applyOp(st,s.r);steps.push({txt:s.txt,ops:[{r:s.r,before:st,after:res.st,anim:res.anim}]});st=res.st;states.push(st);}
  const deco=T.deco.slice();
- return {def:{id:'taller',nombre:T.titulo,cara:T.inv?'blanco':'color',papel:{w:T.base.w,h:T.base.h},fin:'Figura terminada.',desc:'Diagrama creado en el Taller libre.',
+ return {def:{id:'taller',nombre:T.titulo,cara:T.inv?'blanco':'color',papel:{w:T.base.w,h:T.base.h},fin:tr('Figura terminada.'),desc:tr('Diagrama creado en el Taller libre.'),
   deco:s=>deco.map(d=>d.t==='l'?{t:'l',a:s.p(...d.oa),b:s.p(...d.ob),w:d.w}:{t:'c',p:s.p(...d.o),r:d.r,f:d.f})},states,steps};}
 /* ---- adornos ---- */
 function tDecoClick(p){const sz=Math.max(T.st.w,T.st.h);
@@ -114,23 +114,23 @@ function initTaller(){
  $$('#tDeco button').forEach(b=>b.onclick=()=>{const on=T.decoTool!==b.dataset.v;$$('#tDeco button').forEach(x=>x.classList.remove('on'));
   T.decoTool=on?b.dataset.v:null;if(on)b.classList.add('on');tCancel();tDraw();});
  $('#tExtra').onchange=()=>{T.extra=$('#tExtra').checked;tSnaps();tDraw();};
- $('#tNuevo').onclick=()=>{if(T.steps.length&&!confirm('¿Empezar con un papel nuevo? Se perderá la secuencia actual.'))return;tNuevo();};
+ $('#tNuevo').onclick=()=>{if(T.steps.length&&!confirm(tr('¿Empezar con un papel nuevo? Se perderá la secuencia actual.')))return;tNuevo();};
  $('#tCara').onchange=()=>{T.inv=$('#tCara').value==='blanco';tDraw();};
  $('#tGirar').onclick=()=>tApply({f:'girar'});
  $('#tRotI').onclick=()=>tApply({f:'rotar',ang:-45});
  $('#tRotD').onclick=()=>tApply({f:'rotar',ang:45});
  $('#tUndo').onclick=tUndo;$('#tRedo').onclick=tRedo;
- const sinPasos=()=>{if(!T.steps.length){alert('Todavía no hay pasos en la secuencia.');return true;}return false;};
+ const sinPasos=()=>{if(!T.steps.length){alert(tr('Todavía no hay pasos en la secuencia.'));return true;}return false;};
  $('#tVisor').onclick=()=>{if(sinPasos())return;const m=tModel();setTab('figuras');$$('.mcard').forEach(c=>c.classList.remove('on'));loadModel(m);};
  $('#tPrint').onclick=ev=>{ev.stopPropagation();if(sinPasos())return;abrirMenuImprimir(tModel(),ev.currentTarget);};
  $('#t3d').onclick=()=>abrir3D(tModel());
- $('#tGuardar').onclick=()=>{const t=prompt('Nombre de la figura:',T.titulo);if(t===null)return;T.titulo=t||'Mi figura';
+ $('#tGuardar').onclick=()=>{const t=prompt(tr('Nombre de la figura:'),T.titulo);if(t===null)return;T.titulo=t||tr('Mi figura');
   const data={programa:'papiroflexia',version:2,titulo:T.titulo,cara:T.inv?'blanco':'color',base:T.base,steps:T.steps,deco:T.deco};
   descargar((T.titulo.replace(/[^\wáéíóúñü \-]/gi,'').trim()||'figura')+'.papiro.json',JSON.stringify(data),'application/json');};
  $('#tAbrir').onclick=()=>$('#tFile').click();
  $('#tFile').onchange=()=>{const f=$('#tFile').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);
   if(d.programa!=='papiroflexia')throw 0;$('#tCara').value=d.cara||'color';if(!d.base.cp)d.base.cp=[];tNuevo(d.base,d.titulo);T.deco=d.deco||[];tReplay(d.steps);}
-  catch(e){alert('No se ha podido abrir el archivo: no es una secuencia de este programa.');}$('#tFile').value='';};rd.readAsText(f);};
+  catch(e){alert(tr('No se ha podido abrir el archivo: no es una secuencia de este programa.'));}$('#tFile').value='';};rd.readAsText(f);};
  tNuevo();}
 function teclasTaller(ev){if(ev.key==='Escape'){tCancel();tDraw();}
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();tUndo();}

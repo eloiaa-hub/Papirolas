@@ -136,7 +136,7 @@ function buildModel(def){
  const states=[st0],steps=[];let st=st0;
  for(const p of def.pasos){const ops=[];let s=st;
   for(const op of p.ops){const r=op.P?op:resolve(op,s);const res=applyOp(s,r);ops.push({r,before:s,after:res.st,anim:res.anim});s=res.st;}
-  steps.push({txt:p.t,tip:p.tip,ops});st=s;states.push(st);}
+  const TR=typeof tr==='function'?tr:(x=>x);steps.push({txt:p.t&&TR(p.t),tip:p.tip&&TR(p.tip),ops});st=s;states.push(st);}
  return {def,states,steps};}
 
 /* ---------- Puntos de referencia auxiliares para los modelos ---------- */
