@@ -191,3 +191,13 @@ a.mcard.ext{text-decoration:none;color:inherit}
 #vHecha.on{background:#2e9d57;border-color:#2e9d57;color:#fff;font-weight:600}
 #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);background:var(--head);color:var(--headTxt);padding:10px 18px;border-radius:10px;box-shadow:var(--sombra);opacity:0;pointer-events:none;transition:.25s;z-index:90;font-size:14px}
 #toast.on{opacity:1;transform:translate(-50%,0)}
+
+#print{position:relative}
+#print .qr{position:absolute;top:0;right:0;text-align:center;font-size:8.5px;line-height:1.15;color:#555;width:26mm}
+#print .qr svg{display:block;margin:0 auto 1mm}
+#print.sinQR .qr{display:none}
+.pop label.chkP{font-size:12px;color:var(--muted)}
+#print .qr~h1,#print .qr~.alumno,#print .qr~.sub{margin-right:30mm}
+#print .qr~.sub{min-height:17mm}
+#print .qr~.alumno~.sub{min-height:10mm}
+#print.sinQR .qr~.sub{min-height:0}

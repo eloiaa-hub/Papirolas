@@ -7,13 +7,21 @@ function abrirMenuImprimir(m,btn){MP.m=m;const pop=$('#menuPrint');const r=btn.g
   :`<option value="${Math.round(180)}" selected>Ancho 18 cm (a escala)</option><option value="210">Folio real (210 mm, para SVG/DXF)</option>`;
  pop.style.display='block';const pw=pop.offsetWidth;pop.style.left=Math.max(8,Math.min(window.innerWidth-pw-8,r.right-pw))+'px';pop.style.top=(r.bottom+6)+'px';}
 function cerrarMenuImprimir(){$('#menuPrint').style.display='none';}
-function lanzarImpresion(html,cls){const p=$('#print');p.className=cls||'';p.innerHTML=html;setTimeout(()=>window.print(),80);}
+function lanzarImpresion(html,cls){const p=$('#print');p.className=(cls||'')+($('#mpQR')&&!$('#mpQR').checked?' sinQR':'');p.innerHTML=html;setTimeout(()=>window.print(),80);}
+/* ---- QR que abre la figura animada (en la web de Papirolas) ---- */
+const URL_WEB='https://eloiaa-hub.github.io/Papirolas/Papirolas.html';
+function urlFigura(id){return URL_WEB+'#fig='+encodeURIComponent(id);}
+function qrSVG(texto,mm){if(typeof qrcode!=='function')return '';const q=qrcode(0,'M');q.addData(texto);q.make();const n=q.getModuleCount(),b=2,N=n+2*b;
+ let d='';for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))d+=`M${c+b} ${r+b}h1v1h-1z`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="${mm}mm" height="${mm}mm" viewBox="0 0 ${N} ${N}" shape-rendering="crispEdges"><rect width="${N}" height="${N}" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;}
+function bloqueQR(m){if(!MODELOS.some(d=>d.id===m.def.id))return '';
+ return `<div class="qr">${qrSVG(urlFigura(m.def.id),24)}<span>Escanéalo para verla animada</span></div>`;}
 const CAB_ALUMNO='<div class="alumno"><span>Nombre: ______________________________</span><span>Curso: ________</span><span>Fecha: ____________</span></div>';
 
 /* modo: 'diag' (diagrama completo), 'txt' (ficha: escribe la explicación), 'dib' (ficha: dibuja los pasos pares) */
 function printModel(m,modo){modo=modo||'diag';const opt={invert:m.def.cara==='blanco',marcas:true};
  const tit={diag:'',txt:' · Ficha: escribe qué hay que hacer',dib:' · Ficha: dibuja cómo queda'}[modo];
- let h=`<h1>${esc(m.def.nombre)}${tit}</h1>${modo!=='diag'?CAB_ALUMNO:''}<div class="sub">${esc(m.def.desc||'')} · Diseño: ${esc(m.def.autor||'tradicional')} · Papirolas</div><div class="pg">`;
+ let h=`${bloqueQR(m)}<h1>${esc(m.def.nombre)}${tit}</h1>${modo!=='diag'?CAB_ALUMNO:''}<div class="sub">${esc(m.def.desc||'')} · Diseño: ${esc(m.def.autor||'tradicional')} · Papirolas</div><div class="pg">`;
  m.steps.forEach((step,k)=>{const view=fitView(statePts(m.states[k]).concat(annArrows(step)));
   const o=Object.assign({},opt,{extra:sw=>step.ops.map(x=>annotSVG(x.r,x.before,view,sw)).join('')});
   let fig=svgOf(view,itemsStatic(m.states[k]),o),txt=`<div class="t">${esc(step.txt)}</div>`;
@@ -36,7 +44,7 @@ function cpSVG(m,mm,conTexto){const P=patron(m);const k=mm/P.w,W=P.w*k,H=P.h*k;
  if(conTexto)s+=`<text x="${f4(W/2)}" y="${f4(H-2)}" font-size="2.6" text-anchor="middle" fill="#999" font-family="Arial">${esc(m.def.nombre)} · empieza con esta cara hacia arriba</text>`;
  return s+'</svg>';}
 function printHoja(m,mm){const P=patron(m);
- const h=`<h1>${esc(m.def.nombre)} · Papel con las líneas marcadas</h1>
+ const h=`${bloqueQR(m)}<h1>${esc(m.def.nombre)} · Papel con las líneas marcadas</h1>
  <div class="sub">Recorta el cuadrado por el borde negro. <span style="color:#1d6fb8">- - - valle</span> · <span style="color:#c0392b">-·-· monte</span> (vistos desde esta cara) · línea continua: cortar. Empieza a doblar con esta cara (la impresa) hacia arriba${P.w!==P.h?' · <b>Dibujo a escala</b>: usa un folio como guía':''}.</div>
  <div class="hoja">${cpSVG(m,mm,true)}</div>`;
  lanzarImpresion(h,'modoHoja');}

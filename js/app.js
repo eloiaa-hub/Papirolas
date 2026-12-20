@@ -15,6 +15,7 @@ function init(){
   if($('#modal3d').style.display==='flex')colores3D();};
  initVisor();buildAprender();initTaller();initImprimir();initVista3D();
  loadModel(getModel(MODELOS.find(d=>d.id==='vaso')));
+ abrirDesdeEnlace();window.addEventListener('hashchange',abrirDesdeEnlace);
  document.addEventListener('keydown',ev=>{
   if(ev.target.tagName==='INPUT'||ev.target.tagName==='TEXTAREA'||ev.target.tagName==='SELECT')return;
   if($('#modal3d').style.display==='flex'){if(ev.key==='Escape')$('#modal3d').style.display='none';if(ev.key==='f'||ev.key==='F')encuadrar3D();return;}
@@ -22,4 +23,9 @@ function init(){
   if(tab==='tab-figuras')teclasVisor(ev);
   if(tab==='tab-taller')teclasTaller(ev);});
  window.addEventListener('resize',()=>{if(T.view)tDraw();});}
+/* enlaces directos (los QR de las fichas): Papirolas.html#fig=grulla  o  #fig=grulla&paso=3 */
+function abrirDesdeEnlace(){const h=new URLSearchParams(location.hash.slice(1));const id=h.get('fig');if(!id)return;
+ const d=MODELOS.find(x=>x.id===id);if(!d)return;setTab('figuras');loadModel(getModel(d));
+ const k=parseInt(h.get('paso'),10);if(k>0){V.k=Math.min(k-1,V.m.steps.length);drawStep();}
+ const c=$(`.mcard[data-id="${id}"]`);if(c)c.scrollIntoView({block:'center'});}
 init();

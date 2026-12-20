@@ -5,7 +5,7 @@ Orden pedido: 10, 5, 2, 3, 1, 8, 9, 6, 4, 11, 12, 7.
 - [x] 10 Buscador y filtros (nivel, base, tiempo, papeles)
 - [x] 5 Calculadora de tamaño (📏 Tamaño en el visor)
 - [x] 2 Mis figuras conseguidas
-- [ ] 3 QR en las fichas impresas
+- [x] 3 QR en las fichas impresas
 - [ ] 1 Idiomas: castellano, valencià, English (programa y manual)
 - [ ] 8 Modulares con montaje animado
 - [ ] 9 Más figuras tradicionales
