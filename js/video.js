@@ -25,7 +25,7 @@ async function exportarVideo(m){
  const dibuja=async(svg,num,txt)=>{const im=await svgImg(svg,DW,DH);fondo();ctx.drawImage(im,40,74,DW,DH);rotulos(num,txt);};
  const espera=ms=>new Promise(r=>setTimeout(r,ms));
  const progreso=p=>{$('#vidBar').style.width=Math.round(p*100)+'%';};
- rec.start(250);
+ rec.start(250);const tIni=performance.now();
  try{
   for(let k=0;k<=n&&!VID.cancel;k++){const view=viewFor(m,k),s=m.states[k];
    if(k<n){const step=m.steps[k];const o=Object.assign({},opt,{extra:sw=>step.ops.map(x=>annotSVG(x.r,x.before,view,sw)).join('')});
@@ -38,8 +38,10 @@ async function exportarVideo(m){
    else{const deco=decoOf(m.def,s);await dibuja(svgOf(view,itemsStatic(s),Object.assign({},opt,{extra:sw=>decoSVG(deco,sw)})),tr('¡Terminado!'),m.def.fin||tr('¡Figura terminada!'));await espera(3500);}
    progreso((k+1)/(n+1));}
  }catch(e){console.error(e);}
- rec.stop();await fin;caja.hidden=true;VID.on=false;progreso(0);
+ const durMs=performance.now()-tIni;rec.stop();await fin;caja.hidden=true;VID.on=false;progreso(0);
  if(VID.cancel)return;
- const blob=new Blob(trozos,{type:'video/webm'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nomArchivo(m)+'.webm';a.click();
+ let blob=new Blob(trozos,{type:'video/webm'});
+ if(window.ysFixWebmDuration){try{blob=await ysFixWebmDuration(blob,durMs,{logger:false});}catch(e){}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nomArchivo(m)+'.webm';a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast(tr('🎬 Vídeo guardado: {0}',a.download));}
 function initVideo(){$('#vidCancel').onclick=()=>{VID.cancel=true;};}
