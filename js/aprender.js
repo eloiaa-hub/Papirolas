@@ -24,6 +24,6 @@ function buildAprender(){
   el.onclick=async()=>{if(busy)return;busy=true;
    for(const step of m.steps)for(const op of step.ops){el.innerHTML=svgOf(view,itemsStatic(op.before),Object.assign({},opt,{extra:sw=>annotSVG(op.r,op.before,view,sw)}));
     await new Promise(r=>setTimeout(r,450));await animateOp(el,op,view,view,opt,.9);await new Promise(r=>setTimeout(r,250));}
-   el.innerHTML=svgOf(view,itemsStatic(m.states[m.states.length-1]),Object.assign({},opt,{extra:sw=>d.punto?`<circle cx="${d.punto[0]}" cy="${d.punto[1]}" r="${sw*3.5}" fill="#e0262b" stroke="#fff" stroke-width="${sw}"/>`:''}))+`<span class="tag">${tr('↺ Otra vez')}</span>`;busy=false;
+   el.innerHTML=svgOf(view,itemsStatic(m.states[m.states.length-1]),Object.assign({},opt,{extra:sw=>d.punto?`<circle cx="${d.punto[0]}" cy="${d.punto[1]}" r="${sw*6}" fill="#e0262b" stroke="#fff" stroke-width="${sw}"/>`:''}))+`<span class="tag">${tr('↺ Otra vez')}</span>`;busy=false;
    setTimeout(()=>{if(!busy)first();},d.punto?8000:3500);};});}
 
