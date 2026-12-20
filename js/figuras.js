@@ -522,6 +522,58 @@ MODELOS.push(
    {f:'valle',linea:s=>[s.p(.5,0),s.p(0,.5)],mover:s=>s.p(0,0)},{f:'valle',linea:s=>[s.p(.5,0),s.p(1,.5)],mover:s=>s.p(1,0)}]},
   {t:'Dobla el triángulo por la mitad, la izquierda sobre la derecha. ¡Módulo terminado! Haz 8 iguales.',tip:'Entre las capas quedan dos bolsillos: ahí entra la punta del módulo siguiente.',ops:[{f:'valle',linea:s=>[s.p(.5,0),s.p(.5,.5)],mover:s=>s.p(0,.5)}]}],
   fin:'Mete la punta de cada módulo en el bolsillo del siguiente, siempre girando hacia el mismo lado, hasta cerrar el anillo de 8. Pulsa «🧊 Ver en 3D» para ver el montaje animado.'});
+/* ---------- Más figuras tradicionales ---------- */
+const lotoBl=(txt,P,tip)=>({t:txt,tip,ops:P.map(([a,b,m])=>({f:'valle',linea:s=>[s.p(...a),s.p(...b)],mover:s=>s.p(...m)}))});
+MODELOS.push(
+ {id:'planeador',nombre:'Avión planeador',grupo:'Figuras fáciles',nivel:2,papel:{w:1,h:R2},inicio:'recto',cara:'color',min:6,kw:'avion volar planear alas largas',
+  desc:'Avión de alas anchas que planea despacio y lejos. La punta queda roma y bloqueada.',
+  pasos:[
+  {t:'Folio en vertical. Marca la línea central a lo largo: dobla por la mitad y desdobla.',ops:[{f:'marcar',linea:s=>[s.p(.5,0),s.p(.5,R2)],mover:s=>s.p(0,.7)}]},
+  {t:'Lleva las dos esquinas de arriba hasta la línea central.',ops:[
+   {f:'valle',linea:s=>[s.p(.5,0),s.p(0,.5)],mover:s=>s.p(0,0)},{f:'valle',linea:s=>[s.p(.5,0),s.p(1,.5)],mover:s=>s.p(1,0)}]},
+  {t:'Baja la punta de arriba por la línea de la base de los triángulos.',ops:[{f:'valle',linea:s=>[s.p(0,.5),s.p(1,.5)],mover:s=>s.p(.5,0)}]},
+  {t:'Lleva las dos esquinas nuevas de arriba hasta la línea central: se juntan sobre la punta que bajaste.',ops:[
+   {f:'valle',linea:s=>[s.p(.5,.5),s.p(0,1)],mover:s=>s.p(0,.5)},{f:'valle',linea:s=>[s.p(.5,.5),s.p(1,1)],mover:s=>s.p(1,.5)}]},
+  {t:'Sube la puntita que asoma por debajo para sujetar las dos solapas: es el «cierre».',tip:'Así el avión no se abre en vuelo.',ops:[{f:'valle',linea:s=>horiz(s.p(.5,.88)),mover:s=>s.p(.5,0),sel:(x,y)=>y<.5}]},
+  {t:'Dobla el avión por la mitad hacia atrás (pliegue monte).',ops:[{f:'monte',linea:s=>[s.p(.5,0),s.p(.5,R2)],mover:s=>s.p(0,R2)}]},
+  {t:'Gira el modelo para que la punta mire a la izquierda.',ops:[{f:'rotar',ang:-90}]},
+  {t:'Baja el ala de delante, dejando un cuerpo estrecho: alas anchas para planear.',ops:[{f:'valle',linea:s=>ala(s,s.p(1,R2),.12),mover:s=>s.p(1,R2),sel:(x,y)=>x>.5}]},
+  {t:'Da la vuelta.',ops:[{f:'girar'}]},
+  {t:'Baja la otra ala igual que la primera.',ops:[{f:'valle',linea:s=>ala(s,s.p(0,R2),.12),mover:s=>s.p(0,R2),sel:(x,y)=>x<.5}]}],
+  fin:'Abre las alas en horizontal y lánzalo suave, sin fuerza, un poco hacia abajo: planea despacio. Si cae de morro, dobla un poco hacia arriba el borde de atrás de las alas.'},
+ {id:'loto',nombre:'Flor de loto',grupo:'Clásicas',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:15,kw:'flor nenufar',
+  desc:'Esquinas al centro una y otra vez; al final se sacan los pétalos. Mejor con papel grande y fino.',
+  pasos:[
+  {t:'Cara blanca arriba. Marca las dos diagonales (dobla y desdobla).',ops:[
+   {f:'marcar',linea:s=>[s.p(0,0),s.p(1,1)],mover:s=>s.p(1,0)},{f:'marcar',linea:s=>[s.p(1,0),s.p(0,1)],mover:s=>s.p(0,0)}]},
+  lotoBl('Lleva las cuatro esquinas al centro.',[[[.5,0],[0,.5],[0,0]],[[1,.5],[.5,0],[1,0]],[[.5,1],[1,.5],[1,1]],[[0,.5],[.5,1],[0,1]]]),
+  lotoBl('Vuelve a llevar las cuatro esquinas nuevas al centro.',[[[.25,.25],[.75,.25],[.5,0]],[[.75,.25],[.75,.75],[1,.5]],[[.75,.75],[.25,.75],[.5,1]],[[.25,.75],[.25,.25],[0,.5]]]),
+  lotoBl('Y otra vez: las cuatro esquinas al centro.',[[[.5,.25],[.25,.5],[.25,.25]],[[.75,.5],[.5,.25],[.75,.25]],[[.5,.75],[.75,.5],[.75,.75]],[[.25,.5],[.5,.75],[.25,.75]]],'Aprieta bien cada pliegue: el papel ya es grueso.'),
+  {t:'Da la vuelta.',ops:[{f:'girar'}]},
+  lotoBl('Por este lado, lleva también las cuatro esquinas al centro.',[[[.375,.375],[.625,.375],[.5,.25]],[[.625,.375],[.625,.625],[.75,.5]],[[.625,.625],[.375,.625],[.5,.75]],[[.375,.625],[.375,.375],[.25,.5]]])],
+  fin:'Sujeta el centro con los dedos y, por detrás, saca hacia fuera la punta de cada solapa: primero las cuatro de arriba, luego las siguientes... Se abren hasta 12 pétalos. ¡Flor de loto terminada!'},
+ {id:'pinguino',nombre:'Pingüino',grupo:'Figuras fáciles',nivel:2,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',min:6,kw:'animal ave polo',
+  desc:'Un pingüino de pie con la tripa blanca y la cabeza doblada hacia delante.',
+  pasos:[
+  {t:'Cara blanca arriba y el papel en rombo. Marca la diagonal vertical (izquierda sobre derecha y desdobla).',ops:[{f:'marcar',linea:s=>[s.p(0,0),s.p(1,1)],mover:s=>s.p(0,1)}]},
+  {t:'Sube un poco la esquina de abajo: serán los pies.',ops:[{f:'valle',linea:s=>horiz(lerp(s.p(1,1),s.p(.5,.5),.42)),mover:s=>s.p(1,1)}]},
+  {t:'Da la vuelta.',ops:[{f:'girar'}]},
+  {t:'Dobla los dos lados hacia el centro en diagonal, desde la punta de arriba, sin llegar a la línea central: queda una franja blanca para la tripa.',ops:[
+   {f:'valle',linea:s=>{const L=lerp(s.p(1,1),s.p(0,1),.42),R=lerp(s.p(1,1),s.p(1,0),.42);return [s.p(0,0),lerp(L,R,.3)];},mover:s=>s.p(0,1)},
+   {f:'valle',linea:s=>{const L=lerp(s.p(1,1),s.p(0,1),.42),R=lerp(s.p(1,1),s.p(1,0),.42);return [s.p(0,0),lerp(R,L,.3)];},mover:s=>s.p(1,0)}]},
+  {t:'Dobla el modelo por la mitad hacia atrás (monte), por la línea central.',ops:[{f:'monte',linea:s=>{const L=lerp(s.p(1,1),s.p(0,1),.42),R=lerp(s.p(1,1),s.p(1,0),.42);return [s.p(0,0),lerp(L,R,.5)];},
+   mover:s=>{const L=lerp(s.p(1,1),s.p(0,1),.42),R=lerp(s.p(1,1),s.p(1,0),.42);return lerp(L,R,.92);}}]},
+  {t:'Haz un pliegue invertido interior en la punta de arriba para la cabeza: mete la punta hacia dentro y hacia delante.',ops:[{f:'interior',linea:s=>{const T=s.p(0,0),L=lerp(s.p(1,1),s.p(0,1),.42),R=lerp(s.p(1,1),s.p(1,0),.42),M=lerp(L,R,.5);
+    return [lerp(T,M,.36),lerp(T,lerp(L,R,.3),.2)];},mover:s=>s.p(0,0)}]}],
+  fin:'Abre un poco la parte de abajo para que se sostenga de pie y dibújale los ojos. ¡Pingüino terminado!'},
+ {id:'cajaestrella',nombre:'Caja estrella',grupo:'Modulares y 3D',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:25,baseT:'rana',kw:'caja estrella cuenco',
+  desc:'Una cajita con forma de estrella que sale de la base rana.',
+  pasos:pasosBaseRana().concat([
+   {t:'Baja las solapas de arriba: las de delante hacia delante y las de detrás hacia atrás, por la línea de las esquinas.',tip:'En el papel: baja la de delante, pasa página y baja la siguiente; da la vuelta y repite.',ops:[
+    {f:'valle',linea:s=>[G(s).P(-1,0),G(s).P(1,0)],mover:s=>G(s).P(0,.7),sel:(x,y,f)=>tieneTag(f,'sq3')||tieneTag(f,'sq4')},
+    {f:'monte',linea:s=>[G(s).P(-1,0),G(s).P(1,0)],mover:s=>G(s).P(0,.7),sel:(x,y,f)=>tieneTag(f,'sq1')||tieneTag(f,'sq2')}]},
+   {t:'Da la vuelta al modelo de arriba abajo: la punta abierta queda arriba.',ops:[{f:'rotar',ang:180}]}]),
+  fin:'Abre la caja: separa con cuidado las cuatro puntas largas hacia fuera, mete el dedo y aplasta el fondo para que quede plano. Las puntas forman la estrella. ¡Caja estrella terminada!'});
 const NAKASHIMA=[{"es": "Dragón oriental", "en": "Eastern Dragon", "nivel": "intermedio", "url": "https://jonakashima.com.br/2024/01/01/origami-eastern-dragon/"}, {"es": "Calavera de papel higiénico", "en": "Toilet Paper Skull", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2023/10/02/toilet-paper-skull/"}, {"es": "Gato de papel higiénico", "en": "Toilet Paper Cat", "nivel": "sencillo", "url": "https://jonakashima.com.br/2023/07/26/toilet-paper-cat/"}, {"es": "Caca de papel higiénico", "en": "Toilet Paper Poop", "nivel": "", "url": "https://jonakashima.com.br/2023/07/06/toilet-paper-poop/"}, {"es": "Marcapáginas calavera", "en": "Skull Bookmark", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2023/06/13/origami-skull-bookmark/"}, {"es": "Libélula", "en": "Dragonfly", "nivel": "intermedio", "url": "https://jonakashima.com.br/2023/03/18/origami-dragonfly/"}, {"es": "Corazón fácil", "en": "Easy Origami Heart", "nivel": "fácil", "url": "https://jonakashima.com.br/2023/02/10/easy-origami-heart/"}, {"es": "Mantis religiosa", "en": "Praying Mantis", "nivel": "complejo", "url": "https://jonakashima.com.br/2023/02/01/origami-praying-mantis/"}, {"es": "Emoji alienígena", "en": "Alien Emoji", "nivel": "sencillo", "url": "https://jonakashima.com.br/2022/11/20/origami-alien-emoji/"}, {"es": "Hormiga", "en": "Ant", "nivel": "complejo", "url": "https://jonakashima.com.br/2022/10/13/origami-ant/"}, {"es": "Araña", "en": "Spider", "nivel": "complejo", "url": "https://jonakashima.com.br/2022/08/02/origami-spider/"}, {"es": "Emoji calavera", "en": "Skull Emoji", "nivel": "sencillo", "url": "https://jonakashima.com.br/2022/05/15/origami-skull-emoji/"}, {"es": "Serpiente", "en": "Snake", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2022/04/14/origami-snake/"}, {"es": "Lazo / pajarita de cuello", "en": "Ribbon / Bow tie", "nivel": "", "url": "https://jonakashima.com.br/2022/02/20/origami-ribbon-bow-tie/"}, {"es": "Ganso", "en": "Goose", "nivel": "", "url": "https://jonakashima.com.br/2022/02/15/origami-goose/"}, {"es": "Cuchillo / espada", "en": "Knife / Sword", "nivel": "", "url": "https://jonakashima.com.br/2022/02/15/origami-knife-sword/"}, {"es": "Pavo", "en": "Turkey", "nivel": "intermedio", "url": "https://jonakashima.com.br/2021/11/26/origami-turkey/"}, {"es": "Flamenco", "en": "Flamingo", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2021/11/10/origami-flamingo/"}];
 
 /* Demostraciones de pliegues para «Aprender» */
