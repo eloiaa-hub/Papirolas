@@ -13,4 +13,4 @@ Orden pedido: 10, 5, 2, 3, 1, 8, 9, 6, 4, 11, 12, 7.
 - [x] 4 Exportar la animación en vídeo WebM
 - [x] 11 Instalable (PWA): botón 📲 Instalar, funciona sin conexión
 - [x] 12 Taller con plantilla (comprueba cada pliegue, pistas)
-- [ ] 7 Compara tu papel (foto)
+- [x] 7 Compara tu papel (foto o cámara, superponer el dibujo)

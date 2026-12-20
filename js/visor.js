@@ -100,7 +100,7 @@ function modoClase(on){V.clase=on;document.body.classList.toggle('clase',on);
  setTimeout(()=>{if(V.m&&!V.busy)drawStep();},120);}
 
 function initVisor(){
- initFiltros();buildList();initProgreso();leyenda();initTamano();
+ initFiltros();buildList();initProgreso();leyenda();initTamano();initFoto();
  $('#vPlay').onclick=()=>{pararAuto();playStep();};
  $('#vAnt').onclick=anterior;
  $('#vIni').onclick=()=>{if(V.busy)return;pararAuto();V.k=0;drawStep();};

@@ -113,6 +113,7 @@
    <button id="vVoz" title="Lee cada paso en voz alta">🔈 Leer en voz alta</button>
    <button id="v3d" title="Ver la figura en 3D">🧊 Ver en 3D</button>
    <button id="vClase" title="Pantalla completa con letra grande, para la pizarra digital o el proyector">🖥 Modo clase</button>
+   <button id="vFoto" title="Haz una foto de tu papel y compárala con el dibujo del paso">📷 Compara tu papel</button>
    <button id="vTam" title="Calcula cuánto mide la figura con tu papel, o qué papel necesitas">📏 Tamaño</button>
    <button id="vPrint" title="Diagrama, fichas, hoja con las líneas y patrón SVG/DXF">🖨 Imprimir / exportar ▾</button>
    <button id="vTaller" title="Abre el taller con el papel tal y como está en este paso">✋ Seguir en el taller</button>
@@ -326,6 +327,22 @@
  <div class="vista3d"><canvas id="c3d"></canvas></div>
  <div class="m3dHint" id="m3dHint">Izq: girar · Der: desplazar · Rueda: zoom · Con los dedos: uno gira, dos desplazan y acercan · Por detrás verás la otra cara del papel</div>
 </div></div>
+<div id="modalFoto" class="modal"><div class="caja foto">
+ <div class="mhead"><b id="ftTit"></b><div class="sp"></div>
+  <button id="ftAnt" title="Paso anterior">◀</button><button id="ftSig" title="Paso siguiente">▶</button>
+  <button id="ftCerrar">✕ Cerrar</button></div>
+ <div class="ftCuerpo">
+  <div class="ftPanel"><div class="ftEt">Dibujo del programa</div><div id="ftDib" class="ftLienzo"></div></div>
+  <div class="ftPanel"><div class="ftEt">Tu papel</div>
+   <div class="ftLienzo ftCam"><p id="ftVacio">Pon tu papel sobre la mesa, con la misma orientación que el dibujo, y hazle una foto desde arriba.</p>
+    <video id="ftVideo" playsinline muted hidden></video><img id="ftImg" alt="" hidden><div id="ftSobre" hidden></div></div>
+   <div class="fila ftBotones"><button id="ftCam" class="prim">📷 Cámara</button><button id="ftFoto" disabled>📸 Hacer foto</button><button id="ftElegir">🖼 Elegir foto</button>
+    <input type="file" id="ftFile" accept="image/*" capture="environment" hidden>
+    <label class="chkP"><input type="checkbox" id="ftSup"> Superponer el dibujo</label><span id="ftOpBox"><input type="range" id="ftOp" min="0.15" max="0.9" step="0.05" value="0.45" title="Transparencia del dibujo"></span></div>
+  </div>
+ </div>
+ <div class="m3dHint">🔒 La foto no sale de este ordenador: no se guarda ni se envía a ningún sitio.</div>
+</div></div>
 <div id="vidProg" class="vidProg" hidden><b>🎬 Grabando el vídeo…</b><span>Se graba en tiempo real: deja esta pestaña abierta.</span><div class="vbar"><i id="vidBar"></i></div><button id="vidCancel">✕ Cancelar</button></div>
 <div id="print"></div>
 
@@ -343,6 +360,7 @@
 <script src="js/imprimir.js"></script>
 <script src="js/tamano.js"></script>
 <script src="js/video.js"></script>
+<script src="js/foto.js"></script>
 <script src="js/progreso.js"></script>
 <script src="js/vista3d.js"></script>
 <script src="js/montaje.js"></script>
