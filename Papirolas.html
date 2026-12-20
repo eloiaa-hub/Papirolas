@@ -147,6 +147,14 @@
   <select id="tCara"><option value="color">Cara de color hacia arriba</option><option value="blanco">Cara blanca hacia arriba</option></select>
   <button id="tNuevo">🆕 Papel nuevo</button>
 
+  <h3>📋 Practicar con plantilla</h3>
+  <select id="tPlan" title="Figura que quieres copiar paso a paso"></select>
+  <div class="fila">
+   <button id="tPlanIni" title="Empieza la figura en el taller: el programa comprueba cada pliegue">▶ Empezar</button>
+   <button id="tPista" disabled title="Muestra el pliegue que toca">💡 Pista</button>
+   <button id="tPlanSalir" disabled title="Vuelve al taller libre">✕ Salir</button>
+  </div>
+
   <h3>Cómo indicar el pliegue</h3>
   <div class="seg" id="tModo">
    <button data-v="pp" class="on" title="Pinchas el punto que se mueve y luego dónde tiene que llegar">Punto sobre punto</button>
@@ -207,6 +215,7 @@
   </div>
  </aside>
  <div class="tMain">
+  <div id="tPlanMsg" class="hint plan" hidden></div>
   <div id="tMsg" class="hint"></div>
   <div id="tSvg" class="lienzo" style="cursor:crosshair"></div>
  </div>
@@ -339,6 +348,7 @@
 <script src="js/montaje.js"></script>
 <script src="js/aprender.js"></script>
 <script src="js/taller.js"></script>
+<script src="js/plantilla.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

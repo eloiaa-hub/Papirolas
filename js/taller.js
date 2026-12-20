@@ -5,7 +5,7 @@ const T={st:null,base:null,hist:[],redo:[],steps:[],deco:[],phase:0,A:null,B:nul
 const PAPELES={cuad:{w:1,h:1,i:'recto'},rombo:{w:1,h:1,i:'rombo'},a4v:{w:1,h:R2,i:'recto'},a4h:{w:R2,h:1,i:'recto'},tira:{w:1,h:.25,i:'recto'}};
 function tNuevo(baseSt,titulo){const p=PAPELES[$('#tPapel').value];
  T.base=baseSt?cloneSt(baseSt):paperNew(p.w,p.h,p.i);T.st=cloneSt(T.base);T.hist=[];T.redo=[];T.steps=[];T.deco=[];T.titulo=titulo||tr('Mi figura');
- T.inv=$('#tCara').value==='blanco';tCancel();tFit();tList();tDraw();}
+ T.inv=$('#tCara').value==='blanco';if(T.plan){T.plan=null;if(typeof planSalir==='function')planSalir();}tCancel();tFit();tList();tDraw();}
 function tFit(){T.view=fitView(statePts(T.st),.3);tSnaps();}
 /* ---- puntos de referencia ---- */
 function segInt(a,b,c,d){const r=sub(b,a),s=sub(d,c),den=r[0]*s[1]-r[1]*s[0];if(Math.abs(den)<1e-12)return null;
@@ -20,7 +20,7 @@ function tSnaps(){const pts=[],ext=[];const has=(L,p)=>L.some(q=>dist(q,p)<1e-5)
   for(const g of crs)addX(mid(g[0],g[1]));
   for(let i=0;i<crs.length;i++){for(let j=i+1;j<crs.length;j++){const p=segInt(crs[i][0],crs[i][1],crs[j][0],crs[j][1]);if(p)addX(p);}
    for(const e of edges){const p=segInt(crs[i][0],crs[i][1],e[0],e[1]);if(p)addX(p);}}}
- T.snaps=pts;T.snapsX=ext;}
+ T.snaps=pts;T.snapsX=ext;if(T.plan&&typeof planPuntos==='function')T.snapsX=T.snapsX.concat(planPuntos());}
 function tCancel(){T.phase=0;T.A=null;T.B=null;T.decoA=null;tMsg();}
 function tMsg(){
  if(T.decoTool){const D={ojo:tr('Pincha donde quieras poner un <b>ojo</b>.'),nariz:tr('Pincha donde quieras poner la <b>nariz</b>.'),linea:T.decoA?tr('Pincha el <b>final</b> de la línea.'):tr('Pincha el <b>principio</b> de la línea (bigote, boca...).'),borrar:tr('Pincha un adorno para <b>borrarlo</b>.')};
@@ -41,7 +41,7 @@ function tResolved(sideP){const L=tLine();if(!L)return null;const sign=side(L.P,
 function splitPreview(r){let sel=null;if(r.capas==='sup'){const S=topSelect(T.st,r.P,r.u,r.sign);sel=f=>S.has(f);}return splitFaces(T.st,r.P,r.u,r.sign,sel).mov.map(curPoly);}
 function tDecoList(st){const s={p:(x,y)=>posOf(st,[x,y])};return T.deco.map(d=>d.t==='l'?{t:'l',a:s.p(...d.oa),b:s.p(...d.ob),w:d.w}:{t:'c',p:s.p(...d.o),r:d.r,f:d.f});}
 function tDraw(){const el=$('#tSvg'),v=T.view;if(!v)return;
- const opt={invert:T.inv,marcas:true,extra:sw=>{let s=decoSVG(tDecoList(T.st),sw);
+ const opt={invert:T.inv,marcas:true,extra:sw=>{let s=decoSVG(tDecoList(T.st),sw)+(typeof planDibujo==='function'?planDibujo(sw):'');
   if(!T.decoTool){for(const q of T.snaps)s+=`<circle cx="${f4(q[0])}" cy="${f4(q[1])}" r="${f4(sw*2.2)}" fill="#2f8fd8" opacity=".55"/>`;
    for(const q of T.snapsX)s+=`<circle cx="${f4(q[0])}" cy="${f4(q[1])}" r="${f4(sw*1.6)}" fill="#7d4fd0" opacity=".55"/>`;}
   let r=null;
@@ -63,7 +63,7 @@ async function tApply(r){if(!r||T.busy)return;const res=applyOp(T.st,r);
  T.busy=true;const before=T.st;const vF=T.view,vT=fitView(statePts(res.st),.3);
  await animateOp($('#tSvg'),{anim:res.anim},vF,vT,{invert:T.inv,marcas:true},1);
  T.hist.push(before);T.redo=[];T.st=res.st;const ser=SER(r);
- T.steps.push({r:ser,txt:tTxt(ser)});T.busy=false;tCancel();tFit();tList();tDraw();}
+ T.steps.push({r:ser,txt:tTxt(ser)});T.busy=false;tCancel();tFit();tList();tDraw();if(T.plan)planTrasPliegue();}
 function tTxt(r){const c=r.capas==='sup'?' '+tr('(solo la capa de encima)'):'';
  return {valle:tr('Pliegue valle')+c,monte:tr('Pliegue monte')+c,marcar:tr('Marca y desdobla')+c,interior:tr('Pliegue invertido interior'),exterior:tr('Pliegue invertido exterior'),cortar:tr('Corta por la línea'),girar:tr('Da la vuelta al modelo'),rotar:tr('Gira el modelo {0}°',Math.abs(r.ang))}[r.f]||r.f;}
 function tList(){$('#tPasos').innerHTML=T.steps.map((s,i)=>`<li><div class="pfila"><input data-i="${i}" value="${esc(s.txt)}"><button data-up="${i}" title="${tr('Subir')}">▲</button><button data-dn="${i}" title="${tr('Bajar')}">▼</button><button data-del="${i}" title="${tr('Borrar este paso')}">✕</button></div></li>`).join('')||`<li style="list-style:none;margin-left:-22px;color:#7a7168">${tr('Aún no hay pasos. ¡Haz tu primer pliegue!')}</li>`;
@@ -79,8 +79,8 @@ function tReplay(steps){let st=cloneSt(T.base);const hist=[];let vacios=0;
  if(vacios){$('#tMsg').innerHTML=(vacios===1?tr('⚠️ Un paso ya no mueve ningún trozo de papel con el nuevo orden. Revisa la secuencia o deshazlo.'):tr('⚠️ {0} pasos ya no mueven ningún trozo de papel con el nuevo orden. Revisa la secuencia o deshazlo.',vacios));}}
 function tMover(i,d){const j=i+d;if(T.busy||j<0||j>=T.steps.length)return;const s=T.steps.slice();[s[i],s[j]]=[s[j],s[i]];tReplay(s);}
 function tBorrar(i){if(T.busy)return;const s=T.steps.slice();s.splice(i,1);tReplay(s);}
-function tUndo(){if(T.busy||!T.hist.length)return;T.redo.push(T.steps.pop());T.st=T.hist.pop();tCancel();tFit();tList();tDraw();}
-function tRedo(){if(T.busy||!T.redo.length)return;const s=T.redo.pop();const res=applyOp(T.st,s.r);T.hist.push(T.st);T.st=res.st;T.steps.push(s);tCancel();tFit();tList();tDraw();}
+function tUndo(){if(T.busy||!T.hist.length)return;T.redo.push(T.steps.pop());T.st=T.hist.pop();tCancel();if(T.plan)planSync();tFit();tList();tDraw();}
+function tRedo(){if(T.busy||!T.redo.length)return;const s=T.redo.pop();const res=applyOp(T.st,s.r);T.hist.push(T.st);T.st=res.st;T.steps.push(s);tCancel();if(T.plan)planSync();tFit();tList();tDraw();}
 function tModel(){let st=cloneSt(T.base);const states=[st],steps=[];
  for(const s of T.steps){const res=applyOp(st,s.r);steps.push({txt:s.txt,ops:[{r:s.r,before:st,after:res.st,anim:res.anim}]});st=res.st;states.push(st);}
  const deco=T.deco.slice();
@@ -131,7 +131,7 @@ function initTaller(){
  $('#tFile').onchange=()=>{const f=$('#tFile').files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);
   if(d.programa!=='papiroflexia')throw 0;$('#tCara').value=d.cara||'color';if(!d.base.cp)d.base.cp=[];tNuevo(d.base,d.titulo);T.deco=d.deco||[];tReplay(d.steps);}
   catch(e){alert(tr('No se ha podido abrir el archivo: no es una secuencia de este programa.'));}$('#tFile').value='';};rd.readAsText(f);};
- tNuevo();}
+ initPlantilla();tNuevo();}
 function teclasTaller(ev){if(ev.key==='Escape'){tCancel();tDraw();}
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='z'){ev.preventDefault();tUndo();}
  if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='y'){ev.preventDefault();tRedo();}}
