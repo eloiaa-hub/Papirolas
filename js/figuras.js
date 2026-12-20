@@ -593,3 +593,27 @@ const DEMOS=[
 {id:'dGirar',nombre:'Dar la vuelta',texto:'Se gira el modelo como una tortilla: lo de delante pasa a estar detrás.',papel:{w:1,h:1},inicio:'recto',cara:'color',
  pasos:[{t:'',ops:[{f:'valle',onto:s=>[s.p(0,0),s.p(.5,.5)]}]},{t:'',ops:[{f:'girar'}]}]}
 ];
+
+/* Actividades de matemáticas (pestaña Aprender): animación + pregunta + solución */
+const MATES=[
+{id:'mHaga',nombre:'Dividir en tercios sin regla (teorema de Haga)',papel:{w:1,h:1},inicio:'recto',cara:'color',punto:[1,2/3],
+ texto:'Marca el punto medio del borde de arriba. Lleva la esquina de abajo a la izquierda hasta ese punto. El borde que se mueve corta el lado derecho justo a 2/3 de altura (punto rojo).',
+ pregunta:'¿Por qué sale 2/3? Pista: mira los tres triángulos rectángulos que se forman y usa Pitágoras.',
+ solucion:'Si el lado mide 1, el triángulo de abajo a la izquierda tiene catetos x y 1/2 e hipotenusa 1 − x: x² + 1/4 = (1 − x)², luego x = 3/8. Los triángulos son semejantes (3-4-5) y el corte queda a 2/3 del borde de arriba. Repitiendo el truco con otros puntos se divide en quintos, séptimos...',
+ pasos:[{t:'',ops:[{f:'marcar',linea:s=>[s.p(.5,0),s.p(.5,.12)],mover:s=>s.p(0,.05)}]},{t:'',ops:[{f:'valle',onto:s=>[s.p(0,1),s.p(.5,0)]}]}]},
+{id:'m60',nombre:'Un ángulo de 60° y un triángulo equilátero',papel:{w:1,h:1},inicio:'recto',cara:'color',punto:[.5,1-Math.sqrt(.75)],
+ texto:'Marca la línea central vertical. Con un pliegue que pase por la esquina de abajo a la izquierda, lleva la esquina de abajo a la derecha hasta la línea central.',
+ pregunta:'¿Qué triángulo forman las dos esquinas de abajo y el punto rojo? ¿Cuánto mide su ángulo?',
+ solucion:'Los tres lados miden lo mismo que el lado del papel (el pliegue no cambia las distancias): es un triángulo equilátero y cada ángulo mide 60°. El pliegue parte el ángulo recto en 30° + 60°.',
+ pasos:[{t:'',ops:[{f:'marcar',linea:s=>[s.p(.5,0),s.p(.5,1)],mover:s=>s.p(0,.5)}]},{t:'',ops:[{f:'valle',onto:s=>[s.p(1,1),[.5,1-Math.sqrt(.75)]]}]}]},
+{id:'mAreas',nombre:'Fracciones y áreas: esquinas al centro',papel:{w:1,h:1},inicio:'recto',cara:'color',
+ texto:'Lleva las cuatro esquinas al centro y después otra vez las cuatro esquinas nuevas.',
+ pregunta:'¿Qué fracción del papel ocupa el cuadrado después del primer paso? ¿Y después del segundo? ¿Cuántas capas hay ahora?',
+ solucion:'Cada vez el área se reduce a la mitad: 1/2 y luego 1/4. El papel no desaparece, se reparte en capas: ahora casi todo el cuadrado tiene 4 capas (4 × 1/4 = 1). Su lado pasa de 1 a √2/2 y a 1/2.',
+ pasos:[{t:'',ops:[[[.5,0],[0,.5],[0,0]],[[1,.5],[.5,0],[1,0]],[[.5,1],[1,.5],[1,1]],[[0,.5],[.5,1],[0,1]]].map(([a,b,m])=>({f:'valle',linea:s=>[s.p(...a),s.p(...b)],mover:s=>s.p(...m)}))},
+  {t:'',ops:[[[.25,.25],[.75,.25],[.5,0]],[[.75,.25],[.75,.75],[1,.5]],[[.75,.75],[.25,.75],[.5,1]],[[.25,.75],[.25,.25],[0,.5]]].map(([a,b,m])=>({f:'valle',linea:s=>[s.p(...a),s.p(...b)],mover:s=>s.p(...m)}))}]},
+{id:'mRaiz2',nombre:'La proporción √2 del folio A4',papel:{w:1,h:R2},inicio:'recto',cara:'color',
+ texto:'Lleva la esquina de arriba a la derecha hasta el borde izquierdo: se forma un cuadrado y el pliegue es su diagonal. Mide la diagonal y el lado largo del folio.',
+ pregunta:'El lado corto del A4 mide 21 cm. ¿Cuánto mide la diagonal del cuadrado? Compárala con el lado largo (29,7 cm).',
+ solucion:'Diagonal = 21 · √2 ≈ 29,7 cm: igual que el lado largo. Por eso al doblar un A4 por la mitad sale un A5 con la misma forma: todos los DIN A tienen lados en proporción 1 : √2.',
+ pasos:[{t:'',ops:[{f:'valle',onto:s=>[s.p(1,0),s.p(0,1)]}]}]}];
