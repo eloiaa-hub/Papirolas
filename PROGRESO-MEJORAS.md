@@ -11,6 +11,6 @@ Orden pedido: 10, 5, 2, 3, 1, 8, 9, 6, 4, 11, 12, 7.
 - [x] 9 Más figuras tradicionales: avión planeador, flor de loto, pingüino y caja estrella
 - [x] 6 Matemáticas con papiroflexia (Aprender: Haga, 60°, áreas, √2)
 - [x] 4 Exportar la animación en vídeo WebM
-- [ ] 11 Instalable (PWA)
+- [x] 11 Instalable (PWA): botón 📲 Instalar, funciona sin conexión
 - [ ] 12 Taller con plantilla
 - [ ] 7 Compara tu papel (foto)

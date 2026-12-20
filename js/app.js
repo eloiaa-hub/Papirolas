@@ -29,4 +29,10 @@ function abrirDesdeEnlace(){const h=new URLSearchParams(location.hash.slice(1));
  const d=MODELOS.find(x=>x.id===id);if(!d)return;setTab('figuras');loadModel(getModel(d));
  const k=parseInt(h.get('paso'),10);if(k>0){V.k=Math.min(k-1,V.m.steps.length);drawStep();}
  const c=$(`.mcard[data-id="${id}"]`);if(c)c.scrollIntoView({block:'center'});}
-init();
+/* instalable (PWA): solo funciona servido por web (https), no al abrir el archivo con doble clic */
+let avisoInstalar=null;
+window.addEventListener('beforeinstallprompt',ev=>{ev.preventDefault();avisoInstalar=ev;$('#bInstalar').hidden=false;});
+window.addEventListener('appinstalled',()=>{$('#bInstalar').hidden=true;toast(tr('📲 Papirolas instalado. Ya funciona sin conexión.'));});
+function initPWA(){$('#bInstalar').onclick=async()=>{if(!avisoInstalar)return;avisoInstalar.prompt();await avisoInstalar.userChoice;avisoInstalar=null;$('#bInstalar').hidden=true;};
+ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});}
+init();initPWA();
