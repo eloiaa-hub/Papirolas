@@ -279,12 +279,16 @@
  <button data-a="diag">📄 Diagrama completo</button>
  <button data-a="txt">✏️ Ficha: escribe qué hay que hacer</button>
  <button data-a="dib">✏️ Ficha: dibuja cómo queda</button>
+ <label class="chkP"><input type="checkbox" id="mpQR" checked> Con código QR para verla animada</label>
  <hr>
  <b>Papel con las líneas del modelo</b>
  <label>Tamaño <select id="mpTam"></select></label>
  <button data-a="hoja">🖨 Hoja para recortar y doblar</button>
  <button data-a="svg">⬇ Patrón de pliegues (SVG)</button>
  <button data-a="dxf">⬇ Patrón para láser / CNC (DXF)</button>
+ <hr>
+ <b>Vídeo</b>
+ <button data-a="webm">🎬 Vídeo de la animación (WebM)</button>
 </div>
 <div id="menuTam" class="pop tam">
  <b>📏 Calculadora de tamaño</b>
@@ -308,6 +312,7 @@
  <div class="vista3d"><canvas id="c3d"></canvas></div>
  <div class="m3dHint" id="m3dHint">Izq: girar · Der: desplazar · Rueda: zoom · Con los dedos: uno gira, dos desplazan y acercan · Por detrás verás la otra cara del papel</div>
 </div></div>
+<div id="vidProg" class="vidProg" hidden><b>🎬 Grabando el vídeo…</b><span>Se graba en tiempo real: deja esta pestaña abierta.</span><div class="vbar"><i id="vidBar"></i></div><button id="vidCancel">✕ Cancelar</button></div>
 <div id="print"></div>
 
 <script src="js/lib/three-bundle.js"></script>
@@ -322,6 +327,7 @@
 <script src="js/visor.js"></script>
 <script src="js/imprimir.js"></script>
 <script src="js/tamano.js"></script>
+<script src="js/video.js"></script>
 <script src="js/progreso.js"></script>
 <script src="js/vista3d.js"></script>
 <script src="js/montaje.js"></script>

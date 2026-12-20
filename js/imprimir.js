@@ -63,9 +63,9 @@ function exportDXF(m,mm){const P=patron(m),k=mm/P.w,H=P.h*k;const L=[];
  const txt=['0','SECTION','2','HEADER','9','$INSUNITS','70','4','9','$EXTMIN','10','0','20','0','9','$EXTMAX','10',W.toFixed(3),'20',H.toFixed(3),'0','ENDSEC']
   .concat(tabla,['0','SECTION','2','ENTITIES'],L,['0','ENDSEC','0','EOF']).join('\r\n');
  descargar(nomArchivo(m)+'_patron.dxf',txt,'application/dxf');}
-function initImprimir(){
+function initImprimir(){initVideo();
  $$('#menuPrint [data-a]').forEach(b=>b.onclick=()=>{const m=MP.m,a=b.dataset.a,mm=+$('#mpTam').value;cerrarMenuImprimir();if(!m)return;
   if(a==='diag')printModel(m,'diag');else if(a==='txt')printModel(m,'txt');else if(a==='dib')printModel(m,'dib');
-  else if(a==='hoja')printHoja(m,mm);else if(a==='svg')exportSVG(m,mm);else if(a==='dxf')exportDXF(m,mm);});
+  else if(a==='webm')exportarVideo(m);else if(a==='hoja')printHoja(m,mm);else if(a==='svg')exportSVG(m,mm);else if(a==='dxf')exportDXF(m,mm);});
  $('#menuPrint').addEventListener('click',ev=>ev.stopPropagation());
  document.addEventListener('click',cerrarMenuImprimir);}
