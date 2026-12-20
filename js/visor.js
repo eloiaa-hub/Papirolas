@@ -53,8 +53,10 @@ function buildList(){let h='',g='';
  const lista=MODELOS.slice().sort((a,b)=>GRUPOS.indexOf(a.grupo)-GRUPOS.indexOf(b.grupo));
  for(const d of lista){if(d.grupo!==g){g=d.grupo;h+=`<h4>${esc(g)}</h4>`;}
   h+=`<div class="mcard" data-id="${d.id}"><div class="th"></div><div><b>${esc(d.nombre)}</b><span><span class="estrellas">${'★'.repeat(d.nivel)}</span> · ${d.pasos.length} pasos</span></div></div>`;}
+ h+=`<h4>Diseños de Jo Nakashima <span style="text-transform:none;letter-spacing:0">(en su web)</span></h4><p class="extNota">Diagramas de Jo Nakashima, que se abren en <b>jonakashima.com.br</b>. Son diseños suyos: cítalo al doblarlos.</p>`;
+ for(const n of NAKASHIMA)h+=`<a class="mcard ext" href="${n.url}" target="_blank" rel="noopener" title="Abrir el diagrama en la web de Jo Nakashima"><div class="th ext">↗</div><div><b>${esc(n.es)}</b><span>${esc(n.en)}${n.nivel?' · '+esc(n.nivel):''}<br>Diseño: Jo Nakashima</span></div></a>`;
  $('#lista').innerHTML=h;
- $$('.mcard').forEach(c=>{const d=MODELOS.find(x=>x.id===c.dataset.id);c.querySelector('.th').innerHTML=thumbSVG(d);c.onclick=()=>{if(V.busy)return;loadModel(getModel(d));};});}
+ $$('.mcard:not(.ext)').forEach(c=>{const d=MODELOS.find(x=>x.id===c.dataset.id);c.querySelector('.th').innerHTML=thumbSVG(d);c.onclick=()=>{if(V.busy)return;loadModel(getModel(d));};});}
 function leyenda(){const mk=(k,txt)=>{const E=ESTILO[k];return `<span><svg width="34" height="10"><line x1="1" y1="5" x2="33" y2="5" stroke="${E.c}" stroke-width="2" stroke-dasharray="${E.d.map(v=>v*1.3).join(' ')}"/></svg> ${txt}</span>`;};
  $('#leyenda').innerHTML=mk('valle','Valle')+mk('monte','Monte')+mk('cortar','Corte');}
 

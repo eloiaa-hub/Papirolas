@@ -1,0 +1,19 @@
+PAPIROLAS — Por Eloi A.A.   (versión 3.0)
+
+Papiroflexia para clase: aprender, figuras paso a paso con animación, taller libre y vista 3D.
+
+Abre con doble clic: Papirolas.html  (Chrome, Edge o Firefox; no necesita internet)
+Portada: index.html
+Manual: manual/manual.html y manual/manual.pdf
+Imprime: diagramas, fichas del alumno y hoja con las líneas · Exporta: patrón de pliegues SVG y DXF (láser / CNC), imagen PNG del 3D
+Taller: secuencias propias en .papiro.json
+
+Copia siempre la carpeta completa:
+  js/        programa (motor de plegado, figuras, visor, taller...)
+  js/lib/    Three.js empaquetado sin módulos (visor 3D)
+  css/       estilos
+  img/       capturas de la portada
+  manual/    manual y capturas
+
+Licencias: programa EUPL-1.2 · manual CC BY-SA 4.0 · Three.js MIT
+Los diagramas de Jo Nakashima no están incluidos: el programa enlaza a su web (jonakashima.com.br).

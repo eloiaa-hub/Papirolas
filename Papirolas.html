@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papirolas — Por Eloi A.A.</title>
+<link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+<header class="barra">
+ <div class="marca">
+  <a href="index.html" class="ir-portada" title="Portada de Papirolas">⌂</a>
+  <svg width="26" height="26" viewBox="0 0 100 100"><polygon points="50,8 62,50 50,58 38,50" fill="#cfe0f7"/><polygon points="8,40 38,50 50,58" fill="#7fb2f0"/><polygon points="92,30 62,50 50,58" fill="#4c8fe0"/><polygon points="38,50 50,58 30,88" fill="#e8f1fc"/><polygon points="62,50 50,58 74,82" fill="#a9c9f3"/></svg>
+  <div><b>Papirolas</b> <span class="version">v3.0</span> <span class="autorP">— Por Eloi A.A.</span></div>
+ </div>
+ <nav id="nav">
+  <button data-tab="aprender" class="on"><span>📘</span><span class="txt"> Aprender</span></button>
+  <button data-tab="figuras"><span>🦢</span><span class="txt"> Figuras</span></button>
+  <button data-tab="taller"><span>✋</span><span class="txt"> Taller libre</span></button>
+  <button data-tab="enlaces"><span>🔗</span><span class="txt"> Enlaces</span></button>
+  <button data-tab="ayuda"><span>❓</span><span class="txt"> Ayuda</span></button>
+ </nav>
+ <div class="colores">
+  <label title="Color de la cara de color"><span class="txt">Papel </span><input type="color" id="colFront" value="#e4572e"></label>
+  <label title="Color del dorso"><span class="txt">Dorso </span><input type="color" id="colBack" value="#fbf7ee"></label>
+  <span class="sep"></span>
+  <button id="bTema" title="Modo claro / oscuro">🌓</button>
+ </div>
+</header>
+<main>
+<!-- ================= APRENDER ================= -->
+<section id="tab-aprender" class="tab on"><div class="doc" id="docAprender">
+ <h2>¿Qué es la papiroflexia?</h2>
+ <p>La papiroflexia (en japonés <i>origami</i>: <i>ori</i> = doblar, <i>kami</i> = papel) es el arte de crear figuras solo doblando papel, normalmente sin cortar ni pegar. En España tiene mucha tradición: la <b>pajarita</b> es su símbolo y Miguel de Unamuno fue un gran aficionado.</p>
+ <p>Además de entretener, doblar papel entrena la <b>precisión</b>, la <b>visión espacial</b>, la <b>paciencia</b> y la <b>geometría</b>: cada pliegue es una recta, una simetría o un ángulo.</p>
+
+ <h2>El papel y los consejos de oro</h2>
+ <div class="rejilla">
+  <div class="tarj"><h4>📄 Qué papel usar</h4><p>Lo ideal es papel de origami (<i>kami</i>) de 15 × 15 cm: fino, con una cara de color y otra blanca. Sirve también un folio de 80 g, papel de regalo o de revista. Para empezar, cuanto más grande, más fácil.</p></div>
+  <div class="tarj"><h4>📐 Cuadrado perfecto</h4><p>Casi todas las figuras parten de un cuadrado. Si solo tienes folios, mira la figura <b>«Cuadrado a partir de un folio A4»</b> en <i>Figuras paso a paso</i>.</p></div>
+  <div class="tarj"><h4>✅ Alinea y luego marca</h4><p>Primero haz coincidir las esquinas o bordes con cuidado; sujeta con un dedo y después marca el pliegue desde el centro hacia fuera. Repasa con la uña.</p></div>
+  <div class="tarj"><h4>🪵 Sobre una mesa dura</h4><p>Dobla siempre apoyado en una superficie lisa y dura. Los pliegues quedan rectos y el papel no se arruga.</p></div>
+  <div class="tarj"><h4>👀 Mira el paso siguiente</h4><p>En los diagramas, el dibujo del paso siguiente te dice cómo debe quedar. Si no se parece, deshaz y vuelve a probar.</p></div>
+  <div class="tarj"><h4>🎨 Cara de color o blanca</h4><p>Cada figura dice con qué cara empezar. Cambiar la cara inicial cambia qué color se ve al final.</p></div>
+ </div>
+
+ <h2>Los símbolos de los diagramas</h2>
+ <p>Todos los libros de papiroflexia del mundo usan los mismos símbolos (sistema Yoshizawa–Randlett). Este programa los usa también:</p>
+ <div class="rejilla" id="simbolos"></div>
+
+ <h2>Pliegues básicos (pulsa en cada dibujo para verlo en movimiento)</h2>
+ <div class="rejilla" id="demos"></div>
+
+ <h2>Otros pliegues que encontrarás</h2>
+ <div class="rejilla">
+  <div class="tarj"><h4>Pliegue aplastado (<i>squash</i>)</h4><p>Se levanta una solapa de dos capas, se abre por dentro y se aplasta para que quede plana y simétrica. Convierte, por ejemplo, un triángulo en un cuadrado. Míralo en la <b>casa</b> (el tejado), en el <b>barco</b> y al recoger la <b>base preliminar</b> en <i>Figuras paso a paso</i>.</p></div>
+  <div class="tarj"><h4>Pliegue pétalo</h4><p>Se levanta una capa y sus bordes se meten hacia dentro a la vez a lo largo de líneas marcadas antes. Es el corazón de la <b>base pájaro</b> y de la <b>grulla</b>, que tienes animadas en <i>Figuras paso a paso</i>.</p></div>
+  <div class="tarj"><h4>Oreja de conejo</h4><p>Se doblan dos bordes de un triángulo hacia la bisectriz a la vez; la punta sobrante se pliega hacia un lado. Sirve para hacer patas y puntas finas.</p></div>
+  <div class="tarj"><h4>Pliegue hundido</h4><p>Una punta cerrada se empuja hacia dentro de sí misma. Es de nivel avanzado: hay que abrir el modelo para hacerlo bien.</p></div>
+ </div>
+
+ <h2>Bases tradicionales</h2>
+ <p>Una <b>base</b> es una forma intermedia de la que salen muchas figuras distintas. Conocerlas te permite entender casi cualquier diagrama.</p>
+ <div class="rejilla">
+  <div class="tarj"><h4>Base cometa</h4><p>Dos bordes llevados a la diagonal. Origen de peces, cisnes, conejos... <b>Está en <i>Figuras paso a paso</i>.</b></p></div>
+  <div class="tarj"><h4>Base preliminar (cuadrada)</h4><p>Cuadrado doblado en cuatro capas con forma de cuadrado pequeño. Base de la grulla, la rana y el lirio. <b>Está en <i>Figuras paso a paso</i>.</b></p></div>
+  <div class="tarj"><h4>Base bomba de agua</h4><p>La inversa de la preliminar: un triángulo de cuatro capas. Base de la bomba de agua, el pez globo y el conejo.</p></div>
+  <div class="tarj"><h4>Base pájaro</h4><p>Base preliminar + dos pliegues pétalo. Base de la grulla y del pájaro que bate las alas. <b>Está en <i>Figuras paso a paso</i>.</b></p></div>
+  <div class="tarj"><h4>Base pez</h4><p>Dos bases cometa enfrentadas con orejas de conejo. Base del pez y de la ballena.</p></div>
+  <div class="tarj"><h4>Base molino</h4><p>Bordes al centro en las dos direcciones y esquinas sacadas hacia fuera. Base del <b>molinillo</b> y de la <b>pajarita</b>, que tienes en <i>Figuras paso a paso</i>.</p></div>
+ </div>
+
+ <h2>Matemáticas con papel (para clase)</h2>
+ <ul>
+  <li><b>Ángulos sin transportador:</b> doblar un ángulo recto por la mitad da 45°; volver a doblar, 22,5°. En la base cometa aparecen ángulos de 22,5° y 67,5°.</li>
+  <li><b>Simetría axial:</b> cada pliegue es un eje de simetría: el punto que se mueve acaba en su simétrico respecto a la línea.</li>
+  <li><b>Proporción √2:</b> al sacar un cuadrado de un A4, la diagonal del cuadrado mide justo lo mismo que el lado largo del folio.</li>
+  <li><b>Mediatriz:</b> al «llevar un punto sobre otro», el pliegue es siempre la mediatriz del segmento que los une (en el <i>Taller libre</i> se ve muy bien).</li>
+ </ul>
+</div></section>
+
+<!-- ================= FIGURAS ================= -->
+<section id="tab-figuras" class="tab">
+ <aside id="lista"></aside>
+ <div class="visor">
+  <div class="visorTop">
+   <h2 id="vTitulo"></h2><span id="vNivel" class="estrellas"></span><span id="vAutor" class="autor"></span>
+   <div class="sp"></div>
+   <label><input type="checkbox" id="vZoom" checked> Zoom automático</label>
+   <label><input type="checkbox" id="vMarcas" checked> Ver marcas</label>
+   <button id="vVoz" title="Lee cada paso en voz alta">🔈 Leer en voz alta</button>
+   <button id="v3d" title="Ver la figura en 3D">🧊 Ver en 3D</button>
+   <button id="vClase" title="Pantalla completa con letra grande, para la pizarra digital o el proyector">🖥 Modo clase</button>
+   <button id="vPrint" title="Diagrama, fichas, hoja con las líneas y patrón SVG/DXF">🖨 Imprimir / exportar ▾</button>
+   <button id="vTaller" title="Abre el taller con el papel tal y como está en este paso">✋ Seguir en el taller</button>
+   <button id="vSalirClase" class="prim">✕ Salir del modo clase</button>
+  </div>
+  <div id="vSvg" class="lienzo"></div>
+  <div class="pasoBox"><div class="pasoNum" id="vNum"></div><div class="pasoTxt" id="vTxt"></div></div>
+  <div class="ctrl">
+   <button id="vIni" title="Volver al principio">⏮</button>
+   <button id="vAnt">◀ Anterior</button>
+   <button id="vPlay" class="prim">▶ Doblar</button>
+   <button id="vAuto">⏵⏵ Todo seguido</button>
+   <label>Velocidad <input type="range" id="vVel" min="0.4" max="2.5" step="0.1" value="1"></label>
+   <div class="sp"></div>
+   <div class="leyenda" id="leyenda"></div>
+  </div>
+  <div id="vDots"></div>
+ </div>
+</section>
+
+<!-- ================= TALLER ================= -->
+<section id="tab-taller" class="tab">
+ <aside class="panel">
+  <h3>Papel</h3>
+  <select id="tPapel">
+   <option value="cuad">Cuadrado</option>
+   <option value="rombo">Cuadrado en rombo</option>
+   <option value="a4v">Folio A4 vertical</option>
+   <option value="a4h">Folio A4 horizontal</option>
+   <option value="tira">Tira 1 × 4</option>
+  </select>
+  <select id="tCara"><option value="color">Cara de color hacia arriba</option><option value="blanco">Cara blanca hacia arriba</option></select>
+  <button id="tNuevo">🆕 Papel nuevo</button>
+
+  <h3>Cómo indicar el pliegue</h3>
+  <div class="seg" id="tModo">
+   <button data-v="pp" class="on" title="Pinchas el punto que se mueve y luego dónde tiene que llegar">Punto sobre punto</button>
+   <button data-v="2p" title="Pinchas dos puntos de la línea y luego el lado que se mueve">Línea por 2 puntos</button>
+  </div>
+
+  <h3>Tipo de pliegue</h3>
+  <div class="seg" id="tTipo">
+   <button data-v="valle" class="on">Valle</button>
+   <button data-v="monte">Monte</button>
+   <button data-v="marcar">Marcar y desdoblar</button>
+   <button data-v="interior">Invertido interior</button>
+   <button data-v="exterior">Invertido exterior</button>
+   <button data-v="cortar">✂ Cortar</button>
+  </div>
+
+  <h3>Capas que se doblan</h3>
+  <div class="seg" id="tCapas">
+   <button data-v="todas" class="on">Todas</button>
+   <button data-v="sup">Solo la de encima</button>
+  </div>
+
+  <h3>Puntos de referencia</h3>
+  <label class="chk"><input type="checkbox" id="tExtra"> Tercios, cuartos y cruces de marcas</label>
+
+  <h3>Decorar</h3>
+  <div class="seg" id="tDeco">
+   <button data-v="ojo">👁 Ojo</button>
+   <button data-v="nariz">● Nariz</button>
+   <button data-v="linea">／ Línea</button>
+   <button data-v="borrar">🧽 Borrar</button>
+  </div>
+
+  <h3>Mover el modelo</h3>
+  <div class="fila">
+   <button id="tGirar">↔ Dar la vuelta</button>
+   <button id="tRotI">⟲ 45°</button>
+   <button id="tRotD">⟳ 45°</button>
+  </div>
+
+  <h3>Historial</h3>
+  <div class="fila">
+   <button id="tUndo">↶ Deshacer</button>
+   <button id="tRedo">↷ Rehacer</button>
+  </div>
+
+  <h3>Mi secuencia de pasos</h3>
+  <ol id="tPasos"></ol>
+  <div class="fila">
+   <button id="tVisor">▶ Ver en el visor</button>
+   <button id="t3d">🧊 3D</button>
+   <button id="tPrint">🖨 Imprimir / exportar ▾</button>
+  </div>
+  <div class="fila" style="margin-top:5px">
+   <button id="tGuardar">💾 Guardar</button>
+   <button id="tAbrir">📂 Abrir</button>
+   <input type="file" id="tFile" accept=".json,.papiro.json" hidden>
+  </div>
+ </aside>
+ <div class="tMain">
+  <div id="tMsg" class="hint"></div>
+  <div id="tSvg" class="lienzo" style="cursor:crosshair"></div>
+ </div>
+</section>
+
+<section id="tab-enlaces" class="tab"><div class="doc">
+ <h2>Enlaces de interés</h2>
+ <p>Webs para seguir aprendiendo, encontrar diagramas y conocer a los autores. Se abren en una pestaña nueva y necesitan conexión a internet.</p>
+ <p class="nota"><b>Respeta a los autores.</b> Las figuras tradicionales son de todos, pero los diseños de autor pertenecen a su creador: cuando dobles uno, di de quién es («diseño de …») y no copies sus diagramas sin permiso. En Papirolas, cada figura indica su diseño junto al título.</p>
+ <h2>Las webs que propuso el profesor</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="https://jonakashima.com.br/category/diagrams/" target="_blank" rel="noopener"><h4>Jo Nakashima · Diagramas</h4><p>Diagramas de figuras diseñadas por Jo Nakashima: dragón oriental, libélula, mantis, araña, corazón fácil, flamenco… Desde nivel sencillo hasta complejo. Muchas tienen también vídeo en su canal. Sus 18 diagramas están enlazados uno a uno en <i>Figuras</i>, en el grupo «Diseños de Jo Nakashima».</p><span class="chip">Diseños de Jo Nakashima</span><small>jonakashima.com.br/category/diagrams/</small></a>
+  <a class="tarj enlace" href="https://origami-art.us/instructions/126-ladybug-in-flight" target="_blank" rel="noopener"><h4>OrigamiArt.Us · Mariquita en vuelo</h4><p>Mariquita con las alas abiertas, nivel avanzado, en diagrama PDF (papel bicolor de 30 × 30 cm). La web tiene muchas más instrucciones: animales, flores, modular, kusudama, kirigami…</p><span class="chip">Nivel avanzado</span><small>origami-art.us/instructions/126-ladybug-in-flight</small></a>
+ </div>
+ <h2>Diagramas y bases</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="https://origami-resource-center.com/" target="_blank" rel="noopener"><h4>Origami Resource Center</h4><p>Bases explicadas paso a paso (molino, pájaro, rana…), diagramas gratuitos y una lista de bases de datos de diagramas.</p><small>origami-resource-center.com/</small></a>
+  <a class="tarj enlace" href="https://origami.me/" target="_blank" rel="noopener"><h4>Origami.me</h4><p>Instrucciones con fotos y diagramas de figuras tradicionales y de autor, incluida la pajarita, y una guía de los pliegues básicos.</p><small>origami.me/</small></a>
+  <a class="tarj enlace" href="https://origamiusa.org" target="_blank" rel="noopener"><h4>OrigamiUSA · Diagramas gratuitos</h4><p>La sociedad de origami de Estados Unidos: colección de diagramas en PDF gratuitos y su revista en línea.</p><small>origamiusa.org</small></a>
+  <a class="tarj enlace" href="https://britishorigami.org/" target="_blank" rel="noopener"><h4>British Origami Society</h4><p>La sociedad británica: sección para aprender con diagramas y vídeos sencillos gratuitos.</p><small>britishorigami.org/</small></a>
+ </div>
+ <h2>Para buscar figuras y autores</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="https://giladorigami.com" target="_blank" rel="noopener"><h4>Gilad's Origami Page</h4><p>Enorme base de datos de figuras, diseñadores y libros, con reseñas y fotos. Muy útil para saber quién diseñó cada figura y en qué libro está.</p><small>giladorigami.com</small></a>
+  <a class="tarj enlace" href="https://langorigami.com/" target="_blank" rel="noopener"><h4>Robert J. Lang</h4><p>Uno de los grandes maestros: arte, matemáticas y ciencia del origami, patrones de pliegues de sus obras. Sus diagramas están en sus libros.</p><span class="chip">Matemáticas y origami</span><small>langorigami.com/</small></a>
+ </div>
+ <h2>Historia, museos y para clase</h2>
+ <div class="rejilla">
+  <a class="tarj enlace" href="http://www.origamiheaven.com/historyunamuno.htm" target="_blank" rel="noopener"><h4>Origami Heaven (David Mitchell) · Unamuno</h4><p>Historia de la papiroflexia: Miguel de Unamuno y las pajaritas, y muchos artículos sobre figuras tradicionales europeas.</p><small>www.origamiheaven.com/historyunamuno.htm</small></a>
+  <a class="tarj enlace" href="https://www.zaragoza.es/sede/portal/turismo/servicio/monumento/943" target="_blank" rel="noopener"><h4>EMOZ · Escuela Museo Origami de Zaragoza</h4><p>El primer museo de origami de Europa, en el Centro de Historias de Zaragoza. Exposiciones que cambian cada pocos meses y talleres.</p><span class="chip">Visita en España</span><small>www.zaragoza.es/sede/portal/turismo/servicio/monumento/943</small></a>
+  <a class="tarj enlace" href="https://web-japan.org/kidsweb/virtual/origami/exploring02m.html" target="_blank" rel="noopener"><h4>Web Japan Kids · Origami</h4><p>Mariposa, velero y molinillo tradicionales japoneses con los símbolos de los diagramas explicados. Muy sencillo para empezar.</p><span class="chip">Para los más pequeños</span><small>web-japan.org/kidsweb/virtual/origami/exploring02m.html</small></a>
+ </div>
+</div></section>
+
+<!-- ================= AYUDA ================= -->
+<section id="tab-ayuda" class="tab"><div class="doc">
+ <h2>Cómo usar el programa</h2>
+ <p class="nota">📘 Manual completo: <a href="manual/manual.html" target="_blank">ver en HTML</a> · <a href="manual/manual.pdf" target="_blank">descargar en PDF</a></p>
+ <p>El programa tiene tres partes: <b>Aprender</b> (teoría, símbolos y pliegues animados), <b>Figuras paso a paso</b> (modelos guiados con animación) y <b>Taller libre</b> (un papel virtual que puedes doblar tú, para practicar o para crear tus propios diagramas).</p>
+ <h2>Figuras paso a paso</h2>
+ <ul>
+  <li>Elige una figura en la lista de la izquierda. Las estrellas indican la dificultad.</li>
+  <li>Cada paso muestra la línea de pliegue y una flecha. Pulsa <b>▶ Doblar</b> para ver el pliegue en movimiento; después, hazlo tú con tu papel.</li>
+  <li><b>⏵⏵ Todo seguido</b> reproduce la figura entera. Con <b>Velocidad</b> la haces más lenta o más rápida.</li>
+  <li>Las barritas de abajo te llevan a cualquier paso.</li>
+  <li><b>🖨 Imprimir / exportar</b>: diagrama completo, <b>fichas para el alumno</b> (escribir la explicación o dibujar los pasos), <b>hoja con las líneas</b> del modelo para recortar y doblar, y el <b>patrón de pliegues</b> en SVG o DXF (capas VALLE, MONTE, CORTE y BORDE) para marcarlo con la láser. En el diálogo de impresión puedes elegir «Guardar como PDF».</li>
+  <li><b>🧊 Ver en 3D</b>: la figura con las capas separadas, o abierta (vaso, avión, sombrero, comecocos, barco, caja masu y lirio). Arrastra para girar y usa la rueda para acercar.</li>
+  <li><b>🖥 Modo clase</b>: pantalla completa con letra grande para la pizarra digital o el proyector. Tocar el dibujo o pulsar el mando de presentaciones avanza un paso.</li>
+  <li><b>🔈 Leer en voz alta</b>: el programa lee cada paso (usa las voces en español del sistema).</li>
+  <li>En pantallas táctiles, desliza el dedo sobre el dibujo para pasar de paso.</li>
+  <li><b>✋ Seguir en el taller</b> pasa el papel, tal y como está en ese paso, al Taller libre para que sigas tú.</li>
+  <li>Teclado: <kbd>→</kbd>, <kbd>Espacio</kbd> o <kbd>Av Pág</kbd> doblar / siguiente; <kbd>←</kbd> o <kbd>Re Pág</kbd> paso anterior; <kbd>Inicio</kbd> volver al principio; <kbd>Esc</kbd> sale del modo clase.</li>
+ </ul>
+ <h2>Taller libre</h2>
+ <ul>
+  <li><b>Punto sobre punto:</b> pincha el punto del papel que quieres mover y después el punto donde tiene que llegar. El programa calcula el pliegue (la mediatriz) y dobla.</li>
+  <li><b>Línea por 2 puntos:</b> pincha dos puntos de la línea de pliegue; luego pasa el ratón por un lado (se ilumina la parte que se moverá) y pincha para doblar.</li>
+  <li>El cursor se «imanta» a esquinas, puntos medios de los bordes y extremos de las marcas (puntos azules). Con <b>Tercios, cuartos y cruces de marcas</b> aparecen más puntos (morados). Mantén <kbd>Mayús</kbd> para pinchar en cualquier sitio.</li>
+  <li>Funciona con el dedo en pantallas táctiles: los puntos se imantan desde más lejos.</li>
+  <li><b>Decorar</b>: pon ojos, nariz o líneas (bigotes, boca). Los adornos se mueven con el papel y salen en el visor y al imprimir.</li>
+  <li><b>Solo la de encima</b> dobla únicamente la capa más alta en la zona que se mueve (útil para solapas).</li>
+  <li><kbd>Esc</kbd> o el botón derecho cancelan la línea. <kbd>Ctrl</kbd>+<kbd>Z</kbd> deshace, <kbd>Ctrl</kbd>+<kbd>Y</kbd> rehace.</li>
+  <li>Cada pliegue se apunta en <b>Mi secuencia de pasos</b>. Puedes escribir la explicación de cada paso, <b>subirlo ▲, bajarlo ▼ o borrarlo ✕</b> (el programa rehace el doblado), verla en el visor o en 3D, imprimirla, exportar su patrón o guardarla en un archivo para seguir otro día.</li>
+ </ul>
+ <h2>Limitaciones</h2>
+ <p class="nota">El simulador trabaja con el papel <b>plano</b> (como en los diagramas). En las figuras guiadas, los pliegues aplastado y pétalo se muestran como una transición entre el antes y el después. En el Taller libre se pueden hacer valle, monte, marcar, invertidos y cortes, pero no aplastados, pétalos ni hundidos. La vista 3D de «figura abierta» es un modelo aproximado. El programa funciona sin conexión a internet.</p>
+</div></section>
+</main>
+<div id="menuPrint" class="pop">
+ <b>Imprimir (o guardar como PDF)</b>
+ <button data-a="diag">📄 Diagrama completo</button>
+ <button data-a="txt">✏️ Ficha: escribe qué hay que hacer</button>
+ <button data-a="dib">✏️ Ficha: dibuja cómo queda</button>
+ <hr>
+ <b>Papel con las líneas del modelo</b>
+ <label>Tamaño <select id="mpTam"></select></label>
+ <button data-a="hoja">🖨 Hoja para recortar y doblar</button>
+ <button data-a="svg">⬇ Patrón de pliegues (SVG)</button>
+ <button data-a="dxf">⬇ Patrón para láser / CNC (DXF)</button>
+</div>
+<div id="modal3d" class="modal"><div class="caja">
+ <div class="mhead"><b id="m3dTit">Vista 3D</b>
+  <div class="seg" id="m3dModo"><button data-v="abierta" id="m3dAbierta">Figura abierta</button><button data-v="capas">Capas separadas</button></div>
+  <label id="m3dSepBox">Separación <input type="range" id="m3dSep" min="0" max="1" step="0.05" value="0.35"></label>
+  <div class="seg" id="m3dVistas"><button data-cam="encuadrar" title="Encuadrar (F)">⛶</button><button data-cam="iso" title="Perspectiva">◩</button><button data-cam="frente" title="De frente">Frente</button><button data-cam="arriba" title="Desde arriba">Planta</button><button data-cam="lado" title="De lado">Perfil</button></div>
+  <button id="m3dImagen" title="Guardar la vista como imagen PNG">📷</button>
+  <div class="sp"></div><button id="m3dCerrar">✕ Cerrar</button></div>
+ <div class="vista3d"><canvas id="c3d"></canvas></div>
+ <div class="m3dHint" id="m3dHint">Izq: girar · Der: desplazar · Rueda: zoom · Con los dedos: uno gira, dos desplazan y acercan · Por detrás verás la otra cara del papel</div>
+</div></div>
+<div id="print"></div>
+
+<script src="js/lib/three-bundle.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/figuras.js"></script>
+<script src="js/dibujo.js"></script>
+<script src="js/visor.js"></script>
+<script src="js/imprimir.js"></script>
+<script src="js/vista3d.js"></script>
+<script src="js/aprender.js"></script>
+<script src="js/taller.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

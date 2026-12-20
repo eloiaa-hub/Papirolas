@@ -1,6 +1,6 @@
-/* Papirolas · Vista 3D sencilla en canvas (sin WebGL): capas separadas y figuras abiertas */
+/* Papirolas · Vista 3D con Three.js (como Mol3D): girar, desplazar y zoom con el ratón o los dedos */
 'use strict';
-const V3={m:null,modo:'capas',yaw:-.55,pitch:.55,zoom:1,sep:.35,drag:null,polys:[]};
+const V3={m:null,modo:'capas',sep:.35,polys:[],T:null};
 /* Mallas de las figuras «abiertas». Cada polígono: p (puntos x,y,z con y hacia arriba), n (hacia dónde mira la cara «cn»), cn/co: 'f' color, 'b' dorso */
 function q(p,n,cn,co){return {p,n,cn,co:co||(cn==='f'?'b':'f')};}
 const MALLAS={
@@ -40,35 +40,55 @@ function polysCapas(st,inv){const b=stateBox(st),cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)
  fs.forEach((f,i)=>{const z=(i-(fs.length-1)/2)*g;const front=detM(f.M)>0;
   const colArriba=(inv?!front:front)?'f':'b';o.push({p:curPoly(f).map(p=>[p[0]-cx,-(p[1]-cy),z]),n:[0,0,1],cn:colArriba,co:colArriba==='f'?'b':'f'});});
  return o;}
-function abrir3D(m){V3.m=m;const tiene=!!MALLAS[m.def.id];$('#m3dAbierta').disabled=!tiene;
- V3.modo=tiene?'abierta':'capas';$$('#m3dModo button').forEach(b=>b.classList.toggle('on',b.dataset.v===V3.modo));
- $('#m3dTit').textContent='Vista 3D · '+m.def.nombre;$('#modal3d').style.display='flex';V3.zoom=1;construir3D();dibujar3D();}
-function construir3D(){const m=V3.m,inv=m.def.cara==='blanco';
+const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function iniciar3D(){if(V3.T)return;const T=window.THREE,cv=$('#c3d');
+ const r=new T.WebGLRenderer({canvas:cv,antialias:true,preserveDrawingBuffer:true});r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+ r.outputColorSpace=T.SRGBColorSpace;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.05;
+ const scene=new T.Scene(),cam=new T.PerspectiveCamera(35,1,.001,100);cam.position.set(1.2,1,1.6);
+ const ctl=new T.OrbitControls(cam,cv);ctl.enableDamping=false;ctl.screenSpacePanning=true;ctl.zoomToCursor=true;
+ scene.add(new T.HemisphereLight(0xffffff,0xd8d2c8,1.1));const l1=new T.DirectionalLight(0xffffff,1.6);l1.position.set(-2,3,4);scene.add(l1);
+ const l2=new T.DirectionalLight(0xffffff,.5);l2.position.set(3,-1,-2);scene.add(l2);
+ const grupo=new T.Group();scene.add(grupo);
+ V3.T={T,r,scene,cam,ctl,grupo,pend:false};
+ ctl.addEventListener('change',pedir3D);
+ new ResizeObserver(()=>{ajustar3D();}).observe(cv.parentElement);
+ colores3D();}
+function pedir3D(){const v=V3.T;if(!v||v.pend)return;v.pend=true;requestAnimationFrame(()=>{v.pend=false;v.r.render(v.scene,v.cam);});}
+function ajustar3D(){const v=V3.T;if(!v)return;const cv=$('#c3d'),w=cv.clientWidth,h=cv.clientHeight;if(w<2||h<2)return;
+ v.r.setSize(w,h,false);v.cam.aspect=w/h;v.cam.updateProjectionMatrix();pedir3D();}
+function colores3D(){const v=V3.T;if(!v)return;const osc=document.documentElement.dataset.theme==='dark';
+ v.scene.background=new v.T.Color(osc?'#1a1f25':'#eef0f2');construir3D();}
+function construir3D(){const v=V3.T;if(!v||!V3.m)return;const T=v.T,m=V3.m,inv=m.def.cara==='blanco';
  V3.polys=V3.modo==='abierta'&&MALLAS[m.def.id]?MALLAS[m.def.id]():polysCapas(m.states[m.states.length-1],inv);
  $('#m3dSepBox').style.visibility=V3.modo==='capas'?'visible':'hidden';
- let r=0;for(const P of V3.polys)for(const p of P.p)r=Math.max(r,Math.hypot(...p));V3.radio=r||1;}
-function rot(p){const cy=Math.cos(V3.yaw),sy=Math.sin(V3.yaw),cp=Math.cos(V3.pitch),sp=Math.sin(V3.pitch);
- const x=p[0]*cy+p[2]*sy,z=-p[0]*sy+p[2]*cy;const y=p[1]*cp-z*sp,z2=p[1]*sp+z*cp;return [x,y,z2];}
-function dibujar3D(){const cv=$('#c3d'),dpr=window.devicePixelRatio||1,W=cv.clientWidth,H=cv.clientHeight;
- cv.width=W*dpr;cv.height=H*dpr;const ctx=cv.getContext('2d');ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
- const esc=Math.min(W,H)*.42/V3.radio*V3.zoom,fd=V3.radio*4;
- const L=nrm3([.4,.8,.6]);
- const items=V3.polys.map(P=>{const r=P.p.map(rot);let n=cross3(sub3(P.p[1],P.p[0]),sub3(P.p[2],P.p[0]));if(dot3(n,P.n)<0)n=mul3(n,-1);n=nrm3(n);
-  const nr=rot(n);const haciaMi=nr[2]>0;const col=(haciaMi?P.cn:P.co)==='f'?COL.front:COL.back;
-  const luz=.62+.38*Math.abs(dot3(nr,L));const zm=r.reduce((s,p)=>s+p[2],0)/r.length;
-  return {r,zm,fill:mix(col,'#000000',1-luz)};});
- items.sort((a,b)=>a.zm-b.zm);
- for(const it of items){ctx.beginPath();it.r.forEach((p,i)=>{const k=fd/(fd-p[2]);const x=W/2+p[0]*esc*k,y=H/2-p[1]*esc*k;i?ctx.lineTo(x,y):ctx.moveTo(x,y);});
-  ctx.closePath();ctx.fillStyle=it.fill;ctx.fill();ctx.strokeStyle='#3b342e';ctx.lineWidth=1;ctx.lineJoin='round';ctx.stroke();}}
-const sub3=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],mul3=(a,k)=>[a[0]*k,a[1]*k,a[2]*k];
-const cross3=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nrm3=a=>{const l=Math.hypot(...a)||1;return mul3(a,1/l);};
-function initVista3D(){const cv=$('#c3d');
- cv.addEventListener('pointerdown',ev=>{V3.drag=[ev.clientX,ev.clientY,V3.yaw,V3.pitch];cv.setPointerCapture(ev.pointerId);});
- cv.addEventListener('pointermove',ev=>{if(!V3.drag)return;V3.yaw=V3.drag[2]+(ev.clientX-V3.drag[0])*.01;V3.pitch=Math.max(-1.5,Math.min(1.5,V3.drag[3]+(ev.clientY-V3.drag[1])*.01));dibujar3D();});
- cv.addEventListener('pointerup',()=>V3.drag=null);
- cv.addEventListener('wheel',ev=>{ev.preventDefault();V3.zoom=Math.max(.4,Math.min(4,V3.zoom*(ev.deltaY<0?1.1:.9)));dibujar3D();},{passive:false});
- $$('#m3dModo button').forEach(b=>b.onclick=()=>{if(b.disabled)return;V3.modo=b.dataset.v;$$('#m3dModo button').forEach(x=>x.classList.toggle('on',x===b));construir3D();dibujar3D();});
- $('#m3dSep').oninput=()=>{V3.sep=+$('#m3dSep').value;construir3D();dibujar3D();};
+ v.grupo.children.slice().forEach(o=>{v.grupo.remove(o);o.geometry&&o.geometry.dispose();o.material&&o.material.dispose();});
+ const cubos={ff:[],bf:[],fb:[],bb:[]},lineas=[];
+ for(const P of V3.polys){let pts=P.p;let n=cross3(sub3(pts[1],pts[0]),sub3(pts[2],pts[0]));if(dot3(n,P.n)<0){pts=pts.slice().reverse();}
+  const tri=[];for(let i=1;i<pts.length-1;i++)tri.push(...pts[0],...pts[i],...pts[i+1]);
+  cubos[P.cn+'f'].push(...tri);cubos[P.co+'b'].push(...tri);
+  for(let i=0;i<pts.length;i++){const a=pts[i],b=pts[(i+1)%pts.length];lineas.push(...a,...b);}}
+ const col={f:COL.front,b:COL.back};
+ for(const k in cubos){if(!cubos[k].length)continue;const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(cubos[k],3));g.computeVertexNormals();
+  const mat=new T.MeshStandardMaterial({color:new T.Color(col[k[0]]),roughness:.85,metalness:0,side:k[1]==='f'?T.FrontSide:T.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1,flatShading:true});
+  v.grupo.add(new T.Mesh(g,mat));}
+ const gl=new T.BufferGeometry();gl.setAttribute('position',new T.Float32BufferAttribute(lineas,3));
+ v.grupo.add(new T.LineSegments(gl,new T.LineBasicMaterial({color:document.documentElement.dataset.theme==='dark'?0x0b0e12:0x3b342e,transparent:true,opacity:.75})));
+ pedir3D();}
+function encuadrar3D(dir){const v=V3.T;if(!v)return;const T=v.T,box=new T.Box3().setFromObject(v.grupo);if(box.isEmpty())return;
+ const sph=box.getBoundingSphere(new T.Sphere()),d=sph.radius/Math.sin(v.cam.fov*Math.PI/360)*1.15;
+ const D=new T.Vector3(...(dir||[.55,.45,.75])).normalize();v.cam.position.copy(sph.center).addScaledVector(D,d);v.cam.near=d/100;v.cam.far=d*100;v.cam.updateProjectionMatrix();
+ v.ctl.target.copy(sph.center);v.ctl.update();pedir3D();}
+function abrir3D(m){V3.m=m;const tiene=!!MALLAS[m.def.id];$('#m3dAbierta').disabled=!tiene;V3.modo=tiene?'abierta':'capas';
+ $$('#m3dModo button').forEach(b=>b.classList.toggle('on',b.dataset.v===V3.modo));
+ $('#m3dTit').textContent='Vista 3D · '+m.def.nombre;$('#modal3d').style.display='flex';
+ if(!window.THREE){$('#m3dHint').textContent='No se ha podido cargar la librería 3D (js/lib/three-bundle.js).';return;}
+ iniciar3D();ajustar3D();construir3D();encuadrar3D();}
+function dibujar3D(){construir3D();}
+function initVista3D(){
+ $$('#m3dModo button').forEach(b=>b.onclick=()=>{if(b.disabled)return;V3.modo=b.dataset.v;$$('#m3dModo button').forEach(x=>x.classList.toggle('on',x===b));construir3D();encuadrar3D();});
+ $('#m3dSep').oninput=()=>{V3.sep=+$('#m3dSep').value;construir3D();};
+ $$('#m3dVistas [data-cam]').forEach(b=>b.onclick=()=>{const d={encuadrar:null,iso:[.55,.45,.75],frente:[0,0,1],arriba:[0,1,.0001],lado:[1,0,0]}[b.dataset.cam];encuadrar3D(d);});
+ $('#m3dImagen').onclick=()=>{const v=V3.T;if(!v)return;v.r.render(v.scene,v.cam);const a=document.createElement('a');a.href=$('#c3d').toDataURL('image/png');a.download=nomArchivo(V3.m)+'_3D.png';a.click();};
  $('#m3dCerrar').onclick=()=>$('#modal3d').style.display='none';
- $('#modal3d').addEventListener('click',ev=>{if(ev.target.id==='modal3d')$('#modal3d').style.display='none';});
- window.addEventListener('resize',()=>{if($('#modal3d').style.display==='flex')dibujar3D();});}
+ $('#modal3d').addEventListener('click',ev=>{if(ev.target.id==='modal3d')$('#modal3d').style.display='none';});}

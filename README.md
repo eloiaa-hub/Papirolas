@@ -1,6 +1,6 @@
 # Papirolas
 
-Programa para **aprender papiroflexia y doblar figuras**, pensado para usarlo en clase. Funciona sin conexión: basta con abrir `index.html` en Chrome, Edge o Firefox.
+Programa para **aprender papiroflexia y doblar figuras**, pensado para usarlo en clase. Funciona sin conexión: abre `Papirolas.html` (o la portada `index.html`) en Chrome, Edge o Firefox. **Por Eloi A.A.**
 
 ## Manual
 
@@ -30,7 +30,9 @@ Cada figura indica su diseño junto al título (todas las actuales son **tradici
 ## Estructura
 
 ```
-index.html        Página y estructura de las pestañas
+index.html        Portada (web principal)
+Papirolas.html    El programa
+js/lib/           Three.js (visor 3D, licencia MIT)
 css/estilos.css   Estilos
 js/motor.js       Motor de plegado plano: caras, capas, simetrías, pliegues compuestos y patrón de pliegues
 js/figuras.js     Figuras y demostraciones (datos)
@@ -67,3 +69,7 @@ En `js/figuras.js`, cada paso describe sus pliegues con puntos del **papel origi
 El simulador trabaja con el papel plano, como en los diagramas. Los pliegues aplastado y pétalo de las figuras guiadas se muestran como una transición entre el antes y el después; en el Taller libre no se pueden hacer (ni tampoco el hundido). La vista 3D de figura abierta es aproximada.
 
 Programa en desarrollo, que se entrega «tal cual».
+
+## Licencias
+
+Programa: EUPL-1.2 (`LICENSE`) · Manual: CC BY-SA 4.0 (`LICENCIA-MANUAL.txt`) · Three.js: MIT (`js/lib/three-LICENSE.txt`). Los diagramas de Jo Nakashima no se incluyen: el programa enlaza a su web.
