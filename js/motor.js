@@ -75,6 +75,11 @@ function applyOp(st,r){
    if(!fb){let bd=1e9;for(const f of st.faces){const d=dist(centroid(f.o),c);if(d<bd){bd=d;fb=f;}}}
    return {o:fa.o,Mb:fb.M,Ma:fa.M,zb:fb.z,za:fa.z};});
   return {st:cloneSt(s),anim:{type:'morph',pairs,creases:st.creases}};}
+ if(r.f==='mapa'){/* cada zona (polígono convexo en coordenadas actuales) se mueve con su isometría; capas por profundidad */
+  const out=[];for(const f of st.faces){const cur=curPoly(f),Mi=invM(f.M);
+   for(const g of r.regs){if(g.sel&&!g.sel(f))continue;const c=convexClip(cur,g.poly);if(c.length<3||Math.abs(area(c))<1e-10)continue;
+    const flip=detM(g.M)<0;out.push({o:c.map(p=>ap(Mi,p)),M:mulM(g.M,f.M),z:(g.d||0)*100000+(flip?-f.z:f.z),tag:g.tag?(f.tag||[]).concat([g.tag]):f.tag});}}
+  const ns=cloneSt(st);ns.faces=out;normZ(ns.faces);return {st:ns,anim:null};}
  if(r.f==='partir'){const {keep,mov}=splitFaces(st,r.P,r.u,1,null);const ns=cloneSt(st);ns.faces=keep.concat(mov).map(f=>({o:f.o,M:f.M,z:f.z,tag:f.tag}));return {st:ns,anim:null};}
  if(r.f==='ordenar'){const ns=cloneSt(st);ns.faces.forEach(f=>{const o=centroid(f.o),c=centroid(curPoly(f));f.z=r.z(o[0],o[1],c[0],c[1],f);});normZ(ns.faces);return {st:ns,anim:null};}
  if(r.f==='girar'){const b=stateBox(st),cx=(b.x0+b.x1)/2,F=[-1,0,0,1,2*cx,0];const ns=cloneSt(st);
@@ -105,6 +110,7 @@ function applyOp(st,r){
 function resolve(op,st){
  if(op.f==='girar'||op.f==='rotar')return {f:op.f,ang:op.ang||0};
  if(op.f==='ordenar')return {f:'ordenar',z:op.z};
+ if(op.f==='mapa'){const regs=op.regs({p:(x,y)=>posOf(st,[x,y]),st});return {f:'mapa',regs:regs.map(g=>Object.assign({},g,{sel:g.sel?(f=>{const c=centroid(f.o);return g.sel(c[0],c[1],f);}):null}))};}
  if(op.f==='partir'){const L=op.linea({p:(x,y)=>posOf(st,[x,y]),st});return {f:'partir',P:L[0],u:nrm(sub(L[1],L[0]))};}
  if(op.f==='compuesto'){const S0={p:(x,y)=>posOf(st,[x,y]),st};let s=st;const subs=[];
   for(const so of op.subs){const r=so.P?so:resolve(so,s);subs.push(r);s=applyOp(s,r).st;}

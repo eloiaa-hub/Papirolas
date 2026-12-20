@@ -15,7 +15,9 @@ Programa para **aprender papiroflexia y doblar figuras**, pensado para usarlo en
   - Bases: *Base cometa*
   - Bases: *Base preliminar, Base pájaro* (con pliegues aplastado y pétalo)
   - Figuras fáciles: *Vaso, Sombrero, Avión dardo, Comecocos, Cara de perro, Cara de gato, Tulipán, Pez, Velero, Cisne, Corazón*
-  - Figuras avanzadas: *Grulla*
+  - Clásicas: *Casa, Pajarita, Barco*
+  - Figuras avanzadas: *Grulla, Pájaro que bate las alas*
+  - Modulares y 3D: *Molinillo, Caja masu, Estrella ninja*
 - **Vista 3D** (capas separadas o figura abierta), **modo clase** para la pizarra digital y **lectura en voz alta** de los pasos.
 - **Imprimir / exportar**: diagrama, fichas para el alumno (escribir o dibujar los pasos), hoja con las líneas del modelo para recortar y doblar, y patrón de pliegues en **SVG** o **DXF** para la láser o la CNC.
 - **Taller libre**: un papel virtual (cuadrado, rombo, A4 o tira) que se dobla con el ratón, en modo «punto sobre punto» o «línea por 2 puntos». Hace pliegues valle, monte, marcar, invertido interior y exterior, y cortes, en todas las capas o solo en la de encima. Puntos de referencia de tercios, cuartos y cruces de marcas, adornos (ojos, nariz, líneas) y pantalla táctil. Cada pliegue queda apuntado como un paso que puedes explicar, reordenar o borrar, ver en el visor o en 3D, imprimir, exportar y guardar (`.papiro.json`).
@@ -52,6 +54,7 @@ En `js/figuras.js`, cada paso describe sus pliegues con puntos del **papel origi
 - `sel:(x,y)=>…` elige qué capas se doblan (según la posición original del trozo de papel).
 - `f`: `valle`, `monte`, `marcar`, `interior`, `exterior`, `cortar`, `girar`, `rotar`.
 - `lim` limita la zona que se mueve; `tag` etiqueta las caras movidas para usarlas después (`sel:(x,y,f)=>tieneTag(f,'…')`).
+- `mapa` mueve cada zona del papel con su propia isometría (así se recogen la base molino o se abre un sombrero en rombo).
 - `compuesto` agrupa varios pliegues que ocurren a la vez (aplastado, pétalo, recoger una base) y se anima como una transición.
 
 ## Limitaciones

@@ -236,6 +236,180 @@ MODELOS.push(
  {id:'grulla',nombre:'Grulla',grupo:'Figuras avanzadas',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',desc:'La figura más famosa del origami, símbolo de paz y buena suerte.',pasos:GRULLA,
   fin:'Separa un poco las alas y sopla por el agujero de abajo para inflar el cuerpo. Dice la leyenda que quien dobla mil grullas puede pedir un deseo.'});
 
+/* ---------- Base molino (molinillo y pajarita) ----------
+   Estado plegado calculado buscando en la cuadrícula 4×4 con diagonales un plegado plano con simetría de giro de 90°
+   y el centro plano. Cada triángulo: 3 vértices, isometría y profundidad de capa (coordenadas ×4, papel de -4 a 4). */
+const MOLINO_T=[[-3,-3,-4,-4,-2,-4,1,0,0,-1,0,-4,1],[-3,-3,-2,-4,-2,-2,1,0,0,-1,0,-4,1],[-3,-3,-2,-2,-4,-2,0,-1,1,0,0,-4,2],[-3,-3,-4,-2,-4,-4,0,-1,1,0,0,-4,2],[-3,-1,-4,-2,-2,-2,0,-1,1,0,0,-4,2],[-3,-1,-2,-2,-2,0,-1,0,0,1,-4,0,1],[-3,-1,-2,0,-4,0,-1,0,0,1,-4,0,1],[-3,-1,-4,0,-4,-2,0,-1,1,0,0,-4,2],[-3,1,-4,0,-2,0,-1,0,0,1,-4,0,1],[-3,1,-2,0,-2,2,-1,0,0,1,-4,0,1],[-3,1,-2,2,-4,2,-1,0,0,1,-4,0,1],[-3,1,-4,2,-4,0,-1,0,0,1,-4,0,1],[-3,3,-4,2,-2,2,-1,0,0,1,-4,0,1],[-3,3,-2,2,-2,4,0,-1,1,0,-4,0,2],[-3,3,-2,4,-4,4,0,-1,1,0,-4,0,2],[-3,3,-4,4,-4,2,-1,0,0,1,-4,0,1],[-1,-3,-2,-4,0,-4,1,0,0,-1,0,-4,1],[-1,-3,0,-4,0,-2,1,0,0,-1,0,-4,1],[-1,-3,0,-2,-2,-2,1,0,0,-1,0,-4,1],[-1,-3,-2,-2,-2,-4,1,0,0,-1,0,-4,1],[-1,-1,-2,-2,0,-2,1,0,0,1,0,0,0],[-1,-1,0,-2,0,0,1,0,0,1,0,0,0],[-1,-1,0,0,-2,0,1,0,0,1,0,0,0],[-1,-1,-2,0,-2,-2,1,0,0,1,0,0,0],[-1,1,-2,0,0,0,1,0,0,1,0,0,0],[-1,1,0,0,0,2,1,0,0,1,0,0,0],[-1,1,0,2,-2,2,1,0,0,1,0,0,0],[-1,1,-2,2,-2,0,1,0,0,1,0,0,0],[-1,3,-2,2,0,2,1,0,0,-1,0,4,1],[-1,3,0,2,0,4,1,0,0,-1,0,4,1],[-1,3,0,4,-2,4,0,-1,1,0,-4,0,2],[-1,3,-2,4,-2,2,0,-1,1,0,-4,0,2],[1,-3,0,-4,2,-4,0,-1,1,0,4,0,2],[1,-3,2,-4,2,-2,0,-1,1,0,4,0,2],[1,-3,2,-2,0,-2,1,0,0,-1,0,-4,1],[1,-3,0,-2,0,-4,1,0,0,-1,0,-4,1],[1,-1,0,-2,2,-2,1,0,0,1,0,0,0],[1,-1,2,-2,2,0,1,0,0,1,0,0,0],[1,-1,2,0,0,0,1,0,0,1,0,0,0],[1,-1,0,0,0,-2,1,0,0,1,0,0,0],[1,1,0,0,2,0,1,0,0,1,0,0,0],[1,1,2,0,2,2,1,0,0,1,0,0,0],[1,1,2,2,0,2,1,0,0,1,0,0,0],[1,1,0,2,0,0,1,0,0,1,0,0,0],[1,3,0,2,2,2,1,0,0,-1,0,4,1],[1,3,2,2,2,4,1,0,0,-1,0,4,1],[1,3,2,4,0,4,1,0,0,-1,0,4,1],[1,3,0,4,0,2,1,0,0,-1,0,4,1],[3,-3,2,-4,4,-4,0,-1,1,0,4,0,2],[3,-3,4,-4,4,-2,-1,0,0,1,4,0,1],[3,-3,4,-2,2,-2,-1,0,0,1,4,0,1],[3,-3,2,-2,2,-4,0,-1,1,0,4,0,2],[3,-1,2,-2,4,-2,-1,0,0,1,4,0,1],[3,-1,4,-2,4,0,-1,0,0,1,4,0,1],[3,-1,4,0,2,0,-1,0,0,1,4,0,1],[3,-1,2,0,2,-2,-1,0,0,1,4,0,1],[3,1,2,0,4,0,-1,0,0,1,4,0,1],[3,1,4,0,4,2,0,-1,1,0,0,4,2],[3,1,4,2,2,2,0,-1,1,0,0,4,2],[3,1,2,2,2,0,-1,0,0,1,4,0,1],[3,3,2,2,4,2,0,-1,1,0,0,4,2],[3,3,4,2,4,4,0,-1,1,0,0,4,2],[3,3,4,4,2,4,1,0,0,-1,0,4,1],[3,3,2,4,2,2,1,0,0,-1,0,4,1]];
+/* Zonas del molinillo para un cuadrado de centro c y semilado h (en coordenadas actuales) */
+function molinoRegs(c,h){const k=h/4;return MOLINO_T.map(t=>{const v=[[t[0],t[1]],[t[2],t[3]],[t[4],t[5]]].map(p=>[c[0]+p[0]*k,c[1]+p[1]*k]);
+ const a=t[6],b=t[7],cc=t[8],d=t[9];const M=[a,b,cc,d,c[0]-(a*c[0]+cc*c[1])+k*t[10],c[1]-(b*c[0]+d*c[1])+k*t[11]];
+ const cen=centroid(v),grow=v.map(p=>add(cen,mulS(sub(p,cen),1.0001)));return {poly:grow,M,d:t[12]};});}
+/* Líneas del molinillo que se doblan: aristas entre triángulos con distinta transformación */
+const MOLINO_PL=(()=>{const L=[],k=p=>p.join(',');const T=MOLINO_T.map(t=>({v:[[t[0],t[1]],[t[2],t[3]],[t[4],t[5]]],M:t.slice(6,12).join(',')}));
+ for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const sh=T[i].v.filter(p=>T[j].v.some(q=>k(p)===k(q)));if(sh.length===2&&T[i].M!==T[j].M)L.push(sh);}
+ return L;})();
+function molinoLineas(c,h){const k=h/4;return MOLINO_PL.map(l=>['valle',[c[0]+l[0][0]*k,c[1]+l[0][1]*k],[c[0]+l[1][0]*k,c[1]+l[1][1]*k]]);}
+
+/* ---------- Figuras de nivel medio y avanzado ---------- */
+/* Pájaro que bate las alas: base pájaro + cuello y cola sin estrechar */
+function pataAncha(lado,tag){const lin=s=>{const g=G(s),Q=g.P(0,.3),down=[0,1],tgt=nrm([lado*.75,-.66]);return [Q,add(Q,nrm(add(down,tgt)))];};
+ return {f:'interior',linea:lin,mover:s=>add(G(s).P(0,-1),[lado*.004,0]),tag,lim:s=>{const g=G(s);return [[g.C,g.P(0,-1),g.P(lado,0)]];}};}
+const PAJARO_ALAS=pasosPajaro().concat([
+ {t:'Haz un pliegue invertido interior con cada punta de abajo: súbelas entre las alas, una a cada lado. Serán el cuello y la cola.',tip:'Aquí no se estrechan las puntas: así el pájaro aletea mejor.',ops:[pataAncha(-1,'cuello'),pataAncha(1,'cola')]},
+ {t:'Haz otro pliegue invertido interior en la punta del cuello para la cabeza.',ops:[{f:'interior',
+  linea:s=>{const g=G(s),Q=g.P(0,.3),dir=nrm(add([0,1],nrm([-.75,-.66]))),T1=reflP(Q,dir,g.P(0,-1)),Hh=lerp(T1,Q,.22),nd=nrm(sub(T1,Hh)),hd=nrm([-.85,.55]);return [Hh,add(Hh,nrm(add(nd,hd)))];},
+  mover:s=>{const g=G(s),Q=g.P(0,.3),dir=nrm(add([0,1],nrm([-.75,-.66])));return reflP(Q,dir,g.P(0,-1));},sel:(x,y,f)=>tieneTag(f,'cuello')}]},
+ {t:'Baja un poco las alas, una hacia delante y otra hacia atrás, por la línea que une el cuello y la cola.',ops:[
+  {f:'valle',linea:s=>{const g=G(s);return [g.P(-1,R2-1+.12),g.P(1,R2-1+.12)];},mover:s=>G(s).P(0,1.6),sel:(x,y,f)=>tieneTag(f,'petaloT')},
+  {f:'monte',linea:s=>{const g=G(s);return [g.P(-1,R2-1+.12),g.P(1,R2-1+.12)];},mover:s=>G(s).P(0,1.6),sel:(x,y,f)=>tieneTag(f,'petaloD')}]}
+]);
+
+/* Casa: el tejado sale de aplastar la parte de arriba de cada solapa */
+function aplastarTejado(lado){/* lado -1: solapa izquierda (bisagra x=.25), +1: derecha (bisagra x=.75) */
+ const hx=lado<0?.25:.75,fx=.5;const a=[hx,.5],b=[fx,.5],c=[fx,.75],d=[hx,.75];
+ const L1=lado<0?((x,y)=>x<.25&&y>.5):((x,y)=>x>.75&&y>.5),L2=lado<0?((x,y)=>x<.25&&y<.5):((x,y)=>x>.75&&y<.5),tg='t2'+lado;
+ const arriba=s=>[[d,c,a]];
+ return [
+  {f:'valle',linea:s=>[a,c],mover:s=>lerp(b,mid(a,c),.3),sel:L1,lim:arriba},
+  {f:'valle',linea:s=>[a,d],mover:s=>lerp(mid(c,d),a,.2),sel:L2,lim:s=>[[d,c,a],[a,c,d]]},
+  {f:'valle',linea:s=>[a,c],mover:s=>lerp(b,mid(a,c),.3),sel:L2,lim:arriba,tag:tg},
+  {f:'valle',linea:s=>[a,d],mover:s=>lerp(mid(c,d),a,.2),sel:(x,y,f)=>tieneTag(f,tg),lim:arriba}];}
+
+MODELOS.push(
+ {id:'casa',nombre:'Casa',grupo:'Clásicas',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
+  desc:'La casita tradicional. Aquí se aprende el pliegue aplastado.',
+  pasos:[
+  {t:'Cara blanca arriba. Dobla por la mitad bajando el borde de arriba hasta el de abajo.',ops:[{f:'valle',onto:s=>[s.p(.5,0),s.p(.5,1)]}]},
+  {t:'Marca la línea central vertical (dobla por la mitad y desdobla).',ops:[{f:'marcar',linea:s=>[[.5,.5],[.5,1]],mover:s=>[.2,.8]}]},
+  {t:'Lleva los bordes izquierdo y derecho hasta la línea central.',ops:[{f:'valle',linea:s=>[[.25,.5],[.25,1]],mover:s=>[.1,.8]},{f:'valle',linea:s=>[[.75,.5],[.75,1]],mover:s=>[.9,.8]}]},
+  {t:'Marca en cada solapa la diagonal de su cuadrado de arriba (dobla la esquina interior hacia fuera y desdobla).',ops:[
+   {f:'marcar',linea:s=>[[.25,.5],[.5,.75]],mover:s=>[.45,.55],lim:s=>[[[.25,.75],[.5,.75],[.25,.5]]]},
+   {f:'marcar',linea:s=>[[.75,.5],[.5,.75]],mover:s=>[.55,.55],lim:s=>[[[.75,.75],[.5,.75],[.75,.5]]]}]},
+  {t:'Pliegue aplastado: abre la solapa izquierda por arriba, mete el dedo y aplasta la parte de arriba formando un triángulo: será el tejado.',
+   tip:'La línea del centro del triángulo tiene que quedar justo sobre el borde de la solapa.',ops:[{f:'compuesto',subs:aplastarTejado(-1),
+   lineas:s=>[['valle',[.25,.5],[.5,.75]],['valle',[.25,.5],[0,.75]],['monte',[.25,.5],[.25,.75]]],flechas:s=>[[[.47,.52],[.05,.72]]]}]},
+  {t:'Haz lo mismo con la solapa derecha.',ops:[{f:'compuesto',subs:aplastarTejado(1),
+   lineas:s=>[['valle',[.75,.5],[.5,.75]],['valle',[.75,.5],[1,.75]],['monte',[.75,.5],[.75,.75]]],flechas:s=>[[[.53,.52],[.95,.72]]]}]}
+  ],fin:'¡Ya tienes la casa! Las solapas del centro son las puertas: dibuja las ventanas y el pomo.',
+  deco:s=>[{t:'c',p:[.46,.88],r:.012,f:'#3a2a2a'},{t:'c',p:[.54,.88],r:.012,f:'#3a2a2a'},
+   {t:'l',a:[.5,.6],b:[.5,.7],w:.004}]},
+
+ {id:'molinillo',nombre:'Molinillo',grupo:'Modulares y 3D',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
+  desc:'El molinillo de viento con la base molino, sin tijeras. Clávalo en un palito y sopla.',
+  pasos:[
+  {t:'Cara blanca arriba. Marca las dos medianas (dobla por la mitad en los dos sentidos y desdobla).',ops:[
+   {f:'marcar',linea:s=>[[0,.5],[1,.5]],mover:s=>[.5,.1]},{f:'marcar',linea:s=>[[.5,0],[.5,1]],mover:s=>[.1,.5]}]},
+  {t:'Lleva los cuatro bordes hasta la línea central y desdobla cada vez.',ops:[
+   {f:'marcar',linea:s=>[[.25,0],[.25,1]],mover:s=>[.1,.5]},{f:'marcar',linea:s=>[[.75,0],[.75,1]],mover:s=>[.9,.5]},
+   {f:'marcar',linea:s=>[[0,.25],[1,.25]],mover:s=>[.5,.1]},{f:'marcar',linea:s=>[[0,.75],[1,.75]],mover:s=>[.5,.9]}]},
+  {t:'Da la vuelta y lleva las cuatro esquinas al centro, marcando y desdoblando cada vez.',ops:[{f:'girar'}].concat([[0,0],[1,0],[1,1],[0,1]].map(c=>({f:'marcar',onto:s=>[s.p(c[0],c[1]),s.p(.5,.5)]}))).concat([{f:'girar'}])},
+  {t:'Recoge el molinillo: lleva los bordes al centro por las marcas y saca hacia fuera las esquinas, una a una y siempre girando en el mismo sentido. Aplasta.',
+   tip:'Hazlo esquina por esquina: dobla un borde, saca la esquina hacia el lado y aplástala formando un triángulo.',ops:[{f:'compuesto',subs:[{f:'mapa',regs:s=>molinoRegs([.5,.5],.5)}],
+   lineas:s=>molinoLineas([.5,.5],.5),flechas:s=>[[[.98,.02],[.62,.38]],[[.02,.98],[.38,.62]]]}]}
+  ],fin:'¡Listo! Clava un alfiler en el centro, sujétalo a un palito (con una cuenta detrás para que gire suelto) y sopla.'},
+
+ {id:'pajarita',nombre:'Pajarita',grupo:'Clásicas',nivel:3,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',
+  desc:'El símbolo de la papiroflexia española. Sale de la base molino de un cuadrado doblado con las esquinas al centro.',
+  pasos:[
+  {t:'Cara blanca arriba y en rombo. Marca las dos diagonales (dobla y desdobla).',ops:[
+   {f:'marcar',onto:s=>[s.p(0,1),s.p(1,0)]},{f:'marcar',onto:s=>[s.p(0,0),s.p(1,1)]}]},
+  {t:'Lleva las cuatro esquinas al centro.',ops:[[0,0],[1,0],[1,1],[0,1]].map(c=>({f:'valle',onto:s=>[s.p(c[0],c[1]),s.p(.5,.5)]}))},
+  {t:'Da la vuelta.',ops:[{f:'girar'}]},
+  {t:'Marca las medianas del cuadrado y lleva cada borde al centro marcando y desdoblando.',ops:[
+   {f:'marcar',linea:s=>{const C=s.p(.5,.5);return [C,add(C,[1,0])];},mover:s=>add(s.p(.5,.5),[0,-.1])},
+   {f:'marcar',linea:s=>{const C=s.p(.5,.5);return [C,add(C,[0,1])];},mover:s=>add(s.p(.5,.5),[-.1,0])}].concat(
+   [[-1,0],[1,0],[0,-1],[0,1]].map(v=>({f:'marcar',linea:s=>{const C=s.p(.5,.5),h=R2/4,P=add(C,mulS(v,h/2));return [P,add(P,[v[1],v[0]])];},mover:s=>add(s.p(.5,.5),mulS(v,R2/4*.9))})))},
+  {t:'Recoge la base molino: lleva los bordes al centro por las marcas sacando las esquinas hacia fuera, siempre girando en el mismo sentido.',
+   tip:'Es como el molinillo, pero con el cuadrado ya doblado con las esquinas al centro.',ops:[{f:'compuesto',subs:[{f:'mapa',regs:s=>molinoRegs(s.p(.5,.5),R2/4)}],
+   lineas:s=>molinoLineas(s.p(.5,.5),R2/4)}]},
+  {t:'Gira el modelo para que quede como una M: el centro en punta hacia arriba y las solapas colgando.',ops:[{f:'rotar',ang:45}]},
+  {t:'Dobla por la mitad por la línea vertical: la mitad izquierda va sobre la derecha.',ops:[{f:'valle',linea:s=>{const C=s.p(.5,.5);return [C,add(C,[0,1])];},mover:s=>add(s.p(.5,.5),[-.1,0])}]},
+  {t:'Saca la cola: tira hacia fuera de la solapa de abajo (la de delante) y aplánala hacia la derecha.',ops:[{f:'valle',
+   linea:s=>{const b=stateBox(s.st);return [[b.x1,b.y0],[b.x1,b.y1]];},mover:s=>{const b=stateBox(s.st),w=b.x1-b.x0;return [b.x1-w*.2,b.y1-w*.2];},capas:'sup',
+   lim:s=>{const b=stateBox(s.st),w=b.x1-b.x0;return [[[b.x0,b.y0+w],[b.x1,b.y0+w],[b.x1,b.y1]],[[b.x1,b.y0+w],[b.x0,b.y1],[b.x1,b.y1]]];}}]},
+  {t:'Saca la cabeza: tira hacia arriba de la solapa de arriba (la de delante) y aplánala.',ops:[{f:'valle',
+   linea:s=>{const b=stateBox(s.st);return [[b.x0,b.y0],[b.x1,b.y0]];},mover:s=>{const b=stateBox(s.st),w=b.x1-b.x0;return [b.x0+w*.8,b.y0+w*.2];},capas:'sup',
+   lim:s=>{const b=stateBox(s.st),w=b.x1-b.x0;return [[[b.x0,b.y0],[b.x0+w,b.y0+w],[b.x1,b.y0]]];}}]}
+  ],fin:'¡La pajarita! Sepárale un poco las patas para que se tenga de pie. Miguel de Unamuno las hacía de niño y escribió sobre ellas.'}
+);
+/* Abrir un triángulo (sombrero) y aplastarlo en rombo: cada cara se dobla por su eje y va a un lado */
+function abrirRombo(T,Lb,front){/* T vértice de arriba, Lb esquina izquierda de la base; front(f): capa de delante */
+ const cx=T[0],Bn=[cx,T[1]+dist(T,Lb)];
+ const a1=Math.atan2(Lb[1]-T[1],Lb[0]-T[0]),a2=Math.atan2(Bn[1]-T[1],Bn[0]-T[0]),F=rotAbout((a2-a1)*180/Math.PI,T),Rc=[-1,0,0,1,2*cx,0];
+ const big=10,L=[[cx-big,T[1]-big],[cx,T[1]-big],[cx,T[1]+big],[cx-big,T[1]+big]],Rr=[[cx,T[1]-big],[cx+big,T[1]-big],[cx+big,T[1]+big],[cx,T[1]+big]];
+ return [{poly:L,M:F,d:2,sel:(x,y,f)=>front(f)},{poly:Rr,M:mulM(F,Rc),d:1,sel:(x,y,f)=>front(f)},
+  {poly:L,M:mulM(Rc,F),d:1,sel:(x,y,f)=>!front(f)},{poly:Rr,M:mulM(mulM(Rc,F),Rc),d:0,sel:(x,y,f)=>!front(f)}];}
+const H2=R2/2;
+MODELOS.push(
+ {id:'barco',nombre:'Barco',grupo:'Clásicas',nivel:2,papel:{w:1,h:R2},inicio:'recto',cara:'color',
+  desc:'El barquito de papel de toda la vida, que sale del sombrero.',
+  pasos:[
+  {t:'Folio en vertical. Dobla por la mitad bajando el borde de arriba hasta el de abajo.',ops:[{f:'valle',onto:s=>[s.p(.5,0),s.p(.5,R2)]}]},
+  {t:'Marca la línea central vertical.',ops:[{f:'marcar',linea:s=>[s.p(.5,H2),s.p(.5,R2)],mover:s=>s.p(0,R2)}]},
+  {t:'Lleva las dos esquinas de arriba hasta la línea central.',ops:[
+   {f:'valle',linea:s=>[s.p(.5,H2),s.p(0,H2+.5)],mover:s=>s.p(0,H2)},{f:'valle',linea:s=>[s.p(.5,H2),s.p(1,H2+.5)],mover:s=>s.p(1,H2)}]},
+  {t:'Sube la tira de abajo (capa de delante) por encima de los triángulos y dobla hacia atrás las puntitas que sobresalen.',ops:[
+   {f:'valle',linea:s=>[s.p(0,H2+.5),s.p(1,H2+.5)],mover:s=>s.p(.5,0),sel:(x,y)=>y<H2},
+   {f:'monte',linea:s=>[[0,H2+.5],[.5,H2]],mover:s=>[.02,H2+.32],sel:(x,y)=>y<H2,capas:'sup'},
+   {f:'monte',linea:s=>[[1,H2+.5],[.5,H2]],mover:s=>[.98,H2+.32],sel:(x,y)=>y<H2,capas:'sup'}]},
+  {t:'Da la vuelta y haz lo mismo: sube la otra tira y dobla sus puntitas hacia atrás. Ya tienes el sombrero.',ops:[{f:'girar'},
+   {f:'valle',linea:s=>[s.p(0,H2+.5),s.p(1,H2+.5)],mover:s=>s.p(.5,R2),sel:(x,y)=>y>H2},
+   {f:'monte',linea:s=>[[0,H2+.5],[.5,H2]],mover:s=>[.02,H2+.32],sel:(x,y)=>y>H2,capas:'sup'},
+   {f:'monte',linea:s=>[[1,H2+.5],[.5,H2]],mover:s=>[.98,H2+.32],sel:(x,y)=>y>H2,capas:'sup'}]},
+  {t:'Abre el sombrero por abajo y aplástalo al revés, juntando las dos puntas de abajo: queda un rombo.',tip:'Mete los pulgares por la abertura y tira hacia los lados; las esquinas de abajo se juntan.',ops:[{f:'compuesto',
+   subs:[{f:'mapa',regs:s=>abrirRombo([.5,H2],[0,H2+.5],f=>{const c=centroid(f.o);return c[1]<H2;})}],
+   flechas:s=>[[[.02,H2+.48],[.45,H2+.68]],[[.98,H2+.48],[.55,H2+.68]]]}]},
+  {t:'Sube la punta de abajo, solo la capa de delante, hasta la punta de arriba. Repite por detrás.',ops:[
+   {f:'valle',onto:s=>{const b=stateBox(s.st);return [[.5,b.y1],[.5,b.y0]];},capas:'sup',tag:'f9'},
+   {f:'monte',onto:s=>{const b=stateBox(s.st);return [[.5,b.y1],[.5,b.y0]];},tag:'b10'}]},
+  {t:'Vuelve a abrir el triángulo por abajo y aplástalo en un rombo más pequeño.',ops:[{f:'compuesto',
+   subs:[{f:'mapa',regs:s=>{const b=stateBox(s.st);return abrirRombo([.5,b.y0],[b.x0,b.y1],f=>tieneTag(f,'f9')||(!tieneTag(f,'b10')&&centroid(curPoly(f))[0]>.5));}}],
+   flechas:s=>{const b=stateBox(s.st);return [[[b.x0+.01,b.y1-.01],[.47,b.y1+.15]],[[b.x1-.01,b.y1-.01],[.53,b.y1+.15]]];}}]}
+  ],fin:'Ahora coge las dos puntas de arriba y sepáralas tirando hacia los lados: aparece el barco con su vela en el centro. Míralo en «Ver en 3D».'},
+
+ {id:'masu',nombre:'Caja masu',grupo:'Modulares y 3D',nivel:2,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',
+  desc:'La caja tradicional japonesa. Con dos papeles un poco distintos de tamaño, haz caja y tapa.',
+  pasos:[
+  {t:'Cara blanca arriba y en rombo. Marca las dos diagonales.',ops:[{f:'marcar',onto:s=>[s.p(0,1),s.p(1,0)]},{f:'marcar',onto:s=>[s.p(0,0),s.p(1,1)]}]},
+  {t:'Lleva las cuatro esquinas al centro.',ops:[[0,0],[1,0],[1,1],[0,1]].map(c=>({f:'valle',onto:s=>[s.p(c[0],c[1]),s.p(.5,.5)]}))},
+  {t:'Lleva los bordes de arriba y de abajo hasta el centro, marca y desdobla.',ops:[
+   {f:'marcar',linea:s=>{const C=s.p(.5,.5),h=R2/4;return [add(C,[-1,-h/2]),add(C,[1,-h/2])];},mover:s=>add(s.p(.5,.5),[0,-R2/4*.9])},
+   {f:'marcar',linea:s=>{const C=s.p(.5,.5),h=R2/4;return [add(C,[-1,h/2]),add(C,[1,h/2])];},mover:s=>add(s.p(.5,.5),[0,R2/4*.9])}]},
+  {t:'Lleva los bordes izquierdo y derecho hasta el centro, marca y desdobla.',ops:[
+   {f:'marcar',linea:s=>{const C=s.p(.5,.5),h=R2/4;return [add(C,[-h/2,-1]),add(C,[-h/2,1])];},mover:s=>add(s.p(.5,.5),[-R2/4*.9,0])},
+   {f:'marcar',linea:s=>{const C=s.p(.5,.5),h=R2/4;return [add(C,[h/2,-1]),add(C,[h/2,1])];},mover:s=>add(s.p(.5,.5),[R2/4*.9,0])}]},
+  {t:'Abre las dos solapas de los lados (izquierda y derecha).',ops:[
+   {f:'valle',linea:s=>[s.p(0,.5),s.p(.5,1)],mover:s=>s.p(0,1),sel:(x,y)=>y-x>.5},
+   {f:'valle',linea:s=>[s.p(.5,0),s.p(1,.5)],mover:s=>s.p(1,0),sel:(x,y)=>x-y>.5}]},
+  {t:'Dobla hacia dentro los bordes largos por las marcas, que queden de pie: son dos paredes.',tip:'En el papel de verdad estos pasos se hacen en volumen: mira «Ver en 3D».',ops:[
+   {f:'valle',linea:s=>{const C=s.p(.5,.5),h=R2/4;return [add(C,[-1,-h/2]),add(C,[1,-h/2])];},mover:s=>add(s.p(.5,.5),[0,-R2/4*.9])},
+   {f:'valle',linea:s=>{const C=s.p(.5,.5),h=R2/4;return [add(C,[-1,h/2]),add(C,[1,h/2])];},mover:s=>add(s.p(.5,.5),[0,R2/4*.9])}]}
+  ],fin:'Levanta las paredes de los lados cortos, empuja las esquinas hacia dentro y dobla las solapas abiertas por encima, hasta el fondo. ¡Caja terminada! Mírala en «Ver en 3D».'}
+);
+/* Estrella ninja: dos papeles (A en x 0..1, B en x 2..3 del papel original; B se dibuja a la derecha) */
+const ES_A=(x,y)=>x<1.5,ES_B=(x,y)=>x>1.5,DX=1.2;
+MODELOS.push({id:'estrella',nombre:'Estrella ninja',grupo:'Modulares y 3D',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'color',
+ desc:'Shuriken de dos piezas. Usa dos papeles iguales, mejor de dos colores.',
+ base:st=>{st.faces.push({o:[[2,0],[3,0],[3,1],[2,1]],M:[1,0,0,1,DX-2,0],z:-1});normZ(st.faces);},
+ pasos:[
+ {t:'Usa dos papeles. Dobla cada uno por la mitad a lo largo.',ops:[
+  {f:'valle',linea:s=>[[.5,0],[.5,1]],mover:s=>[.1,.5],sel:ES_A},{f:'valle',linea:s=>[[DX+.5,0],[DX+.5,1]],mover:s=>[DX+.9,.5],sel:ES_B}]},
+ {t:'Vuelve a doblar cada uno por la mitad a lo largo: quedan dos tiras largas y estrechas.',ops:[
+  {f:'valle',linea:s=>[[.75,0],[.75,1]],mover:s=>[.9,.5],sel:ES_A},{f:'valle',linea:s=>[[DX+.25,0],[DX+.25,1]],mover:s=>[DX+.1,.5],sel:ES_B}]},
+ {t:'Dobla las puntas de cada tira en diagonal, en sentidos contrarios. Fíjate: la segunda tira es la imagen en el espejo de la primera.',ops:[
+  {f:'valle',linea:s=>[[.5,0],[.75,.25]],mover:s=>[.74,.01],sel:ES_A},{f:'valle',linea:s=>[[.75,1],[.5,.75]],mover:s=>[.51,.99],sel:ES_A},
+  {f:'valle',linea:s=>[[DX+.5,0],[DX+.25,.25]],mover:s=>[DX+.26,.01],sel:ES_B},{f:'valle',linea:s=>[[DX+.25,1],[DX+.5,.75]],mover:s=>[DX+.49,.99],sel:ES_B}]},
+ {t:'Dobla los extremos otra vez en diagonal, desde las esquinas del cuadrado del centro: quedan dos «Z» simétricas.',ops:[
+  {f:'valle',linea:s=>[[.75,.375],[.5,.125]],mover:s=>[.56,.05],sel:ES_A},{f:'valle',linea:s=>[[.5,.625],[.75,.875]],mover:s=>[.69,.95],sel:ES_A},
+  {f:'valle',linea:s=>[[DX+.25,.375],[DX+.5,.125]],mover:s=>[DX+.44,.05],sel:ES_B},{f:'valle',linea:s=>[[DX+.5,.625],[DX+.25,.875]],mover:s=>[DX+.31,.95],sel:ES_B}]},
+ {t:'Da la vuelta a la segunda pieza y colócala encima de la primera, cruzada, con los centros juntos.',ops:[{f:'compuesto',subs:[{f:'mapa',regs:s=>{
+  const cA=[.625,.5],cB=[DX+.375,.5],R=mulM(rotAbout(90,cA),[1,0,0,1,cA[0]-cB[0],cA[1]-cB[1]]),F=mulM([-1,0,0,1,2*cA[0],0],R),big=[[-9,-9],[9,-9],[9,9],[-9,9]];
+  return [{poly:big,M:[1,0,0,1,0,0],d:0,sel:ES_A},{poly:big,M:F,d:1,sel:ES_B}];}}],flechas:s=>[[[DX+.375,.5],[.68,.48]]]}]},
+ ],fin:'Para terminar, dobla en diagonal las dos puntas de la pieza de arriba por encima de la otra y mételas en sus bolsillos; da la vuelta y haz lo mismo con las otras dos puntas. ¡Estrella ninja terminada! Lánzala con cuidado, nunca hacia nadie.'});
+MODELOS.push({id:'pajaroalas',nombre:'Pájaro que bate las alas',grupo:'Figuras avanzadas',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
+ desc:'Desde la base pájaro. Al tirar de la cola, las alas suben y bajan.',pasos:PAJARO_ALAS,
+ fin:'Sujeta el pájaro por la base del cuello y tira suavemente de la cola: ¡las alas baten!'});
+
 /* Demostraciones de pliegues para «Aprender» */
 const DEMOS=[
 {id:'dValle',nombre:'Pliegue valle',texto:'El papel se dobla hacia ti: el pliegue queda hundido como un valle. Línea de trazos y flecha de punta llena.',papel:{w:1,h:1},inicio:'recto',cara:'color',

@@ -18,6 +18,15 @@ const MALLAS={
   for(let s of [1,-1]){o.push(q([[-.5,0,s*D],[.5,0,s*D],[0,H,0]],[0,.3,s],'b'));
    const hb=.15,e=.008;o.push(q([[-.5,0,s*(D+e)],[.5,0,s*(D+e)],[.5,hb,s*(zt(hb)+e)],[-.5,hb,s*(zt(hb)+e)]],[0,.3,s],'f'));}
   return o;},
+ masu(){const o=[],a=.27,h=.16,e=.006;o.push(q([[-a,0,-a],[a,0,-a],[a,0,a],[-a,0,a]],[0,-1,0],'f'));
+  const W=[[[-a,0,a],[a,0,a],[a,h,a],[-a,h,a]],[[a,0,-a],[-a,0,-a],[-a,h,-a],[a,h,-a]],[[a,0,a],[a,0,-a],[a,h,-a],[a,h,a]],[[-a,0,-a],[-a,0,a],[-a,h,a],[-a,h,-a]]];
+  const N=[[0,0,1],[0,0,-1],[1,0,0],[-1,0,0]];W.forEach((w,i)=>o.push(q(w,N[i],'f')));
+  o.push(q([[-a+e,e,-a+e],[a-e,e,-a+e],[a-e,e,a-e],[-a+e,e,a-e]],[0,1,0],'b'));return o;},
+ barco(){const o=[],L=.55,H=.22,b=.2;
+  for(const s of [1,-1])o.push(q([[-L,H,s*.01],[L,H,s*.01],[b,0,s*.06],[-b,0,s*.06]],[0,0,s],'f'));
+  o.push(q([[-L,H,.01],[0,H,.12],[-b,0,.06]],[-1,0,0],'f'),q([[L,H,.01],[0,H,.12],[b,0,.06]],[1,0,0],'f'));
+  o.push(q([[-L,H,-.01],[0,H,-.12],[-b,0,-.06]],[-1,0,0],'f'),q([[L,H,-.01],[0,H,-.12],[b,0,-.06]],[1,0,0],'f'));
+  o.push(q([[-.22,H,0],[.22,H,0],[0,H+.42,0]],[0,0,1],'f'));return o;},
  comecocos(){const o=[];for(const sx of [-1,1])for(const sz of [-1,1]){const cx=sx*.25,cz=sz*.25,a=[cx,.34,cz];
   const b=[[cx-.24,0,cz-.24],[cx+.24,0,cz-.24],[cx+.24,0,cz+.24],[cx-.24,0,cz+.24]];
   for(let i=0;i<4;i++){const p1=b[i],p2=b[(i+1)%4];const mx=(p1[0]+p2[0])/2-cx,mz=(p1[2]+p2[2])/2-cz;o.push(q([p1,p2,a],[mx,.5,mz],'f'));}}return o;}

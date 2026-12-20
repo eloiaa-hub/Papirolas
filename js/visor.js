@@ -48,7 +48,7 @@ function loadModel(m){V.m=m;V.k=0;pararAuto();
  $$('.mcard').forEach(c=>c.classList.toggle('on',c.dataset.id===m.def.id));drawStep();}
 function thumbSVG(def){const m=getModel(def),st=m.states[m.states.length-1];const view=fitView(statePts(st),.08);
  const deco=decoOf(def,st);return svgOf(view,itemsStatic(st),{invert:def.cara==='blanco',marcas:false,extra:sw=>decoSVG(deco,sw)});}
-const GRUPOS=['Preparar el papel','Bases','Figuras fáciles','Figuras avanzadas'];
+const GRUPOS=['Preparar el papel','Bases','Figuras fáciles','Clásicas','Figuras avanzadas','Modulares y 3D'];
 function buildList(){let h='',g='';
  const lista=MODELOS.slice().sort((a,b)=>GRUPOS.indexOf(a.grupo)-GRUPOS.indexOf(b.grupo));
  for(const d of lista){if(d.grupo!==g){g=d.grupo;h+=`<h4>${esc(g)}</h4>`;}
