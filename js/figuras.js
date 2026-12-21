@@ -367,7 +367,7 @@ MODELOS.push(
    flechas:s=>{const b=stateBox(s.st);return [[[b.x0+.01,b.y1-.01],[.47,b.y1+.15]],[[b.x1-.01,b.y1-.01],[.53,b.y1+.15]]];}}]}
   ],fin:'Ahora coge las dos puntas de arriba y sepáralas tirando hacia los lados: aparece el barco con su vela en el centro. Míralo en «Ver en 3D».'},
 
- {id:'masu',nombre:'Caja masu',grupo:'Modulares y 3D',nivel:2,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',
+ {id:'masu',montaje:'masu',nombre:'Caja masu',grupo:'Modulares y 3D',nivel:2,papel:{w:1,h:1},inicio:'rombo',cara:'blanco',
   desc:'La caja tradicional japonesa. Con dos papeles un poco distintos de tamaño, haz caja y tapa.',
   pasos:[
   {t:'Cara blanca arriba y en rombo. Marca las dos diagonales.',ops:[{f:'marcar',onto:s=>[s.p(0,1),s.p(1,0)]},{f:'marcar',onto:s=>[s.p(0,0),s.p(1,1)]}]},

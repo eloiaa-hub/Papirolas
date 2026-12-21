@@ -83,7 +83,7 @@ function encuadrar3D(dir){const v=V3.T;if(!v)return;const T=v.T,box=new T.Box3()
  const D=new T.Vector3(...(dir||[.55,.45,.75])).normalize();v.cam.position.copy(sph.center).addScaledVector(D,d);v.cam.near=d/100;v.cam.far=d*100;v.cam.updateProjectionMatrix();
  v.ctl.target.copy(sph.center);v.ctl.update();pedir3D();}
 function abrir3D(m){V3.m=m;const tiene=!!MALLAS[m.def.id];$('#m3dAbierta').disabled=!tiene;V3.modo=tiene?'abierta':'capas';
- const mon=!!(m.def.montaje&&MONTAJES[m.def.montaje]);$('#m3dMontaje').hidden=!mon;if(mon){V3.modo='montaje';V3.t=0;}
+ const mon=!!(m.def.montaje&&MONTAJES[m.def.montaje]);$('#m3dMontaje').hidden=!mon;$('#m3dMontaje').textContent=m.def.montaje==='masu'?tr('📦 Formar la caja'):tr('🧩 Montaje');if(mon){V3.modo='montaje';V3.t=0;}
  $$('#m3dModo button').forEach(b=>b.classList.toggle('on',b.dataset.v===V3.modo));
  $('#m3dTit').textContent=tr('Vista 3D')+' · '+m.def.nombre;$('#modal3d').style.display='flex';
  if(!window.THREE){$('#m3dHint').textContent=tr('No se ha podido cargar la librería 3D (js/lib/three-bundle.js).');return;}
