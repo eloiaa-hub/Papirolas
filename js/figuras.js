@@ -341,7 +341,7 @@ function abrirRombo(T,Lb,front){/* T vértice de arriba, Lb esquina izquierda de
   {poly:L,M:mulM(Rc,F),d:1,sel:(x,y,f)=>!front(f)},{poly:Rr,M:mulM(mulM(Rc,F),Rc),d:0,sel:(x,y,f)=>!front(f)}];}
 const H2=R2/2;
 MODELOS.push(
- {id:'barco',nombre:'Barco',grupo:'Clásicas',nivel:2,papel:{w:1,h:R2},inicio:'recto',cara:'color',
+ {id:'barco',montaje:'barco',nombre:'Barco',grupo:'Clásicas',nivel:2,papel:{w:1,h:R2},inicio:'recto',cara:'color',
   desc:'El barquito de papel de toda la vida, que sale del sombrero.',
   pasos:[
   {t:'Folio en vertical. Dobla por la mitad bajando el borde de arriba hasta el de abajo.',ops:[{f:'valle',onto:s=>[s.p(.5,0),s.p(.5,R2)]}]},
@@ -462,7 +462,7 @@ function estrecharRana(txt,Gf0){let fijo=null;const Gf=Gf0?(s=>fijo||(fijo=Gf0(s
   {f:'valle',linea:s=>lin(s,-1),mover:s=>Gf(s).P(.3,-.3),lim:s=>[[...H(s),K(s)]],tag:'nd'}]};}
 const esPetalo=(...ts)=>(x,y,f)=>ts.some(t=>tieneTag(f,'pt'+t));
 MODELOS.push(
- {id:'lirio',nombre:'Lirio',grupo:'Figuras avanzadas',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
+ {id:'lirio',montaje:'lirio',nombre:'Lirio',grupo:'Figuras avanzadas',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',
   desc:'Flor tradicional que sale de la base rana. Ideal para hacer ramos.',
   pasos:pasosBaseRana().concat([
    {t:'Baja las solapas de arriba: las de delante hacia delante y las de detrás hacia atrás, por la línea de las esquinas.',tip:'En el papel: baja la de delante, pasa página y baja la siguiente; da la vuelta y repite.',ops:[
@@ -541,7 +541,7 @@ MODELOS.push(
   {t:'Da la vuelta.',ops:[{f:'girar'}]},
   {t:'Baja la otra ala igual que la primera.',ops:[{f:'valle',linea:s=>ala(s,s.p(0,R2),.12),mover:s=>s.p(0,R2),sel:(x,y)=>x<.5}]}],
   fin:'Abre las alas en horizontal y lánzalo suave, sin fuerza, un poco hacia abajo: planea despacio. Si cae de morro, dobla un poco hacia arriba el borde de atrás de las alas.'},
- {id:'loto',nombre:'Flor de loto',grupo:'Clásicas',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:15,kw:'flor nenufar',
+ {id:'loto',montaje:'loto',nombre:'Flor de loto',grupo:'Clásicas',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:15,kw:'flor nenufar',
   desc:'Esquinas al centro una y otra vez; al final se sacan los pétalos. Mejor con papel grande y fino.',
   pasos:[
   {t:'Cara blanca arriba. Marca las dos diagonales (dobla y desdobla).',ops:[
@@ -566,7 +566,7 @@ MODELOS.push(
   {t:'Haz un pliegue invertido interior en la punta de arriba para la cabeza: mete la punta hacia dentro y hacia delante.',ops:[{f:'interior',linea:s=>{const T=s.p(0,0),L=lerp(s.p(1,1),s.p(0,1),.42),R=lerp(s.p(1,1),s.p(1,0),.42),M=lerp(L,R,.5);
     return [lerp(T,M,.36),lerp(T,lerp(L,R,.3),.2)];},mover:s=>s.p(0,0)}]}],
   fin:'Abre un poco la parte de abajo para que se sostenga de pie y dibújale los ojos. ¡Pingüino terminado!'},
- {id:'cajaestrella',nombre:'Caja estrella',grupo:'Modulares y 3D',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:25,baseT:'rana',kw:'caja estrella cuenco',
+ {id:'cajaestrella',montaje:'cajaestrella',nombre:'Caja estrella',grupo:'Modulares y 3D',nivel:3,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:25,baseT:'rana',kw:'caja estrella cuenco',
   desc:'Una cajita con forma de estrella que sale de la base rana.',
   pasos:pasosBaseRana().concat([
    {t:'Baja las solapas de arriba: las de delante hacia delante y las de detrás hacia atrás, por la línea de las esquinas.',tip:'En el papel: baja la de delante, pasa página y baja la siguiente; da la vuelta y repite.',ops:[

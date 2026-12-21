@@ -55,7 +55,50 @@ function montajeMasu(){let paredes=[],tris=[];
  function update(t){const a=suave(t/.55)*Math.PI/2,b=suave((t-.35)/.6)*Math.PI/2;
   for(const p of paredes)p.rotation.x=a;for(const q of tris)q.g.rotation.z=q.s*b;}
  return {custom:true,build,update,dur:7};}
-const MONTAJES={cubo6:montajeCubo6,kusu12:montajeKusu12,anillo8:montajeAnillo8,masu:montajeMasu};
+/* ---- Animaciones de los gestos en volumen: polígonos que cambian con el avance t (0…1) ---- */
+function montajeAnim(polysAt,dur){let T,grupo;
+ return {custom:true,dur,build(T_,g){T=T_;grupo=g;},update(t){
+  grupo.children.slice().forEach(o=>{grupo.remove(o);o.traverse(c=>{c.geometry&&c.geometry.dispose();c.material&&c.material.dispose();});});
+  const cF=new T.Color(COL.front),cB=new T.Color(COL.back),osc=document.documentElement.dataset.theme==='dark';
+  const P={f:[],b:[]},lin=[];
+  for(const p of polysAt(t)){let pts=p.p;if(pts.length<3)continue;const nn=cross3(sub3(pts[1],pts[0]),sub3(pts[2],pts[0]));if(dot3(nn,p.n)<0)pts=pts.slice().reverse();
+   for(let k=1;k<pts.length-1;k++)P[p.cn].push(...pts[0],...pts[k],...pts[k+1]);
+   pts.forEach((a,i)=>{lin.push(...a,...pts[(i+1)%pts.length]);});}
+  for(const k of ['f','b']){if(!P[k].length)continue;const geo=new T.BufferGeometry();geo.setAttribute('position',new T.Float32BufferAttribute(P[k],3));geo.computeVertexNormals();
+   const o={roughness:.85,flatShading:true,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
+   grupo.add(new T.Mesh(geo,new T.MeshStandardMaterial(Object.assign({color:k==='f'?cF:cB,side:T.FrontSide},o))),
+    new T.Mesh(geo,new T.MeshStandardMaterial(Object.assign({color:k==='f'?cB:cF,side:T.BackSide},o))));}
+  const lg=new T.BufferGeometry();lg.setAttribute('position',new T.Float32BufferAttribute(lin,3));
+  grupo.add(new T.LineSegments(lg,new T.LineBasicMaterial({color:osc?0x0b0e12:0x3b342e,transparent:true,opacity:.7})));}};}
+const mapaP=(o,fn)=>o.map(p=>Object.assign({},p,{p:p.p.map(fn),n:p.n}));
+const mezcla=(a,b,e)=>a+(b-a)*e;
+/* barco: cerrado y plano, se abre tirando de las dos puntas */
+const animBarco=()=>montajeAnim(t=>{const e=suave(t);return mapaP(MALLAS.barco(),([x,y,z])=>[x*mezcla(.82,1,e),y,z*mezcla(.04,1,e)]);},5);
+/* lirio: pétalos juntos y rectos que se curvan hacia fuera */
+const animLirio=()=>montajeAnim(t=>{const e=suave(t);return mapaP(MALLAS.lirio(),([x,y,z])=>{const w=Math.max(0,Math.min(1,y/.62)),s=1-(1-mezcla(.16,1,e))*w;return [x*s,y<0?y:y*mezcla(1.15,1,e),z*s];});},5);
+/* caja estrella: base, cuatro paredes y una punta en cada esquina */
+function polysCajaEstrella(){const o=[],a=.17,h=.26,R=.5,ht=.34;
+ const B=[[-a,0,-a],[a,0,-a],[a,0,a],[-a,0,a]],Tt=B.map(p=>[p[0]*1.25,h,p[2]*1.25]);
+ o.push(q(B.slice(),[0,1,0],'b'));
+ for(let k=0;k<4;k++){const k1=(k+1)%4,m=[(Tt[k][0]+Tt[k1][0])/2*.92,h*.78,(Tt[k][2]+Tt[k1][2])/2*.92];
+  const out=[(B[k][0]+B[k1][0])/2,0,(B[k][2]+B[k1][2])/2];
+  o.push(q([B[k],B[k1],Tt[k1],m,Tt[k]],out,'f'));
+  const d=nrm3([Tt[k][0],0,Tt[k][2]]),tip=[d[0]*R,ht,d[2]*R],mp=[(Tt[(k+3)%4][0]+Tt[k][0])/2*.92,h*.78,(Tt[(k+3)%4][2]+Tt[k][2])/2*.92];
+  o.push(q([Tt[k],tip,m],[d[0],.6,d[2]],'f'),q([Tt[k],mp,tip],[d[0],.6,d[2]],'f'));}
+ return o;}
+const animCajaEstrella=()=>montajeAnim(t=>{const e1=suave(t/.65),e2=suave((t-.55)/.45);
+ return mapaP(polysCajaEstrella(),([x,y,z])=>{const s=mezcla(.12,1,e1);let yy=y===0?0:y*mezcla(2.2,1,e1)+(1-e2)*.08;return [x*s,yy,z*s];});},6);
+/* flor de loto: cuadrado con tres anillos de 4 pétalos que se sacan de fuera hacia dentro */
+function polysLoto(t){const o=[];o.push(q([[-.25,0,-.25],[.25,0,-.25],[.25,0,.25],[-.25,0,.25]],[0,1,0],'f'));
+ const anillos=[{d:.25,h:.25,L:.26,fi:20,rot:0,t0:0},{d:.17,h:.17,L:.27,fi:48,rot:45,t0:.3},{d:.08,h:.08,L:.22,fi:78,rot:0,t0:.6}];
+ anillos.forEach((A,ai)=>{const e=suave((t-A.t0)/.4),th=(180+(A.fi-180)*e)*Math.PI/180;
+  for(let k=0;k<4;k++){const r=(A.rot+90*k)*Math.PI/180,c=Math.cos(r),s=Math.sin(r),RY=([x,y,z])=>[x*c+z*s,y+.004*(ai+1),-x*s+z*c];
+   const p1=[-A.h,0,A.d],p2=[A.h,0,A.d],tip=[0,A.L*Math.sin(th),A.d+A.L*Math.cos(th)];
+   o.push(q([p1,p2,tip].map(RY),RY([0,1,0]).map((v,i)=>i===1?1:v),'b','f'));}});
+ return o;}
+const animLoto=()=>montajeAnim(t=>polysLoto(t),7);
+const MONTAJES={cubo6:montajeCubo6,kusu12:montajeKusu12,anillo8:montajeAnillo8,masu:montajeMasu,barco:animBarco,lirio:animLirio,cajaestrella:animCajaEstrella,loto:animLoto};
+const ETIQ_MONTAJE={masu:'📦 Formar la caja',barco:'⛵ Abrir la barca',lirio:'🌸 Curvar los pétalos',cajaestrella:'⭐ Abrir la caja',loto:'🌸 Sacar los pétalos'};
 function nrm3(v){const l=Math.hypot(...v)||1;return v.map(c=>c/l);}
 /* ---- construcción en la escena ---- */
 function construirMontaje(){const v=V3.T,T=v.T,def=MONTAJES[V3.m.def.montaje];if(!def)return;const D=def();
