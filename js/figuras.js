@@ -574,6 +574,57 @@ MODELOS.push(
     {f:'monte',linea:s=>[G(s).P(-1,0),G(s).P(1,0)],mover:s=>G(s).P(0,.7),sel:(x,y,f)=>tieneTag(f,'sq1')||tieneTag(f,'sq2')}]},
    {t:'Da la vuelta al modelo de arriba abajo: la punta abierta queda arriba.',ops:[{f:'rotar',ang:180}]}]),
   fin:'Abre la caja: separa con cuidado las cuatro puntas largas hacia fuera, mete el dedo y aplasta el fondo para que quede plano. Las puntas forman la estrella. ¡Caja estrella terminada!'});
+/* ---------- Base bomba de agua y figuras que salen de ella ---------- */
+/* sector original del cuadrado de arriba (centro en .5,.5): T/B arriba/abajo, L/R, v (junto al borde vertical) o h (junto al horizontal) */
+function sectorB(x,y){const T=y<.5,L=x<.5,v=L?(T?x<y:x<1-y):(T?1-x<y:1-x<1-y);return (T?'T':'B')+(L?'L':'R')+(v?'v':'h');}
+const ZBOMBA={TLv:4,TLh:3,BLh:2,BLv:1,TRv:4,TRh:3,BRh:2,BRv:1};
+function pasosBomba(h){return [
+ {t:'Cara blanca arriba. Marca la mediana horizontal del cuadrado de arriba con un pliegue valle (dobla por la mitad y desdobla).',ops:[{f:'marcar',linea:s=>[[0,.5],[1,.5]],mover:s=>[.5,.1]}].concat(h?[]:[{f:'marcar',linea:s=>[[.5,0],[.5,1]],mover:s=>[.1,.5]}])},
+ {t:'Da la vuelta (cara de color arriba).',ops:[{f:'girar'}]},
+ {t:'Marca las dos diagonales del cuadrado con pliegues valle (dobla y desdobla).',ops:[
+  {f:'marcar',linea:s=>[s.p(0,0),s.p(1,1)],mover:s=>s.p(1,0)},{f:'marcar',linea:s=>[s.p(1,0),s.p(0,1)],mover:s=>s.p(0,0)}]},
+ {t:'Recoge el papel: baja la mitad de arriba y mete los dos lados hacia dentro por las diagonales, de modo que el centro quede arriba. Aplasta: es la base bomba de agua (un triángulo).',
+  tip:'Es la base preliminar «al revés»: las diagonales son valles y la mediana es monte.',ops:[{f:'compuesto',
+  subs:[{f:'valle',onto:s=>[s.p(.5,0),s.p(.5,1)]},
+   {f:'valle',linea:s=>[s.p(.5,.5),s.p(0,1)],mover:s=>s.p(0,.5)},{f:'valle',linea:s=>[s.p(.5,.5),s.p(1,1)],mover:s=>s.p(1,.5)},
+   {f:'partir',linea:s=>[s.p(.5,.5),s.p(.5,1)]},
+   {f:'ordenar',z:(x,y)=>y>1?0:ZBOMBA[sectorB(x,y)]}],
+  lineas:s=>[['monte',[0,.5],[.5,.5]],['monte',[.5,.5],[1,.5]],['valle',[0,0],[.5,.5]],['valle',[.5,.5],[1,1]],['valle',[1,0],[.5,.5]],['valle',[.5,.5],[0,1]]].map(l=>[l[0],s.p(...l[1]),s.p(...l[2])]),
+  flechas:s=>[[s.p(.5,0),s.p(.5,.8)]]}]}];}
+const pataDelantera=(txt)=>({t:txt,ops:[
+ {f:'valle',linea:s=>[s.p(.5,1),mid(s.p(0,1),s.p(.5,.5))],mover:s=>s.p(0,1),sel:(x,y)=>y<.5},
+ {f:'valle',linea:s=>[s.p(.5,1),mid(s.p(1,1),s.p(.5,.5))],mover:s=>s.p(1,1),sel:(x,y)=>y<.5}]});
+const cocos=MODELOS.find(d=>d.id==='comecocos');
+MODELOS.push(
+ {id:'basebomba',nombre:'Base bomba de agua',grupo:'Bases',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:5,baseT:'bomba',kw:'base triangulo globo',
+  desc:'La «hermana» de la base preliminar: un triángulo de cuatro capas. De ella salen la mariposa, la rana saltarina y la bomba de agua.',pasos:pasosBomba(false),
+  fin:'Esta es la base bomba de agua: el centro del papel arriba y dos solapas a cada lado.'},
+ {id:'mariposa',nombre:'Mariposa',grupo:'Clásicas',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:8,baseT:'bomba',kw:'animal insecto alas',
+  desc:'Una mariposa sencilla que sale de la base bomba de agua.',
+  pasos:pasosBomba(false).concat([
+   pataDelantera('Sube las dos esquinas de abajo de la capa de delante hasta la punta de arriba.'),
+   {t:'Da la vuelta.',ops:[{f:'girar'}]},
+   {t:'Baja la punta de arriba de modo que sobresalga un poco por debajo del borde.',ops:[{f:'valle',linea:s=>horiz(lerp(s.p(.5,.5),s.p(.5,1),.56)),mover:s=>s.p(.5,.5)}]},
+   {t:'Sube la puntita que sobresale por encima del borde: sujeta las capas.',ops:[{f:'valle',linea:s=>horiz(s.p(.5,1)),mover:s=>s.p(.5,.5)}]},
+   {t:'Da la vuelta.',ops:[{f:'girar'}]}]),
+  fin:'Dobla un poco la mariposa por la mitad, a lo largo, y vuelve a abrirla: las alas se levantan. ¡Mariposa terminada!'},
+ {id:'ranasalto',nombre:'Rana saltarina',grupo:'Clásicas',nivel:3,papel:{w:1,h:1.6},inicio:'recto',cara:'blanco',min:15,baseT:'bomba',kw:'animal saltar juguete tarjeta',
+  desc:'La rana que salta al apretarle el lomo. Se hace con un papel rectangular (una ficha o un trozo de folio de 10 × 16 cm).',
+  pasos:pasosBomba(true).concat([
+   pataDelantera('Patas delanteras: sube las dos esquinas de abajo de la capa de delante del triángulo hasta la punta.'),
+   {t:'Lleva los dos lados del cuerpo (la parte rectangular) hasta la línea central, por debajo del triángulo.',ops:[
+    {f:'valle',linea:s=>[s.p(.25,1.1),s.p(.25,1.5)],mover:s=>s.p(0,1.3),lim:s=>[[s.p(0,1),s.p(1,1),s.p(.5,1.3)]]},
+    {f:'valle',linea:s=>[s.p(.75,1.1),s.p(.75,1.5)],mover:s=>s.p(1,1.3),lim:s=>[[s.p(0,1),s.p(1,1),s.p(.5,1.3)]]}]},
+   {t:'Sube la parte de abajo hasta la base del triángulo.',ops:[{f:'valle',linea:s=>horiz(s.p(.5,1.3)),mover:s=>s.p(.5,1.6)}]},
+   {t:'Vuelve a bajar esa parte doblándola por la mitad: es el muelle para saltar.',ops:[{f:'valle',linea:s=>horiz(lerp(s.p(.5,1),s.p(.5,1.3),.5)),mover:s=>s.p(.5,1.6),sel:(x,y)=>y>1.3}]},
+   {t:'Da la vuelta.',ops:[{f:'girar'}]}]),
+  fin:'Aprieta con el dedo el borde de atrás de la rana y deslízalo hacia fuera: ¡salta! Dibújale los ojos y haz carreras.'},
+ {id:'sapo',nombre:'Sapo que habla',grupo:'Figuras fáciles',nivel:2,papel:{w:1,h:1},inicio:'recto',cara:'blanco',min:8,kw:'animal boca marioneta comecocos',
+  desc:'Un sapo con boca que se abre y se cierra, hecho a partir del comecocos.',
+  pasos:cocos.pasos.concat([
+   {t:'Dobla por la mitad subiendo la mitad de abajo: es la boca.',ops:[{f:'valle',linea:s=>horiz(s.p(.5,.5)),mover:s=>add(s.p(.5,.5),[0,.1])}]}]),
+  deco:s=>{const C=s.p(.5,.5);return [{t:'c',p:add(C,[-.09,-.16]),r:.03,f:'#222'},{t:'c',p:add(C,[.09,-.16]),r:.03,f:'#222'}];},
+  fin:'Mete los dedos por detrás en los bolsillos y abre y cierra: el sapo habla. Dibújale ojos y una lengua dentro de la boca.'});
 const NAKASHIMA=[{"es": "Dragón oriental", "en": "Eastern Dragon", "nivel": "intermedio", "url": "https://jonakashima.com.br/2024/01/01/origami-eastern-dragon/"}, {"es": "Calavera de papel higiénico", "en": "Toilet Paper Skull", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2023/10/02/toilet-paper-skull/"}, {"es": "Gato de papel higiénico", "en": "Toilet Paper Cat", "nivel": "sencillo", "url": "https://jonakashima.com.br/2023/07/26/toilet-paper-cat/"}, {"es": "Caca de papel higiénico", "en": "Toilet Paper Poop", "nivel": "", "url": "https://jonakashima.com.br/2023/07/06/toilet-paper-poop/"}, {"es": "Marcapáginas calavera", "en": "Skull Bookmark", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2023/06/13/origami-skull-bookmark/"}, {"es": "Libélula", "en": "Dragonfly", "nivel": "intermedio", "url": "https://jonakashima.com.br/2023/03/18/origami-dragonfly/"}, {"es": "Corazón fácil", "en": "Easy Origami Heart", "nivel": "fácil", "url": "https://jonakashima.com.br/2023/02/10/easy-origami-heart/"}, {"es": "Mantis religiosa", "en": "Praying Mantis", "nivel": "complejo", "url": "https://jonakashima.com.br/2023/02/01/origami-praying-mantis/"}, {"es": "Emoji alienígena", "en": "Alien Emoji", "nivel": "sencillo", "url": "https://jonakashima.com.br/2022/11/20/origami-alien-emoji/"}, {"es": "Hormiga", "en": "Ant", "nivel": "complejo", "url": "https://jonakashima.com.br/2022/10/13/origami-ant/"}, {"es": "Araña", "en": "Spider", "nivel": "complejo", "url": "https://jonakashima.com.br/2022/08/02/origami-spider/"}, {"es": "Emoji calavera", "en": "Skull Emoji", "nivel": "sencillo", "url": "https://jonakashima.com.br/2022/05/15/origami-skull-emoji/"}, {"es": "Serpiente", "en": "Snake", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2022/04/14/origami-snake/"}, {"es": "Lazo / pajarita de cuello", "en": "Ribbon / Bow tie", "nivel": "", "url": "https://jonakashima.com.br/2022/02/20/origami-ribbon-bow-tie/"}, {"es": "Ganso", "en": "Goose", "nivel": "", "url": "https://jonakashima.com.br/2022/02/15/origami-goose/"}, {"es": "Cuchillo / espada", "en": "Knife / Sword", "nivel": "", "url": "https://jonakashima.com.br/2022/02/15/origami-knife-sword/"}, {"es": "Pavo", "en": "Turkey", "nivel": "intermedio", "url": "https://jonakashima.com.br/2021/11/26/origami-turkey/"}, {"es": "Flamenco", "en": "Flamingo", "nivel": "intermedio bajo", "url": "https://jonakashima.com.br/2021/11/10/origami-flamingo/"}];
 
 /* Demostraciones de pliegues para «Aprender» */
