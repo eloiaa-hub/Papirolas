@@ -18,7 +18,7 @@ function pintarProgreso(){
  for(const n of [1,2,3]){const del=MODELOS.filter(d=>d.nivel===n),k=del.filter(d=>HECHAS.has(d.id)).length;
   h+=`<span class="pgNiv${k===del.length?' completo':''}" title="${tr(['','Fáciles','Nivel medio','Avanzadas'][n])}: ${k} / ${del.length}"><i>${'★'.repeat(n)}</i><span class="pgBar"><span style="width:${Math.round(100*k/del.length)}%"></span></span></span>`;}
  $('#pgBarra').innerHTML=h;
- if(V.m&&V.m.def&&$('#vHecha')){const id=V.m.def.id,on=HECHAS.has(id);$('#vHecha').hidden=!MODELOS.some(d=>d.id===id);
+ if(V.m&&V.m.def&&$('#vHecha')){const id=V.m.def.id,on=HECHAS.has(id);$('#vHecha').hidden=!(MODELOS.some(d=>d.id===id)&&V.k>=V.m.steps.length);
   $('#vHecha').classList.toggle('on',on);$('#vHecha').textContent=on?tr('✓ Conseguida'):tr('☆ ¡La he conseguido!');}
  if(typeof filtrarLista==='function'&&$('#fPend')&&$('#fPend').checked)filtrarLista();}
 function initProgreso(){

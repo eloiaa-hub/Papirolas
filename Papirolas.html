@@ -15,7 +15,7 @@
  <div class="marca">
   <a href="index.html" class="ir-portada" title="Portada de Papirolas">⌂</a>
   <svg width="26" height="26" viewBox="0 0 100 100"><polygon points="50,8 62,50 50,58 38,50" fill="#cfe0f7"/><polygon points="8,40 38,50 50,58" fill="#7fb2f0"/><polygon points="92,30 62,50 50,58" fill="#4c8fe0"/><polygon points="38,50 50,58 30,88" fill="#e8f1fc"/><polygon points="62,50 50,58 74,82" fill="#a9c9f3"/></svg>
-  <div><b>Papirolas</b> <span class="version">v3.0</span> <span class="autorP">— Por Eloi A.A.</span></div>
+  <div><b>Papirolas</b> <span class="version">v4.0</span> <span class="autorP">— Por Eloi A.A.</span></div>
  </div>
  <nav id="nav">
   <button data-tab="aprender" class="on"><span>📘</span><span class="txt"> Aprender</span></button>
@@ -255,18 +255,22 @@
 <section id="tab-ayuda" class="tab"><div class="doc" id="docAyuda">
  <h2>Cómo usar el programa</h2>
  <p class="nota">📘 Manual completo: <a href="manual/manual.html" target="_blank">ver en HTML</a> · <a href="manual/manual.pdf" target="_blank">descargar en PDF</a></p>
- <p>El programa tiene tres partes: <b>Aprender</b> (teoría, símbolos y pliegues animados), <b>Figuras paso a paso</b> (modelos guiados con animación) y <b>Taller libre</b> (un papel virtual que puedes doblar tú, para practicar o para crear tus propios diagramas).</p>
+ <p>El programa tiene tres partes: <b>Aprender</b> (teoría, símbolos y pliegues animados), <b>Figuras paso a paso</b> (modelos guiados con animación) y <b>Taller libre</b> (un papel virtual que puedes doblar tú, para practicar o para crear tus propios diagramas). En <b>Aprender</b> hay también <b>actividades de matemáticas</b> con pregunta y solución.</p>
  <h2>Figuras paso a paso</h2>
  <ul>
   <li>Elige una figura en la lista de la izquierda. Las estrellas indican la dificultad; al lado verás los pasos, los minutos aproximados y, si hacen falta, los papeles.</li>
   <li><b>Buscar y filtrar</b>: escribe en el buscador (por ejemplo «flor» o «animal») y filtra por nivel, por la base de la que sale la figura, por tiempo o por número de papeles. <kbd>/</kbd> lleva al buscador.</li>
   <li><b>Mis figuras conseguidas</b>: marca con ✓ las figuras que ya sabes hacer (en la lista o con <b>☆ ¡La he conseguido!</b> al terminar). Las barras muestran tu progreso por niveles y «Solo las que me faltan» oculta las conseguidas. Se guarda en este navegador.</li>
+  <li><b>📷 Compara tu papel</b>: haz una foto de tu papel (o usa la cámara) y mírala junto al dibujo de cómo debe quedar el paso; puedes superponer el dibujo encima. La foto no sale del ordenador.</li>
   <li><b>📏 Tamaño</b>: dice cuánto medirá la figura con tu papel (15 cm, un A4...) y qué papel necesitas para que mida lo que quieras.</li>
   <li>Cada paso muestra la línea de pliegue y una flecha. Pulsa <b>▶ Doblar</b> para ver el pliegue en movimiento; después, hazlo tú con tu papel.</li>
   <li><b>⏵⏵ Todo seguido</b> reproduce la figura entera. Con <b>Velocidad</b> la haces más lenta o más rápida.</li>
   <li>Las barritas de abajo te llevan a cualquier paso.</li>
   <li><b>🖨 Imprimir / exportar</b>: diagrama completo, <b>fichas para el alumno</b> (escribir la explicación o dibujar los pasos), <b>hoja con las líneas</b> del modelo para recortar y doblar, y el <b>patrón de pliegues</b> en SVG o DXF (capas VALLE, MONTE, CORTE y BORDE) para marcarlo con la láser. En el diálogo de impresión puedes elegir «Guardar como PDF». Las fichas y hojas llevan un <b>código QR</b> que abre esa figura animada en el móvil o la tablet.</li>
   <li><b>🧊 Ver en 3D</b>: la figura con las capas separadas, o abierta (vaso, avión, sombrero, comecocos, barco, caja masu y lirio). Arrastra para girar y usa la rueda para acercar.</li>
+  <li><b>🎬 Vídeo</b> (en Imprimir / exportar): graba la animación completa de la figura en un vídeo WebM, con el texto de cada paso, para Aules, presentaciones o la pizarra digital. Se graba en tiempo real.</li>
+  <li><b>Modulares</b> (cubo sonobe, estrella de 12 y estrella de 8 puntas): se dobla un módulo paso a paso y en <b>🧊 Ver en 3D → 🧩 Montaje</b> se ve cómo encajan todas las piezas, con ▶ y una barra para avanzar o retroceder.</li>
+  <li><b>📲 Instalar</b>: desde la web, el botón de la barra instala Papirolas como aplicación en el ordenador, la tablet o el móvil, y funciona sin conexión.</li>
   <li><b>🖥 Modo clase</b>: pantalla completa con letra grande para la pizarra digital o el proyector. Tocar el dibujo o pulsar el mando de presentaciones avanza un paso.</li>
   <li><b>🔈 Leer en voz alta</b>: el programa lee cada paso (usa las voces del sistema en el idioma elegido).</li>
   <li>En pantallas táctiles, desliza el dedo sobre el dibujo para pasar de paso.</li>
@@ -276,6 +280,7 @@
  </ul>
  <h2>Taller libre</h2>
  <ul>
+  <li><b>📋 Practicar con plantilla</b>: elige una figura y pulsa <b>▶ Empezar</b>. El programa dice qué pliegue toca y, después de cada pliegue, comprueba si coincide. Los puntos naranjas marcan dónde empieza y acaba la línea; <b>💡 Pista</b> dibuja el pliegue. Al terminar, la figura se marca como conseguida.</li>
   <li><b>Punto sobre punto:</b> pincha el punto del papel que quieres mover y después el punto donde tiene que llegar. El programa calcula el pliegue (la mediatriz) y dobla.</li>
   <li><b>Línea por 2 puntos:</b> pincha dos puntos de la línea de pliegue; luego pasa el ratón por un lado (se ilumina la parte que se moverá) y pincha para doblar.</li>
   <li>El cursor se «imanta» a esquinas, puntos medios de los bordes y extremos de las marcas (puntos azules). Con <b>Tercios, cuartos y cruces de marcas</b> aparecen más puntos (morados). Mantén <kbd>Mayús</kbd> para pinchar en cualquier sitio.</li>

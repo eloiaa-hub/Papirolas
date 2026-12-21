@@ -28,7 +28,8 @@ th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-alig
 th{background:#f1ece2}
 kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:13px}
 .sim{display:inline-block;width:46px;vertical-align:middle}
-.paso{display:flex;gap:10px;margin:6px 0}.paso>b{background:var(--acc2);color:#fff;border-radius:50%;width:24px;height:24px;flex:none;text-align:center;font-size:13px;line-height:24px}
+.paso{display:flex;gap:10px;margin:6px 0}.idiomas{margin-top:10px;font-size:13px;opacity:.9}.idiomas a{padding:3px 9px!important}
+.paso>b{background:var(--acc2);color:#fff;border-radius:50%;width:24px;height:24px;flex:none;text-align:center;font-size:13px;line-height:24px}
 @media print{
  body{background:#fff}
  .portada{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 28px}
@@ -45,22 +46,24 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
 <body>
 <div class="portada">
  <p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600;margin:0">Por Eloi A.A. · Papiroflexia</p>
- <h1>📘 Manual de Papirolas <span style="font-size:16px;opacity:.7">v3.0</span></h1>
+ <h1>📘 Manual de Papirolas <span style="font-size:16px;opacity:.7">v4.0</span></h1>
  <p>Programa para aprender papiroflexia y doblar figuras, paso a paso</p>
  <div class="acciones"><a href="../Papirolas.html">▶ Abrir el programa</a><a href="../index.html">⌂ Portada</a><a href="manual.pdf">⬇ Manual en PDF</a></div>
+ <div class="acciones idiomas"><a href="manual.html">Castellano</a><a href="manual_va.html">Valencià</a><a href="manual_en.html">English</a></div>
 </div>
 <main>
 
 <div class="indice"><b>Contenido</b>
 <ol>
  <li><a href="#que">Qué es Papirolas</a></li>
- <li><a href="#abrir">Cómo se abre</a></li>
- <li><a href="#pantalla">La pantalla</a></li>
- <li><a href="#aprender">Aprender</a></li>
+ <li><a href="#abrir">Cómo se abre e instalar</a></li>
+ <li><a href="#pantalla">La pantalla e idiomas</a></li>
+ <li><a href="#aprender">Aprender y actividades de matemáticas</a></li>
  <li><a href="#figuras">Figuras paso a paso</a></li>
- <li><a href="#extras">Vista 3D, modo clase y voz</a></li>
- <li><a href="#imprimir">Imprimir y exportar</a></li>
- <li><a href="#taller">Taller libre</a></li>
+ <li><a href="#ayudas">Buscar, progreso, tamaño y comparar tu papel</a></li>
+ <li><a href="#extras">Vista 3D, montaje de modulares, modo clase y voz</a></li>
+ <li><a href="#imprimir">Imprimir, QR y vídeo</a></li>
+ <li><a href="#taller">Taller libre y práctica con plantilla</a></li>
  <li><a href="#enlaces">Enlaces</a></li>
  <li><a href="#simbolos">Los símbolos de los diagramas</a></li>
  <li><a href="#clase">Propuestas para clase</a></li>
@@ -69,29 +72,31 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
 </ol></div>
 
 <h2 id="que">1. Qué es Papirolas</h2>
-<p>Papirolas es un programa para <b>aprender papiroflexia</b> (origami) y para <b>ayudarte a hacer figuras</b>. Te enseña los pliegues y los símbolos, te guía figura a figura con animaciones y tiene un papel virtual para practicar o inventar tus propias figuras.</p>
+<p>Papirolas es un programa para <b>aprender papiroflexia</b> (origami) y para <b>ayudarte a hacer figuras</b>. Te enseña los pliegues y los símbolos, te guía figura a figura con animaciones, comprueba tus pliegues en un papel virtual y tiene actividades de matemáticas.</p>
 <p>La idea es usarlo <b>con un papel de verdad en la mano</b>: miras el paso en la pantalla, lo ves doblarse y luego lo haces tú.</p>
 
-<h2 id="abrir">2. Cómo se abre</h2>
+<h2 id="abrir">2. Cómo se abre e instalar</h2>
 <ul>
- <li><b>Por internet:</b> entra en la dirección de la web del programa (GitHub Pages).</li>
+ <li><b>Por internet:</b> entra en la web del programa (GitHub Pages).</li>
  <li><b>Sin internet:</b> descarga la carpeta del programa y abre <code>Papirolas.html</code> con doble clic en Chrome, Edge o Firefox (<code>index.html</code> es la portada). No necesita instalar nada.</li>
+ <li><b>📲 Instalar como aplicación:</b> desde la web, pulsa el botón <b>📲 Instalar</b> de la barra (o el icono de instalar del navegador). Papirolas queda en el ordenador, la tablet o el móvil con su icono y funciona sin conexión.</li>
 </ul>
-<div class="nota">Mantén juntas todas las carpetas (<code>css</code>, <code>js</code>, <code>manual</code>) con el archivo <code>Papirolas.html</code>. Si mueves solo ese archivo, el programa no funcionará.</div>
+<div class="nota">Mantén juntas todas las carpetas (<code>css</code>, <code>js</code>, <code>img</code>, <code>manual</code>) con el archivo <code>Papirolas.html</code>. Si mueves solo ese archivo, el programa no funcionará.</div>
 
-<h2 id="pantalla">3. La pantalla</h2>
-<p>Arriba está la barra oscura con el nombre del programa, las pestañas, los colores del papel y el botón 🌓 de modo claro / oscuro. El botón ⌂ lleva a la portada.</p>
+<h2 id="pantalla">3. La pantalla e idiomas</h2>
+<p>Arriba está la barra oscura con el nombre del programa, las pestañas, los colores del papel, el selector de idioma, el botón 🌓 de modo claro / oscuro y, si se puede instalar, 📲 Instalar. El botón ⌂ lleva a la portada.</p>
 <table>
  <tr><th>Pestaña</th><th>Para qué sirve</th></tr>
- <tr><td>📘 Aprender</td><td>Teoría: papel, consejos, símbolos, pliegues animados, bases y matemáticas con papel.</td></tr>
- <tr><td>🦢 Figuras</td><td>Figuras guiadas con animación, que puedes imprimir.</td></tr>
+ <tr><td>📘 Aprender</td><td>Teoría: papel, consejos, símbolos, pliegues animados, bases y actividades de matemáticas.</td></tr>
+ <tr><td>🦢 Figuras</td><td>Figuras guiadas con animación, que puedes buscar, imprimir, ver en 3D o grabar en vídeo.</td></tr>
+ <tr><td>✋ Taller libre</td><td>Papel virtual para doblar con el ratón, practicar figuras con plantilla y crear tus propios diagramas.</td></tr>
  <tr><td>🔗 Enlaces</td><td>Webs de origami recomendadas y la advertencia sobre los diseños de autor.</td></tr>
- <tr><td>✋ Taller libre</td><td>Papel virtual para doblar con el ratón y crear tus propios diagramas.</td></tr>
  <tr><td>❓ Ayuda</td><td>Resumen rápido de uso dentro del propio programa.</td></tr>
 </table>
-<p><b>Color del papel</b> y <b>Dorso</b> cambian los colores de las dos caras en todo el programa. Pon los mismos colores que tu papel real para que sea más fácil comparar. El programa recuerda los colores para la próxima vez.</p>
+<p><b>Papel</b> y <b>Dorso</b> cambian los colores de las dos caras en todo el programa. Pon los mismos colores que tu papel real para que sea más fácil comparar. El programa recuerda los colores para la próxima vez.</p>
+<p><b>Idioma (ES / VA / EN):</b> cambia todo el programa a castellano, valenciano o inglés, también los pasos de las figuras y la voz. La primera vez se usa el idioma del navegador; después, el que elijas. Este manual está también en <a href="manual_va.html">valenciano</a> y en <a href="manual_en.html">inglés</a>.</p>
 
-<h2 id="aprender">4. Aprender</h2>
+<h2 id="aprender">4. Aprender y actividades de matemáticas</h2>
 <figure><img src="img/aprender.jpg" alt="Pestaña Aprender"><figcaption>Pestaña Aprender: teoría y consejos.</figcaption></figure>
 <p>Es una página para leer de arriba abajo. Contiene:</p>
 <ul>
@@ -103,12 +108,21 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <li><b>Matemáticas con papel:</b> ángulos, simetría, mediatriz y la proporción √2 del folio A4.</li>
 </ul>
 <figure><img src="img/demos.jpg" alt="Pliegues básicos animados"><figcaption>Pliegues básicos: pulsa «▶ Ver» para animar cada uno.</figcaption></figure>
+<h3>📐 Actividades de matemáticas</h3>
+<p>Al final de la página hay cuatro actividades. Cada una tiene una animación (pulsa el dibujo), una explicación, una <b>pregunta</b> para pensar y la <b>solución</b> escondida («Ver la solución»):</p>
+<ul>
+ <li><b>Dividir en tercios sin regla (teorema de Haga):</b> llevando una esquina al punto medio del borde contrario, el papel queda marcado justo a 2/3 (punto rojo). Se demuestra con Pitágoras.</li>
+ <li><b>Un ángulo de 60° y un triángulo equilátero</b> con un solo pliegue.</li>
+ <li><b>Fracciones y áreas:</b> cada vez que llevas las esquinas al centro, el área se reduce a la mitad.</li>
+ <li><b>La proporción √2 del folio A4:</b> por qué un A4 doblado por la mitad sigue teniendo la misma forma.</li>
+</ul>
+<figure><img src="img/mates.jpg" alt="Actividades de matemáticas"><figcaption>Actividades de matemáticas: animación, pregunta y solución.</figcaption></figure>
 
 <h2 id="figuras" class="salto">5. Figuras paso a paso</h2>
-<figure><img src="img/figuras.jpg" alt="Visor de figuras"><figcaption>Visor de figuras: lista a la izquierda, paso actual en el centro y controles abajo.</figcaption></figure>
+<figure><img src="img/figuras.jpg" alt="Visor de figuras"><figcaption>Visor de figuras: buscador y lista a la izquierda, paso actual en el centro y controles abajo.</figcaption></figure>
 <h3>Elegir una figura</h3>
+<p>A la izquierda tienes la lista, agrupada en <i>Preparar el papel</i>, <i>Bases</i>, <i>Figuras fáciles</i>, <i>Clásicas</i>, <i>Figuras avanzadas</i> y <i>Modulares y 3D</i>. Las estrellas indican la dificultad (★ fácil, ★★ algo más difícil, ★★★ difícil); al lado verás los pasos, los minutos aproximados y, si hacen falta varios, los papeles. Junto al título aparece quién diseñó la figura («Diseño: tradicional» o el nombre del autor).</p>
 <p>Al final de la lista está el grupo <b>«Diseños de Jo Nakashima (en su web)»</b>: sus 18 diagramas, con nombre y nivel, que se abren en su página oficial (<i>jonakashima.com.br</i>). No están copiados dentro del programa porque son diseños suyos.</p>
-<p>Junto al título aparece quién diseñó la figura («Diseño: tradicional» o el nombre del autor). A la izquierda tienes la lista, agrupada en <i>Preparar el papel</i>, <i>Bases</i>, <i>Figuras fáciles</i>, <i>Clásicas</i>, <i>Figuras avanzadas</i> y <i>Modulares y 3D</i>. Las estrellas indican la dificultad (★ fácil, ★★ algo más difícil, ★★★ difícil).</p>
 <table>
  <tr><th>Figura</th><th>Nivel</th><th>Papel</th><th>Lo que se aprende</th></tr>
  <tr><td>Cuadrado a partir de un folio A4</td><td>★</td><td>Folio A4</td><td>Sacar un cuadrado perfecto</td></tr>
@@ -116,12 +130,14 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <tr><td>Vaso</td><td>★</td><td>Cuadrado</td><td>Doblar solo la capa de delante</td></tr>
  <tr><td>Sombrero</td><td>★</td><td>Folio A4</td><td>Esquinas al centro, tiras</td></tr>
  <tr><td>Avión dardo</td><td>★★</td><td>Folio A4</td><td>Pliegue monte y simetría</td></tr>
+ <tr><td>Avión planeador</td><td>★★</td><td>Folio A4</td><td>Punta roma con cierre y alas anchas</td></tr>
  <tr><td>Comecocos</td><td>★★</td><td>Cuadrado</td><td>Esquinas al centro, dos veces</td></tr>
  <tr><td>Cara de perro</td><td>★</td><td>Cuadrado</td><td>Pliegues inclinados</td></tr>
  <tr><td>Cara de gato</td><td>★★</td><td>Cuadrado</td><td>Solapas y orejas</td></tr>
  <tr><td>Tulipán</td><td>★</td><td>Cuadrado</td><td>Pliegues desde un punto</td></tr>
  <tr><td>Pez</td><td>★★</td><td>Cuadrado</td><td>Comparar con el gato</td></tr>
  <tr><td>Velero</td><td>★</td><td>Cuadrado</td><td>Pliegues paralelos y monte</td></tr>
+ <tr><td>Pingüino</td><td>★★</td><td>Cuadrado</td><td>Pliegues inclinados e invertido interior</td></tr>
  <tr><td>Cisne</td><td>★★★</td><td>Cuadrado</td><td>Base cometa e invertido exterior</td></tr>
  <tr><td>Corazón</td><td>★★</td><td>Cuadrado</td><td>Medianas y esquinas pequeñas</td></tr>
  <tr><td>Base preliminar</td><td>★★</td><td>Cuadrado</td><td>Recoger el papel con las marcas (aplastado)</td></tr>
@@ -131,14 +147,19 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <tr><td>Casa</td><td>★★</td><td>Cuadrado</td><td>Pliegue aplastado (el tejado)</td></tr>
  <tr><td>Pajarita</td><td>★★★</td><td>Cuadrado</td><td>Esquinas al centro y base molino; el símbolo de la papiroflexia española</td></tr>
  <tr><td>Barco</td><td>★★</td><td>Folio A4</td><td>Del sombrero al rombo, dos veces (aplastados)</td></tr>
+ <tr><td>Flor de loto</td><td>★★</td><td>Cuadrado</td><td>Esquinas al centro cuatro veces y sacar los pétalos</td></tr>
  <tr><td>Molinillo</td><td>★★</td><td>Cuadrado</td><td>Base molino</td></tr>
  <tr><td>Caja masu</td><td>★★</td><td>Cuadrado</td><td>Esquinas al centro y paredes en volumen (ver en 3D)</td></tr>
  <tr><td>Estrella ninja</td><td>★★★</td><td>Dos cuadrados</td><td>Figura modular de dos piezas simétricas</td></tr>
+ <tr><td>Cubo sonobe</td><td>★★</td><td>6 cuadrados</td><td>Módulo sonobe y montaje de un cubo (montaje en 3D)</td></tr>
+ <tr><td>Estrella sonobe</td><td>★★★</td><td>12 cuadrados</td><td>Octaedro estrellado con 12 módulos (montaje en 3D)</td></tr>
+ <tr><td>Estrella de 8 puntas</td><td>★★</td><td>8 cuadrados</td><td>Módulos triangulares encajados en anillo (montaje en 3D)</td></tr>
+ <tr><td>Caja estrella</td><td>★★★</td><td>Cuadrado</td><td>Base rana y abrir la caja</td></tr>
  <tr><td>Base rana</td><td>★★★</td><td>Cuadrado</td><td>Cuatro aplastados y cuatro pétalos</td></tr>
  <tr><td>Lirio</td><td>★★★</td><td>Cuadrado</td><td>Base rana, estrechar y curvar pétalos (ver en 3D)</td></tr>
  <tr><td>Rana</td><td>★★★</td><td>Cuadrado</td><td>Base rana e invertidos para las patas</td></tr>
 </table>
-<div class="nota">En el barco, la caja masu y la estrella ninja el último gesto se hace en volumen (abrir el barco, levantar las paredes, meter las puntas en los bolsillos): el programa lo explica con texto y, en el barco y la caja, con la vista 3D.</div>
+<div class="nota">En el barco, la caja masu, las cajas y las estrellas, el último gesto se hace en volumen (abrir, levantar paredes, meter puntas en bolsillos): el programa lo explica con texto y, cuando puede, con la vista 3D. El módulo sonobe lo diseñó Mitsunobu Sonobe; el resto de figuras del programa son tradicionales.</div>
 <figure><img src="img/grulla.jpg" alt="Grulla, pliegue pétalo"><figcaption>Grulla: el pliegue pétalo se ve como una transición entre el antes y el después.</figcaption></figure>
 
 <h3>Seguir los pasos</h3>
@@ -152,25 +173,38 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <li><b>⏵⏵ Todo seguido</b> reproduce la figura entera; pulsa <b>⏸ Parar</b> para detenerla.</li>
  <li><b>Velocidad</b> hace la animación más lenta (izquierda) o más rápida (derecha).</li>
  <li>Las <b>barritas</b> de debajo llevan directamente a cualquier paso.</li>
- <li><b>Zoom automático:</b> si está activado, el dibujo se amplía a medida que la figura se hace más pequeña. Desactívalo para ver siempre el papel al mismo tamaño.</li>
+ <li><b>Zoom automático:</b> si está activado, el dibujo se amplía a medida que la figura se hace más pequeña.</li>
  <li><b>Ver marcas:</b> muestra u oculta las líneas finas de los pliegues marcados y desdoblados.</li>
 </ul>
-<figure><img src="img/terminado.jpg" alt="Figura terminada"><figcaption>Al terminar aparece la figura final con su decoración y la última indicación.</figcaption></figure>
-
-<p>Para imprimir o exportar, mira el apartado <a href="#imprimir">Imprimir y exportar</a>.</p>
-
+<figure><img src="img/terminado.jpg" alt="Figura terminada"><figcaption>Al terminar aparece la figura final, la última indicación y el botón «☆ ¡La he conseguido!».</figcaption></figure>
 <h3>Seguir en el taller</h3>
 <p><b>✋ Seguir en el taller</b> lleva el papel, tal y como está en el paso actual, al <i>Taller libre</i>. Así puedes terminar la figura tú solo o inventar una variante.</p>
 
-<h2 id="extras" class="salto">6. Vista 3D, modo clase y voz</h2>
+<h2 id="ayudas" class="salto">6. Buscar, progreso, tamaño y comparar tu papel</h2>
+<h3>🔍 Buscar y filtrar</h3>
+<figure><img src="img/filtros.jpg" alt="Buscador y filtros"><figcaption>Buscador: al escribir «flor» quedan el tulipán, la flor de loto y el lirio.</figcaption></figure>
+<p>Escribe en el buscador una palabra (el nombre, «flor», «animal», «caja», «avión»...) y la lista se reduce al momento. Debajo puedes filtrar por <b>nivel</b>, por la <b>base</b> de la que sale la figura, por <b>tiempo</b> aproximado y por <b>número de papeles</b>. <b>✕ Quitar filtros</b> vuelve a la lista completa. La tecla <kbd>/</kbd> lleva al buscador e <kbd>Intro</kbd> abre la primera figura encontrada.</p>
+<h3>🏆 Mis figuras conseguidas</h3>
+<p>Cuando sepas hacer una figura, márcala con el círculo <b>✓</b> de la lista o con <b>☆ ¡La he conseguido!</b> en el último paso. Las tres barras muestran cuántas llevas de cada nivel (🏅 cuando completas uno) y <b>«Solo las que me faltan»</b> oculta las conseguidas. Se guarda en este navegador; pulsando la barra de progreso puedes empezar de cero.</p>
+<h3>📏 Calculadora de tamaño</h3>
+<figure><img src="img/tamano.jpg" alt="Calculadora de tamaño"><figcaption>Con un papel de 15 cm, la grulla mide unos 6,6 × 12,6 cm.</figcaption></figure>
+<p>El botón <b>📏 Tamaño</b> dice cuánto medirá la figura con tu papel (origami de 7,5, 15 o 20 cm, cuadrado sacado de un A4 o A3, folios A5, A4, A3 o periódico, u otra medida) y, al revés, qué papel necesitas para que la figura mida lo que quieras. En las figuras que terminan en volumen (caja masu, vaso) da la base y la altura.</p>
+<h3>📷 Compara tu papel</h3>
+<figure><img src="img/foto.jpg" alt="Compara tu papel"><figcaption>La foto del papel junto al dibujo del paso, con el dibujo superpuesto.</figcaption></figure>
+<p>Pon tu papel en la mesa con la misma orientación que el dibujo y pulsa <b>📷 Compara tu papel</b>. Con <b>📷 Cámara</b> y <b>📸 Hacer foto</b> (desde la web) o con <b>🖼 Elegir foto</b> (en el móvil abre la cámara) verás tu papel junto a cómo debe quedar el paso. <b>Superponer el dibujo</b> lo pone encima con transparencia. Las flechas ◀ ▶ cambian de paso. <b>La foto no sale del ordenador</b>: no se guarda ni se envía.</p>
+
+<h2 id="extras" class="salto">7. Vista 3D, montaje de modulares, modo clase y voz</h2>
 <h3>🧊 Ver en 3D</h3>
-<figure><img src="img/vista3d.jpg" alt="Vista 3D"><figcaption>Vista 3D del vaso abierto. Arrastra para girarlo.</figcaption></figure>
+<figure><img src="img/vista3d.jpg" alt="Vista 3D"><figcaption>Vista 3D del vaso abierto.</figcaption></figure>
 <ul>
  <li><b>Figura abierta</b> (vaso, avión, sombrero, comecocos, barco, caja masu y lirio): cómo queda la figura cuando la abres o la usas. Es un modelo aproximado.</li>
- <li><b>Capas separadas</b> (cualquier figura, también las tuyas del taller): las capas de papel se separan para ver cuántas hay y en qué orden. Con <b>Separación</b> las alejas o las juntas. Si la giras y la miras por detrás, verás la otra cara del papel.</li>
- <li><b>Ratón:</b> botón izquierdo para girar, botón derecho para desplazar y rueda para acercar (hacia donde apunta el ratón). <b>Dedos:</b> uno gira; dos desplazan y acercan.</li>
- <li>Los botones ⛶ (encuadrar, también con la tecla <kbd>F</kbd>), ◩ perspectiva, Frente, Planta y Perfil colocan la cámara; 📷 guarda la vista como imagen PNG. <kbd>Esc</kbd> cierra la ventana.</li>
+ <li><b>Capas separadas</b> (cualquier figura, también las tuyas del taller): las capas de papel se separan para ver cuántas hay y en qué orden. Con <b>Separación</b> las alejas o las juntas.</li>
+ <li><b>Ratón:</b> botón izquierdo para girar, botón derecho para desplazar y rueda para acercar. <b>Dedos:</b> uno gira; dos desplazan y acercan.</li>
+ <li>Los botones ⛶ (encuadrar, también con <kbd>F</kbd>), ◩ perspectiva, Frente, Planta y Perfil colocan la cámara; 📷 guarda la vista como imagen PNG. <kbd>Esc</kbd> cierra la ventana.</li>
 </ul>
+<h3>🧩 Montaje de las figuras modulares</h3>
+<figure><img src="img/montaje.jpg" alt="Montaje del cubo sonobe"><figcaption>Montaje animado del cubo sonobe: los módulos se doblan y vuelan uno a uno a su sitio.</figcaption></figure>
+<p>En el <b>cubo sonobe</b>, la <b>estrella sonobe</b> y la <b>estrella de 8 puntas</b>, el visor enseña a doblar <b>un módulo</b>. Al pulsar <b>🧊 Ver en 3D</b> se abre el modo <b>🧩 Montaje</b>: primero se doblan las pestañas de todos los módulos y luego cada uno vuela a su sitio. Con <b>▶ / ⏸</b> lo paras y con la barra avanzas o retrocedes; puedes girar la vista mientras tanto. Los colores muestran cómo repartir los papeles de colores.</p>
 <h3>🖥 Modo clase</h3>
 <figure><img src="img/modo_clase.jpg" alt="Modo clase"><figcaption>Modo clase: pantalla completa, letra grande y botones grandes.</figcaption></figure>
 <p>Pensado para la <b>pizarra digital</b> o el <b>proyector</b>: oculta la lista y los menús, agranda el texto y los botones y pone la pantalla completa.</p>
@@ -180,49 +214,49 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <li><b>✕ Salir del modo clase</b> o <kbd>Esc</kbd> vuelven a la vista normal.</li>
 </ul>
 <h3>🔈 Leer en voz alta</h3>
-<p>Al activarlo, el programa lee cada paso al mostrarlo (también en <i>Todo seguido</i>, que espera a que termine). Usa las voces en español del sistema, así que funciona sin internet si el ordenador las tiene instaladas.</p>
+<p>Al activarlo, el programa lee cada paso al mostrarlo (también en <i>Todo seguido</i>, que espera a que termine). Usa las voces del sistema en el idioma elegido, así que funciona sin internet si el ordenador las tiene instaladas.</p>
 
-<h2 id="imprimir" class="salto">7. Imprimir y exportar</h2>
+<h2 id="imprimir" class="salto">8. Imprimir, QR y vídeo</h2>
 <figure><img src="img/menu_imprimir.jpg" alt="Menú imprimir"><figcaption>El botón «Imprimir / exportar» abre este menú.</figcaption></figure>
 <table>
  <tr><th>Opción</th><th>Qué sale</th></tr>
  <tr><td>📄 Diagrama completo</td><td>Todos los pasos numerados, tres por fila, con su explicación y el resultado final.</td></tr>
  <tr><td>✏️ Ficha: escribe qué hay que hacer</td><td>Los dibujos de los pasos con líneas en blanco: el alumno escribe la explicación. Lleva Nombre, Curso y Fecha.</td></tr>
  <tr><td>✏️ Ficha: dibuja cómo queda</td><td>Uno de cada dos dibujos se cambia por un recuadro vacío para que el alumno dibuje cómo queda el papel.</td></tr>
- <tr><td>🖨 Hoja para recortar y doblar</td><td>Un cuadrado del tamaño elegido (10, 15 o 18 cm) con <b>todas las líneas</b> de la figura dibujadas. Se recorta y se dobla por las líneas. Está pensada para quien se pierde con las referencias.</td></tr>
- <tr><td>⬇ Patrón de pliegues (SVG)</td><td>El dibujo de las líneas a tamaño real en milímetros, para editarlo o imprimirlo.</td></tr>
- <tr><td>⬇ Patrón para láser / CNC (DXF)</td><td>Las mismas líneas en DXF, en milímetros, con capas <b>BORDE</b>, <b>VALLE</b>, <b>MONTE</b> y <b>CORTE</b>. En la láser puedes cortar el BORDE y <b>marcar</b> (grabado suave) VALLE y MONTE en cartulina o papel kraft.</td></tr>
+ <tr><td>🖨 Hoja para recortar y doblar</td><td>Un cuadrado del tamaño elegido (10, 15 o 18 cm) con <b>todas las líneas</b> de la figura. Se recorta y se dobla por las líneas.</td></tr>
+ <tr><td>⬇ Patrón de pliegues (SVG)</td><td>El dibujo de las líneas a tamaño real en milímetros.</td></tr>
+ <tr><td>⬇ Patrón para láser / CNC (DXF)</td><td>Las mismas líneas en DXF, en milímetros, con capas <b>BORDE</b>, <b>VALLE</b>, <b>MONTE</b> y <b>CORTE</b>. En la láser puedes cortar el BORDE y <b>marcar</b> VALLE y MONTE en cartulina o papel kraft.</td></tr>
+ <tr><td>🎬 Vídeo de la animación (WebM)</td><td>Un vídeo de la figura completa, paso a paso, con el título y el texto de cada paso.</td></tr>
 </table>
+<h3>Código QR</h3>
+<figure><img src="img/ficha_qr.jpg" alt="Ficha con código QR"><figcaption>Ficha para el alumno con el código QR arriba a la derecha.</figcaption></figure>
+<p>El diagrama, las fichas y la hoja llevan un <b>código QR</b> que abre esa figura animada en la web de Papirolas, en el móvil o la tablet. Si no lo quieres, desmarca <b>«Con código QR para verla animada»</b> en el menú. También puedes compartir un enlace directo: <code>Papirolas.html#fig=grulla</code> (y <code>&amp;paso=5</code> para abrir en un paso).</p>
 <figure><img src="img/hoja.jpg" alt="Hoja con las líneas"><figcaption>Hoja con las líneas del gato: azul a trazos = valle, rojo raya-punto = monte.</figcaption></figure>
 <div class="nota">Las líneas de la hoja y del patrón se ven <b>desde la cara con la que se empieza</b> a doblar. Imprime en la cara que vaya a quedar hacia arriba al empezar.</div>
 <p>Para imprimir o guardar en PDF se abre la ventana de impresión del navegador: elige la impresora o <b>«Guardar como PDF»</b>. Si salen los colores claros, activa <b>«Gráficos de fondo»</b>.</p>
+<h3>🎬 Vídeo</h3>
+<p>El vídeo se <b>graba en tiempo real</b>: mientras tanto aparece una ventanita con el avance y el botón <b>✕ Cancelar</b>. Deja la pestaña abierta. Al terminar se descarga un archivo <code>.webm</code> que se puede subir a Aules o abrir en el navegador y en VLC. Funciona en Chrome, Edge y Firefox.</p>
 
-<h2 id="taller" class="salto">8. Taller libre</h2>
-<p>Es un papel virtual que puedes doblar con el ratón. Sirve para practicar, para entender qué pasa en cada pliegue y para <b>crear tus propios diagramas</b>.</p>
-
+<h2 id="taller" class="salto">9. Taller libre y práctica con plantilla</h2>
+<p>Es un papel virtual que puedes doblar con el ratón. Sirve para practicar, para entender qué pasa en cada pliegue, para copiar figuras con plantilla y para <b>crear tus propios diagramas</b>.</p>
 <h3>Preparar el papel</h3>
 <p>En <b>Papel</b> elige la forma (cuadrado, cuadrado en rombo, folio A4 vertical u horizontal, o tira 1 × 4) y qué cara queda hacia arriba. Pulsa <b>🆕 Papel nuevo</b> para empezar.</p>
-
-<h3>Doblar «punto sobre punto» (recomendado)</h3>
+<h3>📋 Practicar con plantilla</h3>
+<figure><img src="img/plantilla.jpg" alt="Practicar con plantilla"><figcaption>Práctica con plantilla: el programa dice qué pliegue toca, marca los puntos guía en naranja y comprueba el resultado.</figcaption></figure>
+<p>Elige una figura en <b>Practicar con plantilla</b> (base cometa, comecocos, tulipán, cubo sonobe, estrella de 8 puntas, flor de loto o pingüino) y pulsa <b>▶ Empezar</b>. Arriba aparece el paso y el tipo de pliegue que toca. Haz el pliegue en el papel virtual: los <b>puntos naranjas</b> marcan dónde empieza y acaba la línea. Después de cada pliegue el programa <b>comprueba si coincide</b>: si está bien, pasa al siguiente; si no, pulsa <b>↶ Deshacer</b> y prueba otra vez. <b>💡 Pista</b> dibuja el pliegue (también aparece sola tras dos fallos). Dar la vuelta y girar el modelo los hace el programa. Al terminar, la figura se marca como conseguida.</p>
+<h3>Doblar «punto sobre punto»</h3>
 <figure><img src="img/taller_pp.jpg" alt="Modo punto sobre punto"><figcaption>Punto sobre punto: la parte azul es la que se moverá.</figcaption></figure>
 <div class="paso"><b>1</b><div>Pincha el <b>punto que quieres mover</b> (por ejemplo, una esquina).</div></div>
 <div class="paso"><b>2</b><div>Mueve el ratón: verás en azul la parte que se va a doblar y la línea de pliegue.</div></div>
 <div class="paso"><b>3</b><div>Pincha <b>dónde tiene que llegar</b> el punto. El papel se dobla.</div></div>
 <p>La línea de pliegue que calcula el programa es la <b>mediatriz</b> del segmento que une los dos puntos.</p>
-
 <h3>Doblar por una «línea por 2 puntos»</h3>
 <figure><img src="img/taller_2p.jpg" alt="Modo línea por dos puntos"><figcaption>Línea por 2 puntos: después de marcar la línea, se elige el lado que se mueve.</figcaption></figure>
 <div class="paso"><b>1</b><div>Pincha el <b>primer punto</b> de la línea de pliegue.</div></div>
 <div class="paso"><b>2</b><div>Pincha el <b>segundo punto</b>.</div></div>
 <div class="paso"><b>3</b><div>Pasa el ratón por un lado (se ilumina) y <b>pincha la parte que se mueve</b>.</div></div>
-
 <h3>Puntos «imantados»</h3>
-<p>Los <b>puntos azules</b> son esquinas, puntos medios de los bordes y extremos de las marcas. Al acercarte, el cursor se pega a ellos para que los pliegues sean exactos. Si quieres pinchar en cualquier otro sitio, mantén pulsada la tecla <kbd>Mayús</kbd>.</p>
-
-<h3>Más puntos de referencia</h3>
-<p>Activa <b>Tercios, cuartos y cruces de marcas</b> para que aparezcan puntos morados en los tercios y cuartos de cada borde, en el centro de las marcas y donde se cruzan las marcas entre sí o con los bordes. Sirven para pliegues más precisos, como dividir el papel en tercios.</p>
-<h3>Con el dedo (pantallas táctiles)</h3>
-<p>El taller funciona con el dedo: toca un punto y luego el otro. En pantallas táctiles los puntos se imantan desde más lejos.</p>
+<p>Los <b>puntos azules</b> son esquinas, puntos medios de los bordes y extremos de las marcas. Al acercarte, el cursor se pega a ellos. Con <b>Tercios, cuartos y cruces de marcas</b> aparecen puntos morados en los tercios y cuartos de cada borde y donde se cruzan las marcas. Para pinchar en cualquier otro sitio, mantén pulsada <kbd>Mayús</kbd>. Con el dedo, los puntos se imantan desde más lejos.</p>
 <h3>Tipo de pliegue y capas</h3>
 <table>
  <tr><th>Opción</th><th>Qué hace</th></tr>
@@ -232,35 +266,23 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <tr><td>Invertido interior</td><td>Mete la punta hacia dentro, entre las capas.</td></tr>
  <tr><td>Invertido exterior</td><td>Dobla la punta por fuera, envolviendo las capas.</td></tr>
  <tr><td>✂ Cortar</td><td>Elimina la parte elegida (como con tijeras).</td></tr>
- <tr><td>Capas: Todas</td><td>Dobla todas las capas que hay en esa zona.</td></tr>
- <tr><td>Capas: Solo la de encima</td><td>Dobla solo la capa más alta (por ejemplo, una solapa).</td></tr>
+ <tr><td>Capas: Todas / Solo la de encima</td><td>Dobla todas las capas de esa zona o solo la más alta (por ejemplo, una solapa).</td></tr>
 </table>
-
-<h3>Mover el modelo e historial</h3>
+<h3>Mover el modelo, historial y decorar</h3>
+<figure><img src="img/taller_extra.jpg" alt="Taller con adornos y puntos extra"><figcaption>Taller con puntos de tercios y cuartos, una marca y dos ojos.</figcaption></figure>
 <ul>
  <li><b>↔ Dar la vuelta</b> gira el modelo como una tortilla. <b>⟲ 45°</b> y <b>⟳ 45°</b> lo giran sobre la mesa.</li>
- <li><b>↶ Deshacer</b> y <b>↷ Rehacer</b> quitan o repiten el último pliegue.</li>
- <li><kbd>Esc</kbd> o el botón derecho del ratón cancelan una línea a medias.</li>
+ <li><b>↶ Deshacer</b> y <b>↷ Rehacer</b> quitan o repiten el último pliegue. <kbd>Esc</kbd> o el botón derecho cancelan una línea a medias.</li>
+ <li><b>👁 Ojo</b>, <b>● Nariz</b> o <b>／ Línea</b> ponen adornos que se mueven con el papel; <b>🧽 Borrar</b> los quita.</li>
 </ul>
-
-<h3>🎨 Decorar</h3>
-<figure><img src="img/taller_extra.jpg" alt="Taller con adornos y puntos extra"><figcaption>Taller con puntos de tercios y cuartos, una marca y dos ojos.</figcaption></figure>
-<p>Pulsa <b>👁 Ojo</b>, <b>● Nariz</b> o <b>／ Línea</b> y pincha sobre el papel (la línea necesita dos puntos: principio y final). <b>🧽 Borrar</b> quita el adorno que pinches. Vuelve a pulsar el botón para dejar de decorar. Los adornos van pegados al papel: si después doblas, se mueven con él. Salen en el visor y al imprimir.</p>
 <h3>Mi secuencia de pasos: crear tus diagramas</h3>
-<p>Cada pliegue se apunta automáticamente en <b>Mi secuencia de pasos</b>. Puedes escribir encima la explicación de cada paso (por ejemplo: «Lleva la esquina de abajo hasta la de arriba»). Con <b>▲</b> y <b>▼</b> cambias un paso de orden y con <b>✕</b> lo borras: el programa vuelve a doblar todo desde el principio. Si algún paso deja de tener sentido (ya no mueve papel), te avisa.</p>
-<ul>
- <li><b>▶ Ver en el visor</b>: abre tu secuencia en el visor de figuras, con animaciones, como si fuera una figura más.</li>
- <li><b>🧊 3D</b>: ver tu figura con las capas separadas.</li>
- <li><b>🖨 Imprimir / exportar</b>: diagrama, fichas, hoja con las líneas y patrón SVG/DXF de tu figura.</li>
- <li><b>💾 Guardar</b>: descarga un archivo <code>.papiro.json</code> con tu figura.</li>
- <li><b>📂 Abrir</b>: carga un archivo guardado para seguir otro día.</li>
-</ul>
+<p>Cada pliegue se apunta en <b>Mi secuencia de pasos</b>. Puedes escribir la explicación de cada paso, cambiarlo de orden con <b>▲ ▼</b> o borrarlo con <b>✕</b> (el programa vuelve a doblar todo). <b>▶ Ver en el visor</b>, <b>🧊 3D</b> y <b>🖨 Imprimir / exportar</b> funcionan igual que con las figuras del programa. <b>💾 Guardar</b> descarga un archivo <code>.papiro.json</code> y <b>📂 Abrir</b> lo carga otro día.</p>
 
-<h2 id="enlaces">9. Enlaces</h2>
-<p>La pestaña <b>🔗 Enlaces</b> reúne webs para seguir aprendiendo, agrupadas en: las que propuso el profesor (Jo Nakashima y OrigamiArt.Us), diagramas y bases, búsqueda de figuras y autores, e historia, museos y recursos para clase. Se abren en una pestaña nueva y necesitan internet.</p>
+<h2 id="enlaces">10. Enlaces</h2>
+<p>La pestaña <b>🔗 Enlaces</b> reúne webs para seguir aprendiendo: las que propuso el profesor (Jo Nakashima y OrigamiArt.Us), diagramas y bases, búsqueda de figuras y autores, e historia, museos y recursos para clase. Se abren en una pestaña nueva y necesitan internet.</p>
 <div class="nota"><b>Respeta a los autores.</b> Las figuras tradicionales son de todos; los diseños de autor pertenecen a su creador. Cuando dobles uno, di de quién es («diseño de …») y no copies sus diagramas sin permiso.</div>
 
-<h2 id="simbolos" class="salto">10. Los símbolos de los diagramas</h2>
+<h2 id="simbolos" class="salto">11. Los símbolos de los diagramas</h2>
 <table>
  <tr><th>Símbolo</th><th>Nombre</th><th>Significado</th></tr>
  <tr><td><svg class="sim" viewBox="0 0 46 10"><line x1="1" y1="5" x2="45" y2="5" stroke="#1d6fb8" stroke-width="2.5" stroke-dasharray="6 4"/></svg></td><td>Línea de valle</td><td>Se dobla hacia ti. Flecha de punta llena.</td></tr>
@@ -271,25 +293,28 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <tr><td style="font-size:22px;color:#2f6f73">⟳</td><td>Girar</td><td>Rotar el modelo sobre la mesa (se indican los grados).</td></tr>
  <tr><td style="font-size:22px">✂</td><td>Cortar</td><td>Cortar por la línea continua.</td></tr>
 </table>
-<p>En el programa, las líneas de valle son azules y las de monte rojas para distinguirlas mejor. En los libros suelen ser negras: se diferencian por el tipo de trazo.</p>
+<p>En el programa, las líneas de valle son azules y las de monte rojas. En los libros suelen ser negras: se diferencian por el tipo de trazo.</p>
 
-<h2 id="clase">11. Propuestas para clase</h2>
+<h2 id="clase">12. Propuestas para clase</h2>
 <ul>
  <li><b>Primer día:</b> leer «Aprender», ver las animaciones de valle y monte y hacer el <i>cuadrado a partir de un A4</i> y la <i>cara de perro</i>.</li>
- <li><b>Seguir instrucciones:</b> imprimir el diagrama del <i>vaso</i> o del <i>comecocos</i> y hacerlo sin ordenador, solo con la hoja.</li>
- <li><b>Geometría:</b> en el Taller libre, doblar «punto sobre punto» y comprobar que la línea es la mediatriz; medir los ángulos de la base cometa (22,5° y 67,5°).</li>
- <li><b>Proporción √2:</b> comprobar que la diagonal del cuadrado sacado de un A4 mide lo mismo que el lado largo del folio.</li>
- <li><b>Fichas:</b> imprimir la «ficha: escribe qué hay que hacer» de una figura sencilla y que cada alumno redacte las instrucciones con el vocabulario de los pliegues.</li>
- <li><b>Hoja con líneas y láser:</b> exportar el DXF de la base pájaro, marcar las líneas en cartulina con la láser y doblar la grulla sobre ellas.</li>
- <li><b>Crear y explicar:</b> cada alumno inventa una figura en el Taller libre, escribe sus pasos, la imprime y un compañero intenta hacerla con el diagrama.</li>
+ <li><b>Seguir instrucciones:</b> imprimir el diagrama del <i>vaso</i> o del <i>comecocos</i> y hacerlo sin ordenador; quien se atasque escanea el QR y lo ve animado.</li>
+ <li><b>Practicar con plantilla:</b> cada alumno copia el <i>comecocos</i> o el <i>tulipán</i> en el Taller y el programa le corrige pliegue a pliegue.</li>
+ <li><b>Matemáticas:</b> hacer las cuatro actividades de «Aprender» con papel real, responder a las preguntas y comprobar la solución.</li>
+ <li><b>Modulares en equipo:</b> cada alumno dobla un módulo sonobe y entre seis montan el cubo siguiendo el montaje en 3D; con doce, la estrella.</li>
+ <li><b>Comparar:</b> con «📷 Compara tu papel», el alumno fotografía su papel y lo compara con el dibujo superpuesto.</li>
+ <li><b>Fichas:</b> la «ficha: escribe qué hay que hacer» para redactar instrucciones con el vocabulario de los pliegues.</li>
+ <li><b>Hoja con líneas y láser:</b> exportar el DXF de la base pájaro, marcar las líneas en cartulina con la láser y doblar la grulla.</li>
+ <li><b>Crear y explicar:</b> cada alumno inventa una figura en el Taller libre, escribe sus pasos, la imprime o graba el vídeo y un compañero intenta hacerla.</li>
 </ul>
 
-<h2 id="teclas">12. Atajos de teclado</h2>
+<h2 id="teclas">13. Atajos de teclado</h2>
 <table>
  <tr><th>Dónde</th><th>Tecla</th><th>Acción</th></tr>
- <tr><td rowspan="4">Figuras</td><td><kbd>→</kbd>, <kbd>Espacio</kbd> o <kbd>Av Pág</kbd></td><td>Doblar / paso siguiente</td></tr>
+ <tr><td rowspan="5">Figuras</td><td><kbd>→</kbd>, <kbd>Espacio</kbd> o <kbd>Av Pág</kbd></td><td>Doblar / paso siguiente</td></tr>
  <tr><td><kbd>←</kbd> o <kbd>Re Pág</kbd></td><td>Paso anterior</td></tr>
  <tr><td><kbd>Inicio</kbd></td><td>Volver al principio</td></tr>
+ <tr><td><kbd>/</kbd></td><td>Ir al buscador (<kbd>Intro</kbd> abre la primera figura)</td></tr>
  <tr><td><kbd>Esc</kbd></td><td>Salir del modo clase / cerrar el 3D</td></tr>
  <tr><td rowspan="4">Taller</td><td><kbd>Esc</kbd></td><td>Cancelar la línea</td></tr>
  <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Deshacer</td></tr>
@@ -297,18 +322,20 @@ kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:
  <tr><td><kbd>Mayús</kbd> (mantener)</td><td>Pinchar sin imán</td></tr>
 </table>
 
-<h2 id="problemas">13. Problemas frecuentes y limitaciones</h2>
+<h2 id="problemas">14. Problemas frecuentes y limitaciones</h2>
 <table>
  <tr><th>Problema</th><th>Solución</th></tr>
  <tr><td>Al abrir <code>Papirolas.html</code> sale la página sin estilos o en blanco.</td><td>Faltan las carpetas <code>css</code> o <code>js</code> al lado del archivo. Descarga la carpeta completa.</td></tr>
+ <tr><td>No aparece el botón 📲 Instalar.</td><td>Solo sale al abrir el programa desde la web (https), no con doble clic, y si el navegador lo permite (Chrome, Edge, Android). En iPhone: Compartir → «Añadir a pantalla de inicio».</td></tr>
+ <tr><td>La cámara no se abre en «Compara tu papel».</td><td>La cámara en directo solo funciona desde la web y hay que dar permiso. Usa <b>🖼 Elegir foto</b>.</td></tr>
+ <tr><td>El vídeo no se graba o sale vacío.</td><td>Usa Chrome, Edge o Firefox y deja la pestaña abierta y visible mientras se graba.</td></tr>
+ <tr><td>En la plantilla dice que el pliegue no coincide y creo que está bien.</td><td>Comprueba el tipo de pliegue y las capas, deshaz y usa los puntos naranjas o la 💡 Pista.</td></tr>
  <tr><td>En el taller sale «Ese pliegue no mueve ningún trozo de papel».</td><td>La línea no corta el papel o has elegido un lado vacío. Prueba con otros puntos u otro lado.</td></tr>
- <tr><td>«Solo la de encima» no dobla lo que esperaba.</td><td>Dobla solo la capa más alta en la zona que se mueve. Si una solapa está parcialmente tapada, usa «Todas».</td></tr>
- <tr><td>Mi papel no se parece al dibujo.</td><td>Vuelve un paso atrás (◀), baja la velocidad y fíjate en qué esquina se mueve y hasta dónde llega.</td></tr>
- <tr><td>«Leer en voz alta» no suena.</td><td>El sistema no tiene voces en español instaladas, o el volumen está bajo. Prueba en Chrome o Edge.</td></tr>
- <tr><td>El modo clase no se pone en pantalla completa.</td><td>Algunos navegadores lo bloquean; pulsa <kbd>F11</kbd>. El modo clase funciona igual.</td></tr>
- <tr><td>Al imprimir salen los colores muy claros.</td><td>En las opciones de impresión activa «Gráficos de fondo» o «Imprimir colores de fondo».</td></tr>
+ <tr><td>«Leer en voz alta» no suena.</td><td>El sistema no tiene voces instaladas en ese idioma, o el volumen está bajo. Prueba en Chrome o Edge.</td></tr>
+ <tr><td>El modo clase no se pone en pantalla completa.</td><td>Algunos navegadores lo bloquean; pulsa <kbd>F11</kbd>.</td></tr>
+ <tr><td>Al imprimir salen los colores muy claros.</td><td>En las opciones de impresión activa «Gráficos de fondo».</td></tr>
 </table>
-<div class="aviso"><b>Limitaciones:</b> el simulador trabaja con el papel <b>plano</b>, como en los diagramas. En las figuras guiadas, los pliegues aplastado y pétalo se muestran como una transición entre el antes y el después (no como un movimiento real del papel). En el Taller libre se pueden hacer valle, monte, marcar, invertidos y cortes, pero no aplastados, pétalos ni hundidos. La vista 3D de figura abierta es un modelo aproximado. Papirolas es un programa en desarrollo y se entrega «tal cual».</div>
+<div class="aviso"><b>Limitaciones:</b> el simulador trabaja con el papel <b>plano</b>, como en los diagramas. Los pliegues aplastado y pétalo se muestran como una transición entre el antes y el después. En el Taller libre no se pueden hacer aplastados, pétalos ni hundidos, y la práctica con plantilla solo incluye figuras que se pueden doblar allí. La vista 3D de figura abierta y el montaje de modulares son modelos aproximados. Papirolas es un programa en desarrollo y se entrega «tal cual».</div>
 
 </main>
 </body>

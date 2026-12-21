@@ -1,5 +1,5 @@
 /* Papirolas · Service worker: guarda el programa para que funcione sin conexión una vez instalado */
-const CACHE='papirolas-v4';
+const CACHE='papirolas-v5';
 const ARCHIVOS=[
 "./",
 "index.html",
@@ -10,6 +10,7 @@ const ARCHIVOS=[
 "js/aprender.js",
 "js/dibujo.js",
 "js/figuras.js",
+"js/foto.js",
 "js/i18n.js",
 "js/i18n_en.js",
 "js/i18n_va.js",
@@ -17,6 +18,7 @@ const ARCHIVOS=[
 "js/meta.js",
 "js/montaje.js",
 "js/motor.js",
+"js/plantilla.js",
 "js/progreso.js",
 "js/taller.js",
 "js/tamano.js",

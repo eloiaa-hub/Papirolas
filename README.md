@@ -6,6 +6,8 @@ Programa para **aprender papiroflexia y doblar figuras**, pensado para usarlo en
 
 - [Manual en HTML](manual/manual.html)
 - [Manual en PDF](manual/manual.pdf)
+- Manual en valenciano: [HTML](manual/manual_va.html) · [PDF](manual/manual_va.pdf)
+- Manual en inglés: [HTML](manual/manual_en.html) · [PDF](manual/manual_en.pdf)
 
 ## Qué incluye
 
@@ -22,6 +24,8 @@ Programa para **aprender papiroflexia y doblar figuras**, pensado para usarlo en
 - **Vista 3D** (capas separadas o figura abierta), **modo clase** para la pizarra digital y **lectura en voz alta** de los pasos.
 - **Imprimir / exportar**: diagrama, fichas para el alumno (escribir o dibujar los pasos), hoja con las líneas del modelo para recortar y doblar, y patrón de pliegues en **SVG** o **DXF** para la láser o la CNC.
 - **Taller libre**: un papel virtual (cuadrado, rombo, A4 o tira) que se dobla con el ratón, en modo «punto sobre punto» o «línea por 2 puntos». Hace pliegues valle, monte, marcar, invertido interior y exterior, y cortes, en todas las capas o solo en la de encima. Puntos de referencia de tercios, cuartos y cruces de marcas, adornos (ojos, nariz, líneas) y pantalla táctil. Cada pliegue queda apuntado como un paso que puedes explicar, reordenar o borrar, ver en el visor o en 3D, imprimir, exportar y guardar (`.papiro.json`).
+
+- **Novedades de la versión 4.0**: castellano, valenciano e inglés (selector ES/VA/EN); buscador y filtros; «mis figuras conseguidas»; calculadora de tamaño; código QR en las fichas; modulares con montaje animado en 3D (cubo sonobe, estrella sonobe y estrella de 8 puntas); avión planeador, flor de loto, pingüino y caja estrella; actividades de matemáticas; vídeo WebM de la animación; instalable como aplicación (PWA); práctica con plantilla en el taller y «compara tu papel» con una foto.
 
 ## Autores y enlaces
 
@@ -43,6 +47,16 @@ js/vista3d.js     Vista 3D en canvas
 js/aprender.js    Pestaña Aprender
 js/taller.js      Taller libre
 js/app.js         Arranque, pestañas y teclado
+js/meta.js        Datos para buscar y filtrar (base, minutos, papeles)
+js/i18n*.js       Idiomas (castellano en el código; valenciano e inglés)
+js/progreso.js    Mis figuras conseguidas
+js/tamano.js      Calculadora de tamaño
+js/montaje.js     Montaje animado de modulares en 3D
+js/video.js       Vídeo WebM de la animación
+js/plantilla.js   Práctica con plantilla en el taller
+js/foto.js        Compara tu papel
+js/lib/           Three.js, qrcode-generator y fix-webm-duration (MIT)
+sw.js, manifest.webmanifest   Aplicación instalable (funciona sin conexión)
 manual/           Manual de uso (HTML y PDF) con capturas
 ```
 

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual de Papirolas (valencià)</title>
+<style>
+:root{--acc:#1f6fd1;--acc2:#1f6fd1;--head:#1d2733;--line:#d5d9df;--muted:#646c78}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2329;background:#eceef1;line-height:1.55}
+.portada{background:var(--head);color:#fff;padding:34px 40px 28px}
+.portada h1{margin:0;font-size:34px}.portada p{margin:6px 0 0;opacity:.85;font-size:17px}
+.portada .acciones{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.portada a{color:#fff;background:#ffffff1f;border:1px solid #ffffff44;border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 28px 50px;background:#fff;min-height:100vh}
+h2{color:var(--head);border-bottom:3px solid var(--acc);padding-bottom:4px;margin:34px 0 12px;font-size:24px}
+h3{color:var(--acc2);margin:22px 0 8px;font-size:18px}
+p,li{font-size:15.5px}
+figure{margin:14px 0 18px}
+figure img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:5px;text-align:center}
+.indice{background:#f6f1e7;border:1px solid var(--line);border-radius:10px;padding:10px 18px;margin-top:18px}
+.indice ol{margin:6px 0;padding-left:22px}.indice a{color:var(--acc2);text-decoration:none}
+.nota{background:#eaf3f3;border:1px solid #c9e0e0;border-radius:10px;padding:10px 14px;margin:12px 0}
+.aviso{background:#fff6dc;border:1px solid #efdca6;border-radius:10px;padding:10px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1ece2}
+kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:13px}
+.sim{display:inline-block;width:46px;vertical-align:middle}
+.paso{display:flex;gap:10px;margin:6px 0}.idiomas{margin-top:10px;font-size:13px;opacity:.9}.idiomas a{padding:3px 9px!important}
+.paso>b{background:var(--acc2);color:#fff;border-radius:50%;width:24px;height:24px;flex:none;text-align:center;font-size:13px;line-height:24px}
+@media print{
+ body{background:#fff}
+ .portada{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 28px}
+ .portada .acciones{display:none}
+ main{padding:0 6px;max-width:none}
+ h2{break-after:avoid;page-break-after:avoid}
+ h3{break-after:avoid}
+ figure,table,.nota,.aviso{break-inside:avoid;page-break-inside:avoid}
+ .salto{break-before:page;page-break-before:always}
+ @page{size:A4;margin:14mm 14mm 16mm}
+}
+</style>
+</head>
+<body>
+<div class="portada">
+ <p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600;margin:0">Per Eloi A.A. · Papiroflèxia</p>
+ <h1>📘 Manual de Papirolas <span style="font-size:16px;opacity:.7">v4.0</span></h1>
+ <p>Programa per a aprendre papiroflèxia i doblegar figures, pas a pas</p>
+ <div class="acciones"><a href="../Papirolas.html">▶ Obrir el programa</a><a href="../index.html">⌂ Portada</a><a href="manual_va.pdf">⬇ Manual en PDF</a></div>
+ <div class="acciones idiomas"><a href="manual.html">Castellano</a><a href="manual_va.html">Valencià</a><a href="manual_en.html">English</a></div>
+</div>
+<main>
+
+<div class="indice"><b>Contingut</b>
+<ol>
+ <li><a href="#que">Què és Papirolas</a></li>
+ <li><a href="#abrir">Com s'obri i instal·lar</a></li>
+ <li><a href="#pantalla">La pantalla i els idiomes</a></li>
+ <li><a href="#aprender">Aprendre i activitats de matemàtiques</a></li>
+ <li><a href="#figuras">Figures pas a pas</a></li>
+ <li><a href="#ayudas">Buscar, progrés, grandària i comparar el teu paper</a></li>
+ <li><a href="#extras">Vista 3D, muntatge de modulars, mode classe i veu</a></li>
+ <li><a href="#imprimir">Imprimir, QR i vídeo</a></li>
+ <li><a href="#taller">Taller lliure i pràctica amb plantilla</a></li>
+ <li><a href="#enlaces">Enllaços</a></li>
+ <li><a href="#simbolos">Els símbols dels diagrames</a></li>
+ <li><a href="#clase">Propostes per a classe</a></li>
+ <li><a href="#teclas">Dreceres de teclat</a></li>
+ <li><a href="#problemas">Problemes freqüents i limitacions</a></li>
+</ol></div>
+
+<h2 id="que">1. Què és Papirolas</h2>
+<p>Papirolas és un programa per a <b>aprendre papiroflèxia</b> (origami) i per a <b>ajudar-te a fer figures</b>. T'ensenya els plecs i els símbols, et guia figura a figura amb animacions, comprova els teus plecs en un paper virtual i té activitats de matemàtiques.</p>
+<p>La idea és usar-lo <b>amb un paper de veritat a la mà</b>: mires el pas en la pantalla, el veus doblegar-se i després el fas tu.</p>
+
+<h2 id="abrir">2. Com s'obri i instal·lar</h2>
+<ul>
+ <li><b>Per internet:</b> entra en la web del programa (GitHub Pages).</li>
+ <li><b>Sense internet:</b> descarrega la carpeta del programa i obri <code>Papirolas.html</code> amb doble clic en Chrome, Edge o Firefox (<code>index.html</code> és la portada). No cal instal·lar res.</li>
+ <li><b>📲 Instal·lar com a aplicació:</b> des de la web, prem el botó <b>📲 Instal·lar</b> de la barra (o la icona d'instal·lar del navegador). Papirolas queda a l'ordinador, la tauleta o el mòbil amb la seua icona i funciona sense connexió.</li>
+</ul>
+<div class="nota">Mantín juntes totes les carpetes (<code>css</code>, <code>js</code>, <code>img</code>, <code>manual</code>) amb l'arxiu <code>Papirolas.html</code>. Si mous només eixe arxiu, el programa no funcionarà.</div>
+
+<h2 id="pantalla">3. La pantalla i els idiomes</h2>
+<p>Dalt està la barra fosca amb el nom del programa, les pestanyes, els colors del paper, el selector d'idioma, el botó 🌓 de mode clar / fosc i, si es pot instal·lar, 📲 Instal·lar. El botó ⌂ porta a la portada.</p>
+<table>
+ <tr><th>Pestanya</th><th>Per a què servix</th></tr>
+ <tr><td>📘 Aprendre</td><td>Teoria: paper, consells, símbols, plecs animats, bases i activitats de matemàtiques.</td></tr>
+ <tr><td>🦢 Figures</td><td>Figures guiades amb animació, que pots buscar, imprimir, veure en 3D o gravar en vídeo.</td></tr>
+ <tr><td>✋ Taller lliure</td><td>Paper virtual per a doblegar amb el ratolí, practicar figures amb plantilla i crear els teus propis diagrames.</td></tr>
+ <tr><td>🔗 Enllaços</td><td>Webs d'origami recomanades i l'advertència sobre els dissenys d'autor.</td></tr>
+ <tr><td>❓ Ajuda</td><td>Resum ràpid d'ús dins del mateix programa.</td></tr>
+</table>
+<p><b>Paper</b> i <b>Revers</b> canvien els colors de les dues cares en tot el programa. Posa els mateixos colors que el teu paper real perquè siga més fàcil comparar. El programa recorda els colors per a la pròxima vegada.</p>
+<p><b>Idioma (ES / VA / EN):</b> canvia tot el programa a castellà, valencià o anglés, també els passos de les figures i la veu. La primera vegada s'usa l'idioma del navegador; després, el que tries. Aquest manual està també en <a href="manual.html">castellà</a> i en <a href="manual_en.html">anglés</a>.</p>
+
+<h2 id="aprender">4. Aprendre i activitats de matemàtiques</h2>
+<figure><img src="img/va/aprender.jpg" alt="Pestanya Aprendre"><figcaption>Pestanya Aprendre: teoria i consells.</figcaption></figure>
+<p>És una pàgina per a llegir de dalt a baix. Conté:</p>
+<ul>
+ <li><b>Què és la papiroflèxia</b> i per a què servix.</li>
+ <li><b>El paper i els consells d'or:</b> quin paper usar, per què cal un quadrat, com marcar bé un plec.</li>
+ <li><b>Els símbols dels diagrames:</b> els mateixos que s'usen en tots els llibres del món.</li>
+ <li><b>Plecs bàsics animats:</b> prem en cada dibuix per a veure'l en moviment.</li>
+ <li><b>Altres plecs</b> (aixafat, pètal, orella de conill, enfonsat) i les <b>bases tradicionals</b>.</li>
+ <li><b>Matemàtiques amb paper:</b> angles, simetria, mediatriu i la proporció √2 del full A4.</li>
+</ul>
+<figure><img src="img/va/demos.jpg" alt="Plecs bàsics animats"><figcaption>Plecs bàsics: prem «▶ Veure» per a animar cadascun.</figcaption></figure>
+<h3>📐 Activitats de matemàtiques</h3>
+<p>Al final de la pàgina hi ha quatre activitats. Cadascuna té una animació (prem el dibuix), una explicació, una <b>pregunta</b> per a pensar i la <b>solució</b> amagada («Veure la solució»):</p>
+<ul>
+ <li><b>Dividir en terços sense regle (teorema de Haga):</b> portant una cantonada al punt mitjà de la vora contrària, el paper queda marcat just a 2/3 (punt roig). Es demostra amb Pitàgores.</li>
+ <li><b>Un angle de 60° i un triangle equilàter</b> amb un sol plec.</li>
+ <li><b>Fraccions i àrees:</b> cada vegada que portes les cantonades al centre, l'àrea es reduïx a la meitat.</li>
+ <li><b>La proporció √2 del full A4:</b> per què un A4 doblegat per la meitat continua tenint la mateixa forma.</li>
+</ul>
+<figure><img src="img/va/mates.jpg" alt="Activitats de matemàtiques"><figcaption>Activitats de matemàtiques: animació, pregunta i solució.</figcaption></figure>
+
+<h2 id="figuras" class="salto">5. Figures pas a pas</h2>
+<figure><img src="img/va/figuras.jpg" alt="Visor de figures"><figcaption>Visor de figures: cercador i llista a l'esquerra, pas actual al centre i controls a baix.</figcaption></figure>
+<h3>Triar una figura</h3>
+<p>A l'esquerra tens la llista, agrupada en <i>Preparar el paper</i>, <i>Bases</i>, <i>Figures fàcils</i>, <i>Clàssiques</i>, <i>Figures avançades</i> i <i>Modulars i 3D</i>. Les estreles indiquen la dificultat (★ fàcil, ★★ un poc més difícil, ★★★ difícil); al costat veuràs els passos, els minuts aproximats i, si en calen diversos, els papers. Al costat del títol apareix qui va dissenyar la figura («Disseny: tradicional» o el nom de l'autor).</p>
+<p>Al final de la llista està el grup <b>«Dissenys de Jo Nakashima (a la seua web)»</b>: els seus 18 diagrames, amb nom i nivell, que s'obrin a la seua pàgina oficial (<i>jonakashima.com.br</i>). No estan copiats dins del programa perquè són dissenys seus.</p>
+<table>
+ <tr><th>Figura</th><th>Nivell</th><th>Paper</th><th>El que s'aprén</th></tr>
+ <tr><td>Quadrat a partir d'un full A4</td><td>★</td><td>Full A4</td><td>Traure un quadrat perfecte</td></tr>
+ <tr><td>Base estel</td><td>★</td><td>Quadrat</td><td>Portar vores a una línia</td></tr>
+ <tr><td>Got</td><td>★</td><td>Quadrat</td><td>Doblegar només la capa de davant</td></tr>
+ <tr><td>Barret</td><td>★</td><td>Full A4</td><td>Cantonades al centre, tires</td></tr>
+ <tr><td>Avió dard</td><td>★★</td><td>Full A4</td><td>Plec de muntanya i simetria</td></tr>
+ <tr><td>Avió planador</td><td>★★</td><td>Full A4</td><td>Punta roma amb tancament i ales amples</td></tr>
+ <tr><td>Menjacocos</td><td>★★</td><td>Quadrat</td><td>Cantonades al centre, dues vegades</td></tr>
+ <tr><td>Cara de gos</td><td>★</td><td>Quadrat</td><td>Plecs inclinats</td></tr>
+ <tr><td>Cara de gat</td><td>★★</td><td>Quadrat</td><td>Solapes i orelles</td></tr>
+ <tr><td>Tulipa</td><td>★</td><td>Quadrat</td><td>Plecs des d'un punt</td></tr>
+ <tr><td>Peix</td><td>★★</td><td>Quadrat</td><td>Comparar amb el gat</td></tr>
+ <tr><td>Veler</td><td>★</td><td>Quadrat</td><td>Plecs paral·lels i muntanya</td></tr>
+ <tr><td>Pingüí</td><td>★★</td><td>Quadrat</td><td>Plecs inclinats i invertit interior</td></tr>
+ <tr><td>Cigne</td><td>★★★</td><td>Quadrat</td><td>Base estel i invertit exterior</td></tr>
+ <tr><td>Cor</td><td>★★</td><td>Quadrat</td><td>Mitjanes i cantonades xicotetes</td></tr>
+ <tr><td>Base preliminar</td><td>★★</td><td>Quadrat</td><td>Recollir el paper amb les marques (aixafat)</td></tr>
+ <tr><td>Base ocell</td><td>★★★</td><td>Quadrat</td><td>Plec pètal</td></tr>
+ <tr><td>Grua</td><td>★★★</td><td>Quadrat</td><td>Pètal, invertits interiors; la figura clàssica</td></tr>
+ <tr><td>Ocell que bat les ales</td><td>★★★</td><td>Quadrat</td><td>Base ocell sense estrényer; figura amb moviment</td></tr>
+ <tr><td>Casa</td><td>★★</td><td>Quadrat</td><td>Plec aixafat (la teulada)</td></tr>
+ <tr><td>Pajarita</td><td>★★★</td><td>Quadrat</td><td>Cantonades al centre i base molinet; el símbol de la papiroflèxia espanyola</td></tr>
+ <tr><td>Barca</td><td>★★</td><td>Full A4</td><td>Del barret al rombe, dues vegades (aixafats)</td></tr>
+ <tr><td>Flor de lotus</td><td>★★</td><td>Quadrat</td><td>Cantonades al centre quatre vegades i traure els pètals</td></tr>
+ <tr><td>Molinet</td><td>★★</td><td>Quadrat</td><td>Base molinet</td></tr>
+ <tr><td>Caixa masu</td><td>★★</td><td>Quadrat</td><td>Cantonades al centre i parets en volum (veure en 3D)</td></tr>
+ <tr><td>Estrella ninja</td><td>★★★</td><td>Dos quadrats</td><td>Figura modular de dues peces simètriques</td></tr>
+ <tr><td>Cub sonobe</td><td>★★</td><td>6 quadrats</td><td>Mòdul sonobe i muntatge d'un cub (muntatge en 3D)</td></tr>
+ <tr><td>Estrela sonobe</td><td>★★★</td><td>12 quadrats</td><td>Octàedre estrellat amb 12 mòduls (muntatge en 3D)</td></tr>
+ <tr><td>Estrela de 8 puntes</td><td>★★</td><td>8 quadrats</td><td>Mòduls triangulars encaixats en anell (muntatge en 3D)</td></tr>
+ <tr><td>Caixa estrela</td><td>★★★</td><td>Quadrat</td><td>Base granota i obrir la caixa</td></tr>
+ <tr><td>Base granota</td><td>★★★</td><td>Quadrat</td><td>Quatre aixafats i quatre pètals</td></tr>
+ <tr><td>Lliri</td><td>★★★</td><td>Quadrat</td><td>Base granota, estrényer i corbar pètals (veure en 3D)</td></tr>
+ <tr><td>Granota</td><td>★★★</td><td>Quadrat</td><td>Base granota i invertits per a les potes</td></tr>
+</table>
+<div class="nota">En la barca, la caixa masu, les caixes i les estreles, l'últim gest es fa en volum (obrir, alçar parets, ficar puntes en butxaques): el programa ho explica amb text i, quan pot, amb la vista 3D. El mòdul sonobe el va dissenyar Mitsunobu Sonobe; la resta de figures del programa són tradicionals.</div>
+<figure><img src="img/va/grulla.jpg" alt="Grua, plec pètal"><figcaption>Grua: el plec pètal es veu com una transició entre l'abans i el després.</figcaption></figure>
+<h3>Seguir els passos</h3>
+<p>Cada pas mostra el paper com està ara, la <b>línia de plec</b> i una <b>fletxa</b> que indica cap a on es mou el paper. Davall apareix l'explicació escrita i, de vegades, un consell 💡.</p>
+<div class="paso"><b>1</b><div>Llig el pas i mira el dibuix.</div></div>
+<div class="paso"><b>2</b><div>Prem <b>▶ Doblegar</b>: veuràs el plec en moviment i el programa passa al pas següent.</div></div>
+<div class="paso"><b>3</b><div>Fes el mateix plec amb el teu paper i compara'l amb el dibuix nou.</div></div>
+<p>Altres controls:</p>
+<ul>
+ <li><b>◀ Anterior</b> torna un pas i <b>⏮</b> torna al principi.</li>
+ <li><b>⏵⏵ Tot seguit</b> reproduïx la figura sencera; prem <b>⏸ Parar</b> per a aturar-la.</li>
+ <li><b>Velocitat</b> fa l'animació més lenta (esquerra) o més ràpida (dreta).</li>
+ <li>Les <b>barretes</b> de davall porten directament a qualsevol pas.</li>
+ <li><b>Zoom automàtic:</b> si està activat, el dibuix s'amplia a mesura que la figura es fa més xicoteta.</li>
+ <li><b>Veure marques:</b> mostra o amaga les línies fines dels plecs marcats i desplegats.</li>
+</ul>
+<figure><img src="img/va/terminado.jpg" alt="Figura acabada"><figcaption>En acabar apareix la figura final, l'última indicació i el botó «☆ L'he aconseguida!».</figcaption></figure>
+<h3>Continuar al taller</h3>
+<p><b>✋ Continuar al taller</b> porta el paper, tal com està en el pas actual, al <i>Taller lliure</i>. Així pots acabar la figura tu sol o inventar una variant.</p>
+
+<h2 id="ayudas" class="salto">6. Buscar, progrés, grandària i comparar el teu paper</h2>
+<h3>🔍 Buscar i filtrar</h3>
+<figure><img src="img/va/filtros.jpg" alt="Cercador i filtres"><figcaption>Cercador: en escriure «flor» queden la tulipa, la flor de lotus i el lliri.</figcaption></figure>
+<p>Escriu en el cercador una paraula (el nom, «flor», «animal», «caixa», «avió»...) i la llista es reduïx de seguida. Davall pots filtrar per <b>nivell</b>, per la <b>base</b> de la qual ix la figura, per <b>temps</b> aproximat i per <b>nombre de papers</b>. <b>✕ Llevar filtres</b> torna a la llista completa. La tecla <kbd>/</kbd> porta al cercador i <kbd>Retorn</kbd> obri la primera figura trobada.</p>
+<h3>🏆 Les meues figures aconseguides</h3>
+<p>Quan sàpies fer una figura, marca-la amb el cercle <b>✓</b> de la llista o amb <b>☆ L'he aconseguida!</b> en l'últim pas. Les tres barres mostren quantes en portes de cada nivell (🏅 quan en completes un) i <b>«Només les que em falten»</b> amaga les aconseguides. Es guarda en aquest navegador; prement la barra de progrés pots començar de zero.</p>
+<h3>📏 Calculadora de grandària</h3>
+<figure><img src="img/va/tamano.jpg" alt="Calculadora de grandària"><figcaption>Amb un paper de 15 cm, la grua fa uns 6,6 × 12,6 cm.</figcaption></figure>
+<p>El botó <b>📏 Grandària</b> diu quant farà la figura amb el teu paper (origami de 7,5, 15 o 20 cm, quadrat tret d'un A4 o A3, fulls A5, A4, A3 o periòdic, o una altra mesura) i, a l'inrevés, quin paper necessites perquè la figura faça el que vulgues. En les figures que acaben en volum (caixa masu, got) dona la base i l'altura.</p>
+<h3>📷 Compara el teu paper</h3>
+<figure><img src="img/va/foto.jpg" alt="Compara el teu paper"><figcaption>La foto del paper al costat del dibuix del pas, amb el dibuix superposat.</figcaption></figure>
+<p>Posa el teu paper en la taula amb la mateixa orientació que el dibuix i prem <b>📷 Compara el teu paper</b>. Amb <b>📷 Càmera</b> i <b>📸 Fer foto</b> (des de la web) o amb <b>🖼 Triar foto</b> (en el mòbil obri la càmera) veuràs el teu paper al costat de com ha de quedar el pas. <b>Superposar el dibuix</b> el posa damunt amb transparència. Les fletxes ◀ ▶ canvien de pas. <b>La foto no ix de l'ordinador</b>: no es guarda ni s'envia.</p>
+
+<h2 id="extras" class="salto">7. Vista 3D, muntatge de modulars, mode classe i veu</h2>
+<h3>🧊 Veure en 3D</h3>
+<figure><img src="img/va/vista3d.jpg" alt="Vista 3D"><figcaption>Vista 3D del got obert.</figcaption></figure>
+<ul>
+ <li><b>Figura oberta</b> (got, avió, barret, menjacocos, barca, caixa masu i lliri): com queda la figura quan l'obris o l'uses. És un model aproximat.</li>
+ <li><b>Capes separades</b> (qualsevol figura, també les teues del taller): les capes de paper se separen per a veure quantes n'hi ha i en quin ordre. Amb <b>Separació</b> les allunyes o les ajuntes.</li>
+ <li><b>Ratolí:</b> botó esquerre per a girar, botó dret per a desplaçar i roda per a acostar. <b>Dits:</b> un gira; dos desplacen i acosten.</li>
+ <li>Els botons ⛶ (enquadrar, també amb <kbd>F</kbd>), ◩ perspectiva, Davant, Planta i Perfil col·loquen la càmera; 📷 guarda la vista com a imatge PNG. <kbd>Esc</kbd> tanca la finestra.</li>
+</ul>
+<h3>🧩 Muntatge de les figures modulars</h3>
+<figure><img src="img/va/montaje.jpg" alt="Muntatge del cub sonobe"><figcaption>Muntatge animat del cub sonobe: els mòduls es dobleguen i volen un a un al seu lloc.</figcaption></figure>
+<p>En el <b>cub sonobe</b>, l'<b>estrela sonobe</b> i l'<b>estrela de 8 puntes</b>, el visor ensenya a doblegar <b>un mòdul</b>. En prémer <b>🧊 Veure en 3D</b> s'obri el mode <b>🧩 Muntatge</b>: primer es dobleguen les pestanyes de tots els mòduls i després cadascun vola al seu lloc. Amb <b>▶ / ⏸</b> el pares i amb la barra avances o retrocedixes; pots girar la vista mentrestant. Els colors mostren com repartir els papers de colors.</p>
+<h3>🖥 Mode classe</h3>
+<figure><img src="img/va/modo_clase.jpg" alt="Mode classe"><figcaption>Mode classe: pantalla completa, lletra gran i botons grans.</figcaption></figure>
+<p>Pensat per a la <b>pissarra digital</b> o el <b>projector</b>: amaga la llista i els menús, agranda el text i els botons i posa la pantalla completa.</p>
+<ul>
+ <li>Tocar el dibuix (o prémer <kbd>→</kbd>, <kbd>Espai</kbd> o <kbd>Av Pàg</kbd>) doblega el pas següent. Funciona amb els comandaments de presentacions.</li>
+ <li>Lliscar el dit cap a la dreta (o <kbd>←</kbd>, <kbd>Re Pàg</kbd>) torna arrere.</li>
+ <li><b>✕ Eixir del mode classe</b> o <kbd>Esc</kbd> tornen a la vista normal.</li>
+</ul>
+<h3>🔈 Llegir en veu alta</h3>
+<p>En activar-lo, el programa llig cada pas en mostrar-lo (també en <i>Tot seguit</i>, que espera que acabe). Usa les veus del sistema en l'idioma triat, així que funciona sense internet si l'ordinador les té instal·lades.</p>
+
+<h2 id="imprimir" class="salto">8. Imprimir, QR i vídeo</h2>
+<figure><img src="img/va/menu_imprimir.jpg" alt="Menú imprimir"><figcaption>El botó «Imprimir / exportar» obri aquest menú.</figcaption></figure>
+<table>
+ <tr><th>Opció</th><th>Què ix</th></tr>
+ <tr><td>📄 Diagrama complet</td><td>Tots els passos numerats, tres per fila, amb la seua explicació i el resultat final.</td></tr>
+ <tr><td>✏️ Fitxa: escriu què cal fer</td><td>Els dibuixos dels passos amb línies en blanc: l'alumne escriu l'explicació. Porta Nom, Curs i Data.</td></tr>
+ <tr><td>✏️ Fitxa: dibuixa com queda</td><td>Un de cada dos dibuixos es canvia per un requadre buit perquè l'alumne dibuixe com queda el paper.</td></tr>
+ <tr><td>🖨 Full per a retallar i doblegar</td><td>Un quadrat de la grandària triada (10, 15 o 18 cm) amb <b>totes les línies</b> de la figura. Es retalla i es doblega per les línies.</td></tr>
+ <tr><td>⬇ Patró de plecs (SVG)</td><td>El dibuix de les línies a grandària real en mil·límetres.</td></tr>
+ <tr><td>⬇ Patró per a làser / CNC (DXF)</td><td>Les mateixes línies en DXF, en mil·límetres, amb capes <b>BORDE</b>, <b>VALLE</b>, <b>MONTE</b> i <b>CORTE</b>. En la làser pots tallar la vora (BORDE) i <b>marcar</b> VALLE i MONTE en cartolina o paper kraft.</td></tr>
+ <tr><td>🎬 Vídeo de l'animació (WebM)</td><td>Un vídeo de la figura completa, pas a pas, amb el títol i el text de cada pas.</td></tr>
+</table>
+<h3>Codi QR</h3>
+<figure><img src="img/va/ficha_qr.jpg" alt="Fitxa amb codi QR"><figcaption>Fitxa per a l'alumne amb el codi QR dalt a la dreta.</figcaption></figure>
+<p>El diagrama, les fitxes i el full porten un <b>codi QR</b> que obri eixa figura animada a la web de Papirolas, en el mòbil o la tauleta. Si no el vols, desmarca <b>«Amb codi QR per a veure-la animada»</b> en el menú. També pots compartir un enllaç directe: <code>Papirolas.html#fig=grulla</code> (i <code>&amp;paso=5</code> per a obrir en un pas).</p>
+<figure><img src="img/va/hoja.jpg" alt="Full amb les línies"><figcaption>Full amb les línies del gat: blau a traços = vall, roig ratlla-punt = muntanya.</figcaption></figure>
+<div class="nota">Les línies del full i del patró es veuen <b>des de la cara amb què es comença</b> a doblegar. Imprimix en la cara que haja de quedar cap amunt en començar.</div>
+<p>Per a imprimir o guardar en PDF s'obri la finestra d'impressió del navegador: tria la impressora o <b>«Guardar com a PDF»</b>. Si ixen els colors clars, activa <b>«Gràfics de fons»</b>.</p>
+<h3>🎬 Vídeo</h3>
+<p>El vídeo es <b>grava en temps real</b>: mentrestant apareix una finestreta amb l'avanç i el botó <b>✕ Cancel·lar</b>. Deixa la pestanya oberta. En acabar es descarrega un arxiu <code>.webm</code> que es pot pujar a Aules o obrir en el navegador i en VLC. Funciona en Chrome, Edge i Firefox.</p>
+
+<h2 id="taller" class="salto">9. Taller lliure i pràctica amb plantilla</h2>
+<p>És un paper virtual que pots doblegar amb el ratolí. Servix per a practicar, per a entendre què passa en cada plec, per a copiar figures amb plantilla i per a <b>crear els teus propis diagrames</b>.</p>
+<h3>Preparar el paper</h3>
+<p>En <b>Paper</b> tria la forma (quadrat, quadrat en rombe, full A4 vertical o horitzontal, o tira 1 × 4) i quina cara queda cap amunt. Prem <b>🆕 Paper nou</b> per a començar.</p>
+<h3>📋 Practicar amb plantilla</h3>
+<figure><img src="img/va/plantilla.jpg" alt="Practicar amb plantilla"><figcaption>Pràctica amb plantilla: el programa diu quin plec toca, marca els punts guia en taronja i comprova el resultat.</figcaption></figure>
+<p>Tria una figura en <b>Practicar amb plantilla</b> (base estel, menjacocos, tulipa, cub sonobe, estrela de 8 puntes, flor de lotus o pingüí) i prem <b>▶ Començar</b>. Dalt apareix el pas i el tipus de plec que toca. Fes el plec en el paper virtual: els <b>punts taronja</b> marquen on comença i acaba la línia. Després de cada plec el programa <b>comprova si coincidix</b>: si està bé, passa al següent; si no, prem <b>↶ Desfer</b> i prova una altra vegada. <b>💡 Pista</b> dibuixa el plec (també apareix sola després de dues errades). Donar la volta i girar el model ho fa el programa. En acabar, la figura es marca com a aconseguida.</p>
+<h3>Doblegar «punt sobre punt»</h3>
+<figure><img src="img/va/taller_pp.jpg" alt="Mode punt sobre punt"><figcaption>Punt sobre punt: la part blava és la que es mourà.</figcaption></figure>
+<div class="paso"><b>1</b><div>Prem el <b>punt que vols moure</b> (per exemple, una cantonada).</div></div>
+<div class="paso"><b>2</b><div>Mou el ratolí: veuràs en blau la part que es doblegarà i la línia de plec.</div></div>
+<div class="paso"><b>3</b><div>Prem <b>on ha d'arribar</b> el punt. El paper es doblega.</div></div>
+<p>La línia de plec que calcula el programa és la <b>mediatriu</b> del segment que unix els dos punts.</p>
+<h3>Doblegar per una «línia per 2 punts»</h3>
+<figure><img src="img/va/taller_2p.jpg" alt="Mode línia per dos punts"><figcaption>Línia per 2 punts: després de marcar la línia, es tria el costat que es mou.</figcaption></figure>
+<div class="paso"><b>1</b><div>Prem el <b>primer punt</b> de la línia de plec.</div></div>
+<div class="paso"><b>2</b><div>Prem el <b>segon punt</b>.</div></div>
+<div class="paso"><b>3</b><div>Passa el ratolí per un costat (s'il·lumina) i <b>prem la part que es mou</b>.</div></div>
+<h3>Punts «imantats»</h3>
+<p>Els <b>punts blaus</b> són cantonades, punts mitjans de les vores i extrems de les marques. En acostar-t'hi, el cursor s'hi enganxa. Amb <b>Terços, quarts i creus de marques</b> apareixen punts morats en els terços i quarts de cada vora i on es creuen les marques. Per a prémer en qualsevol altre lloc, mantín premuda <kbd>Maj</kbd>. Amb el dit, els punts s'imanten des de més lluny.</p>
+<h3>Tipus de plec i capes</h3>
+<table>
+ <tr><th>Opció</th><th>Què fa</th></tr>
+ <tr><td>Vall</td><td>Doblega el paper cap a tu (queda damunt).</td></tr>
+ <tr><td>Muntanya</td><td>Doblega el paper cap arrere (queda davall).</td></tr>
+ <tr><td>Marcar i desplegar</td><td>Doblega, deixa la marca i torna a obrir.</td></tr>
+ <tr><td>Invertit interior</td><td>Fica la punta cap a dins, entre les capes.</td></tr>
+ <tr><td>Invertit exterior</td><td>Doblega la punta per fora, embolicant les capes.</td></tr>
+ <tr><td>✂ Tallar</td><td>Elimina la part triada (com amb tisores).</td></tr>
+ <tr><td>Capes: Totes / Només la de damunt</td><td>Doblega totes les capes d'eixa zona o només la més alta (per exemple, una solapa).</td></tr>
+</table>
+<h3>Moure el model, historial i decorar</h3>
+<figure><img src="img/va/taller_extra.jpg" alt="Taller amb adorns i punts extra"><figcaption>Taller amb punts de terços i quarts, una marca i dos ulls.</figcaption></figure>
+<ul>
+ <li><b>↔ Donar la volta</b> gira el model com una truita. <b>⟲ 45°</b> i <b>⟳ 45°</b> el giren sobre la taula.</li>
+ <li><b>↶ Desfer</b> i <b>↷ Refer</b> lleven o repetixen l'últim plec. <kbd>Esc</kbd> o el botó dret cancel·len una línia a mitges.</li>
+ <li><b>👁 Ull</b>, <b>● Nas</b> o <b>／ Línia</b> posen adorns que es mouen amb el paper; <b>🧽 Esborrar</b> els lleva.</li>
+</ul>
+<h3>La meua seqüència de passos: crear els teus diagrames</h3>
+<p>Cada plec s'apunta en <b>La meua seqüència de passos</b>. Pots escriure l'explicació de cada pas, canviar-lo d'ordre amb <b>▲ ▼</b> o esborrar-lo amb <b>✕</b> (el programa torna a doblegar-ho tot). <b>▶ Veure al visor</b>, <b>🧊 3D</b> i <b>🖨 Imprimir / exportar</b> funcionen igual que amb les figures del programa. <b>💾 Guardar</b> descarrega un arxiu <code>.papiro.json</code> i <b>📂 Obrir</b> el carrega un altre dia.</p>
+
+<h2 id="enlaces">10. Enllaços</h2>
+<p>La pestanya <b>🔗 Enllaços</b> reunix webs per a continuar aprenent: les que va proposar el professor (Jo Nakashima i OrigamiArt.Us), diagrames i bases, cerca de figures i autors, i història, museus i recursos per a classe. S'obrin en una pestanya nova i necessiten internet.</p>
+<div class="nota"><b>Respecta els autors.</b> Les figures tradicionals són de tots; els dissenys d'autor pertanyen al seu creador. Quan en doblegues un, digues de qui és («disseny de …») i no copies els seus diagrames sense permís.</div>
+
+<h2 id="simbolos" class="salto">11. Els símbols dels diagrames</h2>
+<table>
+ <tr><th>Símbol</th><th>Nom</th><th>Significat</th></tr>
+ <tr><td><svg class="sim" viewBox="0 0 46 10"><line x1="1" y1="5" x2="45" y2="5" stroke="#1d6fb8" stroke-width="2.5" stroke-dasharray="6 4"/></svg></td><td>Línia de vall</td><td>Es doblega cap a tu. Fletxa de punta plena.</td></tr>
+ <tr><td><svg class="sim" viewBox="0 0 46 10"><line x1="1" y1="5" x2="45" y2="5" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 3 2 3"/></svg></td><td>Línia de muntanya</td><td>Es doblega cap arrere. Fletxa de punta buida.</td></tr>
+ <tr><td><svg class="sim" viewBox="0 0 46 10"><line x1="1" y1="5" x2="45" y2="5" stroke="#999" stroke-width="1.5" stroke-dasharray="4 3"/></svg></td><td>Marca</td><td>Plec fet abans i desplegat; servix de referència.</td></tr>
+ <tr><td style="font-size:22px">⇄</td><td>Fletxa d'anada i tornada</td><td>Marcar i desplegar.</td></tr>
+ <tr><td style="font-size:22px;color:#2f6f73">⟲</td><td>Donar la volta</td><td>Girar el model per a veure l'altra cara.</td></tr>
+ <tr><td style="font-size:22px;color:#2f6f73">⟳</td><td>Girar</td><td>Rotar el model sobre la taula (s'indiquen els graus).</td></tr>
+ <tr><td style="font-size:22px">✂</td><td>Tallar</td><td>Tallar per la línia contínua.</td></tr>
+</table>
+<p>En el programa, les línies de vall són blaves i les de muntanya roges. En els llibres solen ser negres: es diferencien pel tipus de traç.</p>
+
+<h2 id="clase">12. Propostes per a classe</h2>
+<ul>
+ <li><b>Primer dia:</b> llegir «Aprendre», veure les animacions de vall i muntanya i fer el <i>quadrat a partir d'un A4</i> i la <i>cara de gos</i>.</li>
+ <li><b>Seguir instruccions:</b> imprimir el diagrama del <i>got</i> o del <i>menjacocos</i> i fer-lo sense ordinador; qui s'encalle escaneja el QR i el veu animat.</li>
+ <li><b>Practicar amb plantilla:</b> cada alumne copia el <i>menjacocos</i> o la <i>tulipa</i> al Taller i el programa el corregix plec a plec.</li>
+ <li><b>Matemàtiques:</b> fer les quatre activitats d'«Aprendre» amb paper real, respondre les preguntes i comprovar la solució.</li>
+ <li><b>Modulars en equip:</b> cada alumne doblega un mòdul sonobe i entre sis munten el cub seguint el muntatge en 3D; amb dotze, l'estrela.</li>
+ <li><b>Comparar:</b> amb «📷 Compara el teu paper», l'alumne fotografia el seu paper i el compara amb el dibuix superposat.</li>
+ <li><b>Fitxes:</b> la «fitxa: escriu què cal fer» per a redactar instruccions amb el vocabulari dels plecs.</li>
+ <li><b>Full amb línies i làser:</b> exportar el DXF de la base ocell, marcar les línies en cartolina amb la làser i doblegar la grua.</li>
+ <li><b>Crear i explicar:</b> cada alumne inventa una figura al Taller lliure, escriu els passos, la imprimix o en grava el vídeo i un company intenta fer-la.</li>
+</ul>
+
+<h2 id="teclas">13. Dreceres de teclat</h2>
+<table>
+ <tr><th>On</th><th>Tecla</th><th>Acció</th></tr>
+ <tr><td rowspan="5">Figures</td><td><kbd>→</kbd>, <kbd>Espai</kbd> o <kbd>Av Pàg</kbd></td><td>Doblegar / pas següent</td></tr>
+ <tr><td><kbd>←</kbd> o <kbd>Re Pàg</kbd></td><td>Pas anterior</td></tr>
+ <tr><td><kbd>Inici</kbd></td><td>Tornar al principi</td></tr>
+ <tr><td><kbd>/</kbd></td><td>Anar al cercador (<kbd>Retorn</kbd> obri la primera figura)</td></tr>
+ <tr><td><kbd>Esc</kbd></td><td>Eixir del mode classe / tancar el 3D</td></tr>
+ <tr><td rowspan="4">Taller</td><td><kbd>Esc</kbd></td><td>Cancel·lar la línia</td></tr>
+ <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Desfer</td></tr>
+ <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Refer</td></tr>
+ <tr><td><kbd>Maj</kbd> (mantindre)</td><td>Prémer sense imant</td></tr>
+</table>
+
+<h2 id="problemas">14. Problemes freqüents i limitacions</h2>
+<table>
+ <tr><th>Problema</th><th>Solució</th></tr>
+ <tr><td>En obrir <code>Papirolas.html</code> ix la pàgina sense estils o en blanc.</td><td>Falten les carpetes <code>css</code> o <code>js</code> al costat de l'arxiu. Descarrega la carpeta completa.</td></tr>
+ <tr><td>No apareix el botó 📲 Instal·lar.</td><td>Només ix en obrir el programa des de la web (https), no amb doble clic, i si el navegador ho permet (Chrome, Edge, Android). En iPhone: Compartir → «Afegir a la pantalla d'inici».</td></tr>
+ <tr><td>La càmera no s'obri en «Compara el teu paper».</td><td>La càmera en directe només funciona des de la web i cal donar permís. Usa <b>🖼 Triar foto</b>.</td></tr>
+ <tr><td>El vídeo no es grava o ix buit.</td><td>Usa Chrome, Edge o Firefox i deixa la pestanya oberta i visible mentre es grava.</td></tr>
+ <tr><td>En la plantilla diu que el plec no coincidix i crec que està bé.</td><td>Comprova el tipus de plec i les capes, desfés i usa els punts taronja o la 💡 Pista.</td></tr>
+ <tr><td>Al taller ix «Aquest plec no mou cap tros de paper».</td><td>La línia no talla el paper o has triat un costat buit. Prova amb altres punts o l'altre costat.</td></tr>
+ <tr><td>«Llegir en veu alta» no sona.</td><td>El sistema no té veus instal·lades en eixe idioma, o el volum està baix. Prova en Chrome o Edge.</td></tr>
+ <tr><td>El mode classe no es posa en pantalla completa.</td><td>Alguns navegadors ho bloquegen; prem <kbd>F11</kbd>.</td></tr>
+ <tr><td>En imprimir ixen els colors molt clars.</td><td>En les opcions d'impressió activa «Gràfics de fons».</td></tr>
+</table>
+<div class="aviso"><b>Limitacions:</b> el simulador treballa amb el paper <b>pla</b>, com en els diagrames. Els plecs aixafat i pètal es mostren com una transició entre l'abans i el després. Al Taller lliure no es poden fer aixafats, pètals ni enfonsats, i la pràctica amb plantilla només inclou figures que s'hi poden doblegar. La vista 3D de figura oberta i el muntatge de modulars són models aproximats. Papirolas és un programa en desenvolupament i s'entrega «tal com està».</div>
+
+</main>
+</body>
+</html>

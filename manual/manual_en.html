@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Papirolas manual</title>
+<style>
+:root{--acc:#1f6fd1;--acc2:#1f6fd1;--head:#1d2733;--line:#d5d9df;--muted:#646c78}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#1f2329;background:#eceef1;line-height:1.55}
+.portada{background:var(--head);color:#fff;padding:34px 40px 28px}
+.portada h1{margin:0;font-size:34px}.portada p{margin:6px 0 0;opacity:.85;font-size:17px}
+.portada .acciones{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+.portada a{color:#fff;background:#ffffff1f;border:1px solid #ffffff44;border-radius:8px;padding:6px 12px;text-decoration:none;font-size:14px}
+main{max-width:920px;margin:0 auto;padding:10px 28px 50px;background:#fff;min-height:100vh}
+h2{color:var(--head);border-bottom:3px solid var(--acc);padding-bottom:4px;margin:34px 0 12px;font-size:24px}
+h3{color:var(--acc2);margin:22px 0 8px;font-size:18px}
+p,li{font-size:15.5px}
+figure{margin:14px 0 18px}
+figure img{width:100%;border:1px solid var(--line);border-radius:10px;display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:5px;text-align:center}
+.indice{background:#f6f1e7;border:1px solid var(--line);border-radius:10px;padding:10px 18px;margin-top:18px}
+.indice ol{margin:6px 0;padding-left:22px}.indice a{color:var(--acc2);text-decoration:none}
+.nota{background:#eaf3f3;border:1px solid #c9e0e0;border-radius:10px;padding:10px 14px;margin:12px 0}
+.aviso{background:#fff6dc;border:1px solid #efdca6;border-radius:10px;padding:10px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;margin:10px 0;font-size:14.5px}
+th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+th{background:#f1ece2}
+kbd{background:#fff;border:1px solid #bbb;border-bottom-width:2px;border-radius:4px;padding:0 5px;font-size:13px}
+.sim{display:inline-block;width:46px;vertical-align:middle}
+.paso{display:flex;gap:10px;margin:6px 0}.idiomas{margin-top:10px;font-size:13px;opacity:.9}.idiomas a{padding:3px 9px!important}
+.paso>b{background:var(--acc2);color:#fff;border-radius:50%;width:24px;height:24px;flex:none;text-align:center;font-size:13px;line-height:24px}
+@media print{
+ body{background:#fff}
+ .portada{-webkit-print-color-adjust:exact;print-color-adjust:exact;padding:24px 28px}
+ .portada .acciones{display:none}
+ main{padding:0 6px;max-width:none}
+ h2{break-after:avoid;page-break-after:avoid}
+ h3{break-after:avoid}
+ figure,table,.nota,.aviso{break-inside:avoid;page-break-inside:avoid}
+ .salto{break-before:page;page-break-before:always}
+ @page{size:A4;margin:14mm 14mm 16mm}
+}
+</style>
+</head>
+<body>
+<div class="portada">
+ <p style="font-size:13px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;font-weight:600;margin:0">By Eloi A.A. · Origami</p>
+ <h1>📘 Papirolas manual <span style="font-size:16px;opacity:.7">v4.0</span></h1>
+ <p>A program to learn origami and fold models, step by step</p>
+ <div class="acciones"><a href="../Papirolas.html">▶ Open the program</a><a href="../index.html">⌂ Home page</a><a href="manual_en.pdf">⬇ Manual as PDF</a></div>
+ <div class="acciones idiomas"><a href="manual.html">Castellano</a><a href="manual_va.html">Valencià</a><a href="manual_en.html">English</a></div>
+</div>
+<main>
+
+<div class="indice"><b>Contents</b>
+<ol>
+ <li><a href="#que">What Papirolas is</a></li>
+ <li><a href="#abrir">Opening and installing it</a></li>
+ <li><a href="#pantalla">The screen and languages</a></li>
+ <li><a href="#aprender">Learn and maths activities</a></li>
+ <li><a href="#figuras">Models step by step</a></li>
+ <li><a href="#ayudas">Search, progress, size and comparing your paper</a></li>
+ <li><a href="#extras">3D view, modular assembly, classroom mode and voice</a></li>
+ <li><a href="#imprimir">Printing, QR codes and video</a></li>
+ <li><a href="#taller">Free workshop and template practice</a></li>
+ <li><a href="#enlaces">Links</a></li>
+ <li><a href="#simbolos">Diagram symbols</a></li>
+ <li><a href="#clase">Classroom ideas</a></li>
+ <li><a href="#teclas">Keyboard shortcuts</a></li>
+ <li><a href="#problemas">Common problems and limitations</a></li>
+</ol></div>
+
+<h2 id="que">1. What Papirolas is</h2>
+<p>Papirolas is a program to <b>learn origami</b> and to <b>help you make models</b>. It teaches you the folds and symbols, guides you model by model with animations, checks your folds on a virtual sheet of paper and includes maths activities.</p>
+<p>The idea is to use it <b>with real paper in your hands</b>: you look at the step on the screen, watch it fold and then do it yourself.</p>
+
+<h2 id="abrir">2. Opening and installing it</h2>
+<ul>
+ <li><b>Online:</b> go to the program's website (GitHub Pages).</li>
+ <li><b>Offline:</b> download the program folder and double-click <code>Papirolas.html</code> to open it in Chrome, Edge or Firefox (<code>index.html</code> is the home page). Nothing needs to be installed.</li>
+ <li><b>📲 Install as an app:</b> from the website, press the <b>📲 Install</b> button in the bar (or the browser's install icon). Papirolas stays on your computer, tablet or phone with its own icon and works offline.</li>
+</ul>
+<div class="nota">Keep all the folders (<code>css</code>, <code>js</code>, <code>img</code>, <code>manual</code>) together with the file <code>Papirolas.html</code>. If you move only that file, the program will not work.</div>
+
+<h2 id="pantalla">3. The screen and languages</h2>
+<p>At the top is the dark bar with the program name, the tabs, the paper colours, the language selector, the 🌓 light / dark mode button and, if it can be installed, 📲 Install. The ⌂ button goes to the home page.</p>
+<table>
+ <tr><th>Tab</th><th>What it is for</th></tr>
+ <tr><td>📘 Learn</td><td>Theory: paper, tips, symbols, animated folds, bases and maths activities.</td></tr>
+ <tr><td>🦢 Models</td><td>Guided models with animation, which you can search, print, view in 3D or record as a video.</td></tr>
+ <tr><td>✋ Free workshop</td><td>A virtual sheet of paper to fold with the mouse, practise models with a template and create your own diagrams.</td></tr>
+ <tr><td>🔗 Links</td><td>Recommended origami websites and the note about designed models.</td></tr>
+ <tr><td>❓ Help</td><td>A quick summary of how to use it, inside the program.</td></tr>
+</table>
+<p><b>Paper</b> and <b>Back</b> change the colours of the two sides throughout the program. Use the same colours as your real paper to make comparing easier. The program remembers the colours for next time.</p>
+<p><b>Language (ES / VA / EN):</b> switches the whole program to Spanish, Valencian or English, including the model steps and the voice. The first time, the browser's language is used; after that, the one you choose. This manual is also available in <a href="manual.html">Spanish</a> and <a href="manual_va.html">Valencian</a>.</p>
+
+<h2 id="aprender">4. Learn and maths activities</h2>
+<figure><img src="img/en/aprender.jpg" alt="Learn tab"><figcaption>Learn tab: theory and tips.</figcaption></figure>
+<p>It is a page to read from top to bottom. It contains:</p>
+<ul>
+ <li><b>What origami is</b> and what it is good for.</li>
+ <li><b>Paper and golden rules:</b> which paper to use, why you need a square, how to crease a fold well.</li>
+ <li><b>Diagram symbols:</b> the same ones used in books all over the world.</li>
+ <li><b>Animated basic folds:</b> click each drawing to see it move.</li>
+ <li><b>Other folds</b> (squash, petal, rabbit ear, sink) and the <b>traditional bases</b>.</li>
+ <li><b>Maths with paper:</b> angles, symmetry, perpendicular bisector and the √2 ratio of A4 paper.</li>
+</ul>
+<figure><img src="img/en/demos.jpg" alt="Animated basic folds"><figcaption>Basic folds: press “▶ Watch” to animate each one.</figcaption></figure>
+<h3>📐 Maths activities</h3>
+<p>At the end of the page there are four activities. Each one has an animation (click the drawing), an explanation, a <b>question</b> to think about and the hidden <b>solution</b> (“Show the solution”):</p>
+<ul>
+ <li><b>Dividing into thirds without a ruler (Haga's theorem):</b> by bringing a corner to the midpoint of the opposite edge, the paper is marked exactly at 2/3 (red dot). It is proved with Pythagoras.</li>
+ <li><b>A 60° angle and an equilateral triangle</b> with a single fold.</li>
+ <li><b>Fractions and areas:</b> every time you bring the corners to the centre, the area halves.</li>
+ <li><b>The √2 ratio of A4 paper:</b> why an A4 folded in half keeps the same shape.</li>
+</ul>
+<figure><img src="img/en/mates.jpg" alt="Maths activities"><figcaption>Maths activities: animation, question and solution.</figcaption></figure>
+
+<h2 id="figuras" class="salto">5. Models step by step</h2>
+<figure><img src="img/en/figuras.jpg" alt="Model player"><figcaption>Model player: search and list on the left, current step in the centre and controls below.</figcaption></figure>
+<h3>Choosing a model</h3>
+<p>On the left is the list, grouped into <i>Preparing the paper</i>, <i>Bases</i>, <i>Easy models</i>, <i>Classics</i>, <i>Advanced models</i> and <i>Modular and 3D</i>. The stars show the difficulty (★ easy, ★★ a bit harder, ★★★ hard); next to them you see the steps, the approximate minutes and, if several are needed, the number of sheets. Next to the title you see who designed the model (“Design: traditional” or the designer's name).</p>
+<p>At the end of the list is the group <b>“Designs by Jo Nakashima (on his website)”</b>: his 18 diagrams, with name and level, which open on his official site (<i>jonakashima.com.br</i>). They are not copied into the program because they are his designs.</p>
+<table>
+ <tr><th>Model</th><th>Level</th><th>Paper</th><th>What you learn</th></tr>
+ <tr><td>Square from an A4 sheet</td><td>★</td><td>A4 sheet</td><td>Getting a perfect square</td></tr>
+ <tr><td>Kite base</td><td>★</td><td>Square</td><td>Bringing edges to a line</td></tr>
+ <tr><td>Cup</td><td>★</td><td>Square</td><td>Folding only the front layer</td></tr>
+ <tr><td>Hat</td><td>★</td><td>A4 sheet</td><td>Corners to the centre, strips</td></tr>
+ <tr><td>Dart plane</td><td>★★</td><td>A4 sheet</td><td>Mountain fold and symmetry</td></tr>
+ <tr><td>Glider plane</td><td>★★</td><td>A4 sheet</td><td>Blunt locked nose and wide wings</td></tr>
+ <tr><td>Fortune teller</td><td>★★</td><td>Square</td><td>Corners to the centre, twice</td></tr>
+ <tr><td>Dog face</td><td>★</td><td>Square</td><td>Slanted folds</td></tr>
+ <tr><td>Cat face</td><td>★★</td><td>Square</td><td>Flaps and ears</td></tr>
+ <tr><td>Tulip</td><td>★</td><td>Square</td><td>Folds from a point</td></tr>
+ <tr><td>Fish</td><td>★★</td><td>Square</td><td>Comparing it with the cat</td></tr>
+ <tr><td>Sailing boat</td><td>★</td><td>Square</td><td>Parallel folds and mountain</td></tr>
+ <tr><td>Penguin</td><td>★★</td><td>Square</td><td>Slanted folds and inside reverse</td></tr>
+ <tr><td>Swan</td><td>★★★</td><td>Square</td><td>Kite base and outside reverse</td></tr>
+ <tr><td>Heart</td><td>★★</td><td>Square</td><td>Midlines and small corners</td></tr>
+ <tr><td>Preliminary base</td><td>★★</td><td>Square</td><td>Collapsing the paper along the creases (squash)</td></tr>
+ <tr><td>Bird base</td><td>★★★</td><td>Square</td><td>Petal fold</td></tr>
+ <tr><td>Crane</td><td>★★★</td><td>Square</td><td>Petal, inside reverse folds; the classic model</td></tr>
+ <tr><td>Flapping bird</td><td>★★★</td><td>Square</td><td>Bird base without narrowing; an action model</td></tr>
+ <tr><td>House</td><td>★★</td><td>Square</td><td>Squash fold (the roof)</td></tr>
+ <tr><td>Pajarita</td><td>★★★</td><td>Square</td><td>Corners to the centre and windmill base; the symbol of Spanish origami</td></tr>
+ <tr><td>Boat</td><td>★★</td><td>A4 sheet</td><td>From the hat to the diamond, twice (squashes)</td></tr>
+ <tr><td>Lotus flower</td><td>★★</td><td>Square</td><td>Corners to the centre four times and pulling out the petals</td></tr>
+ <tr><td>Pinwheel</td><td>★★</td><td>Square</td><td>Windmill base</td></tr>
+ <tr><td>Masu box</td><td>★★</td><td>Square</td><td>Corners to the centre and walls in 3D (view in 3D)</td></tr>
+ <tr><td>Ninja star</td><td>★★★</td><td>Two squares</td><td>A modular model of two mirror-image pieces</td></tr>
+ <tr><td>Sonobe cube</td><td>★★</td><td>6 squares</td><td>The Sonobe unit and assembling a cube (3D assembly)</td></tr>
+ <tr><td>Sonobe star</td><td>★★★</td><td>12 squares</td><td>Stellated octahedron from 12 units (3D assembly)</td></tr>
+ <tr><td>8-pointed star</td><td>★★</td><td>8 squares</td><td>Triangular units fitted into a ring (3D assembly)</td></tr>
+ <tr><td>Star box</td><td>★★★</td><td>Square</td><td>Frog base and opening the box</td></tr>
+ <tr><td>Frog base</td><td>★★★</td><td>Square</td><td>Four squash folds and four petal folds</td></tr>
+ <tr><td>Lily</td><td>★★★</td><td>Square</td><td>Frog base, narrowing and curling petals (view in 3D)</td></tr>
+ <tr><td>Frog</td><td>★★★</td><td>Square</td><td>Frog base and reverse folds for the legs</td></tr>
+</table>
+<div class="nota">In the boat, the masu box, the boxes and the stars, the last move is done in 3D (opening, raising walls, tucking points into pockets): the program explains it in text and, where it can, with the 3D view. The Sonobe unit was designed by Mitsunobu Sonobe; the other models in the program are traditional.</div>
+<figure><img src="img/en/grulla.jpg" alt="Crane, petal fold"><figcaption>Crane: the petal fold is shown as a transition between before and after.</figcaption></figure>
+<h3>Following the steps</h3>
+<p>Each step shows the paper as it is now, the <b>fold line</b> and an <b>arrow</b> showing where the paper moves. Below is the written explanation and, sometimes, a 💡 tip.</p>
+<div class="paso"><b>1</b><div>Read the step and look at the drawing.</div></div>
+<div class="paso"><b>2</b><div>Press <b>▶ Fold</b>: you will see the fold move and the program goes on to the next step.</div></div>
+<div class="paso"><b>3</b><div>Make the same fold with your paper and compare it with the new drawing.</div></div>
+<p>Other controls:</p>
+<ul>
+ <li><b>◀ Back</b> goes back one step and <b>⏮</b> goes back to the start.</li>
+ <li><b>⏵⏵ Play all</b> plays the whole model; press <b>⏸ Stop</b> to stop it.</li>
+ <li><b>Speed</b> makes the animation slower (left) or faster (right).</li>
+ <li>The <b>little bars</b> underneath take you straight to any step.</li>
+ <li><b>Auto zoom:</b> when on, the drawing gets bigger as the model gets smaller.</li>
+ <li><b>Show creases:</b> shows or hides the thin lines of creased and unfolded folds.</li>
+</ul>
+<figure><img src="img/en/terminado.jpg" alt="Finished model"><figcaption>At the end you see the finished model, the last instruction and the “☆ I did it!” button.</figcaption></figure>
+<h3>Continue in the workshop</h3>
+<p><b>✋ Continue in the workshop</b> sends the paper, exactly as it is at the current step, to the <i>Free workshop</i>. That way you can finish the model on your own or invent a variation.</p>
+
+<h2 id="ayudas" class="salto">6. Search, progress, size and comparing your paper</h2>
+<h3>🔍 Search and filter</h3>
+<figure><img src="img/en/filtros.jpg" alt="Search and filters"><figcaption>Search: typing “flower” leaves the tulip, the lotus flower and the lily.</figcaption></figure>
+<p>Type a word in the search box (the name, “flower”, “animal”, “box”, “plane”...) and the list shrinks instantly. Below it you can filter by <b>level</b>, by the <b>base</b> the model starts from, by approximate <b>time</b> and by <b>number of sheets</b>. <b>✕ Clear filters</b> brings back the full list. The <kbd>/</kbd> key jumps to the search box and <kbd>Enter</kbd> opens the first model found.</p>
+<h3>🏆 My finished models</h3>
+<p>When you can make a model, tick it with the <b>✓</b> circle in the list or with <b>☆ I did it!</b> at the last step. The three bars show how many you have of each level (🏅 when you complete one) and <b>“Only the ones I still need”</b> hides the finished ones. It is saved in this browser; clicking the progress bar lets you start again.</p>
+<h3>📏 Size calculator</h3>
+<figure><img src="img/en/tamano.jpg" alt="Size calculator"><figcaption>With a 15 cm sheet, the crane measures about 6.6 × 12.6 cm.</figcaption></figure>
+<p>The <b>📏 Size</b> button tells you how big the model will be with your paper (7.5, 15 or 20 cm origami paper, a square cut from an A4 or A3, A5, A4, A3 or newspaper sheets, or another size) and, the other way round, which paper you need for the model to be the size you want. For models that end up in 3D (masu box, cup) it gives the base and the height.</p>
+<h3>📷 Compare your paper</h3>
+<figure><img src="img/en/foto.jpg" alt="Compare your paper"><figcaption>The photo of the paper next to the drawing of the step, with the drawing overlaid.</figcaption></figure>
+<p>Put your paper on the table facing the same way as the drawing and press <b>📷 Compare your paper</b>. With <b>📷 Camera</b> and <b>📸 Take photo</b> (from the website) or with <b>🖼 Choose photo</b> (on a phone it opens the camera) you will see your paper next to how the step should look. <b>Overlay the drawing</b> puts it on top, semi-transparent. The ◀ ▶ arrows change step. <b>The photo never leaves the computer</b>: it is not saved or sent anywhere.</p>
+
+<h2 id="extras" class="salto">7. 3D view, modular assembly, classroom mode and voice</h2>
+<h3>🧊 View in 3D</h3>
+<figure><img src="img/en/vista3d.jpg" alt="3D view"><figcaption>3D view of the open cup.</figcaption></figure>
+<ul>
+ <li><b>Open model</b> (cup, plane, hat, fortune teller, boat, masu box and lily): how the model looks when you open it or use it. It is an approximate model.</li>
+ <li><b>Separated layers</b> (any model, including your own from the workshop): the paper layers are pulled apart so you can see how many there are and in what order. <b>Separation</b> moves them apart or together.</li>
+ <li><b>Mouse:</b> left button to rotate, right button to pan and wheel to zoom. <b>Fingers:</b> one rotates; two pan and zoom.</li>
+ <li>The buttons ⛶ (frame, also with <kbd>F</kbd>), ◩ perspective, Front, Top and Side set the camera; 📷 saves the view as a PNG image. <kbd>Esc</kbd> closes the window.</li>
+</ul>
+<h3>🧩 Assembling modular models</h3>
+<figure><img src="img/en/montaje.jpg" alt="Sonobe cube assembly"><figcaption>Animated assembly of the Sonobe cube: the units fold and fly into place one by one.</figcaption></figure>
+<p>For the <b>Sonobe cube</b>, the <b>Sonobe star</b> and the <b>8-pointed star</b>, the player teaches you to fold <b>one unit</b>. Pressing <b>🧊 View in 3D</b> opens <b>🧩 Assembly</b> mode: first the tabs of all the units fold, then each unit flies into place. <b>▶ / ⏸</b> pauses it and the slider moves it forwards or backwards; you can rotate the view at the same time. The colours show how to share out the coloured sheets.</p>
+<h3>🖥 Classroom mode</h3>
+<figure><img src="img/en/modo_clase.jpg" alt="Classroom mode"><figcaption>Classroom mode: full screen, large text and large buttons.</figcaption></figure>
+<p>Designed for the <b>interactive whiteboard</b> or <b>projector</b>: it hides the list and menus, enlarges the text and buttons and goes full screen.</p>
+<ul>
+ <li>Touching the drawing (or pressing <kbd>→</kbd>, <kbd>Space</kbd> or <kbd>Page Down</kbd>) folds the next step. It works with presentation remotes.</li>
+ <li>Swiping right (or <kbd>←</kbd>, <kbd>Page Up</kbd>) goes back.</li>
+ <li><b>✕ Exit classroom mode</b> or <kbd>Esc</kbd> return to the normal view.</li>
+</ul>
+<h3>🔈 Read aloud</h3>
+<p>When on, the program reads each step as it shows it (also in <i>Play all</i>, which waits until it finishes). It uses the system voices in the chosen language, so it works offline if the computer has them installed.</p>
+
+<h2 id="imprimir" class="salto">8. Printing, QR codes and video</h2>
+<figure><img src="img/en/menu_imprimir.jpg" alt="Print menu"><figcaption>The “Print / export” button opens this menu.</figcaption></figure>
+<table>
+ <tr><th>Option</th><th>What you get</th></tr>
+ <tr><td>📄 Full diagram</td><td>All the steps numbered, three per row, with their explanation and the finished model.</td></tr>
+ <tr><td>✏️ Worksheet: write what to do</td><td>The step drawings with blank lines: the student writes the explanation. It has Name, Class and Date.</td></tr>
+ <tr><td>✏️ Worksheet: draw how it looks</td><td>Every other drawing is replaced by an empty box for the student to draw how the paper looks.</td></tr>
+ <tr><td>🖨 Sheet to cut out and fold</td><td>A square of the chosen size (10, 15 or 18 cm) with <b>all the lines</b> of the model. Cut it out and fold along the lines.</td></tr>
+ <tr><td>⬇ Crease pattern (SVG)</td><td>The drawing of the lines at real size in millimetres.</td></tr>
+ <tr><td>⬇ Pattern for laser / CNC (DXF)</td><td>The same lines as DXF, in millimetres, with layers <b>BORDE</b> (edge), <b>VALLE</b> (valley), <b>MONTE</b> (mountain) and <b>CORTE</b> (cut). On a laser cutter you can cut the edge and <b>score</b> the valley and mountain lines on card or kraft paper.</td></tr>
+ <tr><td>🎬 Animation video (WebM)</td><td>A video of the whole model, step by step, with the title and the text of each step.</td></tr>
+</table>
+<h3>QR code</h3>
+<figure><img src="img/en/ficha_qr.jpg" alt="Worksheet with QR code"><figcaption>Student worksheet with the QR code at the top right.</figcaption></figure>
+<p>The diagram, the worksheets and the sheet include a <b>QR code</b> that opens that model animated on the Papirolas website, on a phone or tablet. If you don't want it, untick <b>“With a QR code to watch it animated”</b> in the menu. You can also share a direct link: <code>Papirolas.html#fig=grulla</code> (and <code>&amp;paso=5</code> to open it at a step).</p>
+<figure><img src="img/en/hoja.jpg" alt="Sheet with the lines"><figcaption>Sheet with the lines of the cat: blue dashed = valley, red dash-dot = mountain.</figcaption></figure>
+<div class="nota">The lines on the sheet and pattern are seen <b>from the side you start folding with</b>. Print on the side that will face up at the start.</div>
+<p>To print or save as PDF, the browser's print window opens: choose the printer or <b>“Save as PDF”</b>. If the colours come out pale, turn on <b>“Background graphics”</b>.</p>
+<h3>🎬 Video</h3>
+<p>The video is <b>recorded in real time</b>: meanwhile a small window shows the progress and a <b>✕ Cancel</b> button. Keep the tab open. When it finishes, a <code>.webm</code> file is downloaded that you can upload to Aules or open in the browser or VLC. It works in Chrome, Edge and Firefox.</p>
+
+<h2 id="taller" class="salto">9. Free workshop and template practice</h2>
+<p>It is a virtual sheet of paper you can fold with the mouse. It is for practising, understanding what happens in each fold, copying models with a template and <b>creating your own diagrams</b>.</p>
+<h3>Preparing the paper</h3>
+<p>In <b>Paper</b> choose the shape (square, square as a diamond, A4 portrait or landscape, or a 1 × 4 strip) and which side faces up. Press <b>🆕 New paper</b> to start.</p>
+<h3>📋 Practise with a template</h3>
+<figure><img src="img/en/plantilla.jpg" alt="Template practice"><figcaption>Template practice: the program says which fold comes next, marks the guide points in orange and checks the result.</figcaption></figure>
+<p>Choose a model in <b>Practise with a template</b> (kite base, fortune teller, tulip, Sonobe cube, 8-pointed star, lotus flower or penguin) and press <b>▶ Start</b>. At the top you see the step and the type of fold that comes next. Make the fold on the virtual paper: the <b>orange dots</b> show where the line starts and ends. After each fold the program <b>checks whether it matches</b>: if it is right, it moves on; if not, press <b>↶ Undo</b> and try again. <b>💡 Hint</b> draws the fold (it also appears by itself after two mistakes). Turning over and rotating the model are done by the program. When you finish, the model is marked as done.</p>
+<h3>Folding “point to point”</h3>
+<figure><img src="img/en/taller_pp.jpg" alt="Point to point mode"><figcaption>Point to point: the blue part is the one that will move.</figcaption></figure>
+<div class="paso"><b>1</b><div>Click the <b>point you want to move</b> (for example, a corner).</div></div>
+<div class="paso"><b>2</b><div>Move the mouse: you will see in blue the part that will fold and the fold line.</div></div>
+<div class="paso"><b>3</b><div>Click <b>where the point has to go</b>. The paper folds.</div></div>
+<p>The fold line the program works out is the <b>perpendicular bisector</b> of the segment joining the two points.</p>
+<h3>Folding along a “line through 2 points”</h3>
+<figure><img src="img/en/taller_2p.jpg" alt="Line through two points mode"><figcaption>Line through 2 points: after marking the line, you choose the side that moves.</figcaption></figure>
+<div class="paso"><b>1</b><div>Click the <b>first point</b> of the fold line.</div></div>
+<div class="paso"><b>2</b><div>Click the <b>second point</b>.</div></div>
+<div class="paso"><b>3</b><div>Move the mouse over one side (it lights up) and <b>click the part that moves</b>.</div></div>
+<h3>“Snapping” points</h3>
+<p>The <b>blue dots</b> are corners, edge midpoints and crease ends. When you get close, the cursor snaps to them. With <b>Thirds, quarters and crease crossings</b> purple dots appear at the thirds and quarters of each edge and where creases cross. To click anywhere else, hold <kbd>Shift</kbd>. With a finger, points snap from further away.</p>
+<h3>Fold type and layers</h3>
+<table>
+ <tr><th>Option</th><th>What it does</th></tr>
+ <tr><td>Valley</td><td>Folds the paper towards you (it ends up on top).</td></tr>
+ <tr><td>Mountain</td><td>Folds the paper away from you (it ends up underneath).</td></tr>
+ <tr><td>Fold and unfold</td><td>Folds, leaves the crease and opens again.</td></tr>
+ <tr><td>Inside reverse</td><td>Pushes the point inside, between the layers.</td></tr>
+ <tr><td>Outside reverse</td><td>Folds the point around the outside, wrapping the layers.</td></tr>
+ <tr><td>✂ Cut</td><td>Removes the chosen part (like scissors).</td></tr>
+ <tr><td>Layers: All / Only the top one</td><td>Folds all the layers in that area or only the highest one (for example, a flap).</td></tr>
+</table>
+<h3>Moving the model, history and decorating</h3>
+<figure><img src="img/en/taller_extra.jpg" alt="Workshop with decorations and extra points"><figcaption>Workshop with third and quarter points, a crease and two eyes.</figcaption></figure>
+<ul>
+ <li><b>↔ Turn over</b> flips the model like a pancake. <b>⟲ 45°</b> and <b>⟳ 45°</b> rotate it on the table.</li>
+ <li><b>↶ Undo</b> and <b>↷ Redo</b> remove or repeat the last fold. <kbd>Esc</kbd> or the right button cancel a half-drawn line.</li>
+ <li><b>👁 Eye</b>, <b>● Nose</b> or <b>／ Line</b> add decorations that move with the paper; <b>🧽 Erase</b> removes them.</li>
+</ul>
+<h3>My sequence of steps: creating your diagrams</h3>
+<p>Every fold is added to <b>My sequence of steps</b>. You can write the explanation of each step, change its order with <b>▲ ▼</b> or delete it with <b>✕</b> (the program refolds everything). <b>▶ View in the player</b>, <b>🧊 3D</b> and <b>🖨 Print / export</b> work just as with the program's models. <b>💾 Save</b> downloads a <code>.papiro.json</code> file and <b>📂 Open</b> loads it another day.</p>
+
+<h2 id="enlaces">10. Links</h2>
+<p>The <b>🔗 Links</b> tab gathers websites to keep learning: the ones suggested by the teacher (Jo Nakashima and OrigamiArt.Us), diagrams and bases, finding models and designers, and history, museums and classroom resources. They open in a new tab and need an internet connection.</p>
+<div class="nota"><b>Respect the designers.</b> Traditional models belong to everyone; designed models belong to their creator. When you fold one, say whose it is (“design by …”) and don't copy their diagrams without permission.</div>
+
+<h2 id="simbolos" class="salto">11. Diagram symbols</h2>
+<table>
+ <tr><th>Symbol</th><th>Name</th><th>Meaning</th></tr>
+ <tr><td><svg class="sim" viewBox="0 0 46 10"><line x1="1" y1="5" x2="45" y2="5" stroke="#1d6fb8" stroke-width="2.5" stroke-dasharray="6 4"/></svg></td><td>Valley line</td><td>Fold towards you. Solid arrowhead.</td></tr>
+ <tr><td><svg class="sim" viewBox="0 0 46 10"><line x1="1" y1="5" x2="45" y2="5" stroke="#c0392b" stroke-width="2.5" stroke-dasharray="8 3 2 3"/></svg></td><td>Mountain line</td><td>Fold away from you. Hollow arrowhead.</td></tr>
+ <tr><td><svg class="sim" viewBox="0 0 46 10"><line x1="1" y1="5" x2="45" y2="5" stroke="#999" stroke-width="1.5" stroke-dasharray="4 3"/></svg></td><td>Crease</td><td>A fold made earlier and unfolded; used as a reference.</td></tr>
+ <tr><td style="font-size:22px">⇄</td><td>There-and-back arrow</td><td>Fold and unfold.</td></tr>
+ <tr><td style="font-size:22px;color:#2f6f73">⟲</td><td>Turn over</td><td>Flip the model to see the other side.</td></tr>
+ <tr><td style="font-size:22px;color:#2f6f73">⟳</td><td>Rotate</td><td>Rotate the model on the table (the degrees are shown).</td></tr>
+ <tr><td style="font-size:22px">✂</td><td>Cut</td><td>Cut along the solid line.</td></tr>
+</table>
+<p>In the program, valley lines are blue and mountain lines red. In books they are usually black: they differ by the type of dash.</p>
+
+<h2 id="clase">12. Classroom ideas</h2>
+<ul>
+ <li><b>First day:</b> read “Learn”, watch the valley and mountain animations and make the <i>square from an A4</i> and the <i>dog face</i>.</li>
+ <li><b>Following instructions:</b> print the diagram of the <i>cup</i> or the <i>fortune teller</i> and make it without a computer; anyone who gets stuck scans the QR code to watch it animated.</li>
+ <li><b>Template practice:</b> each student copies the <i>fortune teller</i> or the <i>tulip</i> in the Workshop and the program corrects them fold by fold.</li>
+ <li><b>Maths:</b> do the four activities in “Learn” with real paper, answer the questions and check the solution.</li>
+ <li><b>Team modulars:</b> each student folds one Sonobe unit and six of them assemble the cube following the 3D assembly; with twelve, the star.</li>
+ <li><b>Comparing:</b> with “📷 Compare your paper”, students photograph their paper and compare it with the overlaid drawing.</li>
+ <li><b>Worksheets:</b> the “worksheet: write what to do” for writing instructions with origami vocabulary (great for English class too).</li>
+ <li><b>Sheet with lines and laser:</b> export the DXF of the bird base, score the lines on card with the laser cutter and fold the crane.</li>
+ <li><b>Create and explain:</b> each student invents a model in the Free workshop, writes its steps, prints it or records the video, and a classmate tries to make it.</li>
+</ul>
+
+<h2 id="teclas">13. Keyboard shortcuts</h2>
+<table>
+ <tr><th>Where</th><th>Key</th><th>Action</th></tr>
+ <tr><td rowspan="5">Models</td><td><kbd>→</kbd>, <kbd>Space</kbd> or <kbd>Page Down</kbd></td><td>Fold / next step</td></tr>
+ <tr><td><kbd>←</kbd> or <kbd>Page Up</kbd></td><td>Previous step</td></tr>
+ <tr><td><kbd>Home</kbd></td><td>Back to the start</td></tr>
+ <tr><td><kbd>/</kbd></td><td>Go to the search box (<kbd>Enter</kbd> opens the first model)</td></tr>
+ <tr><td><kbd>Esc</kbd></td><td>Exit classroom mode / close the 3D view</td></tr>
+ <tr><td rowspan="4">Workshop</td><td><kbd>Esc</kbd></td><td>Cancel the line</td></tr>
+ <tr><td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td><td>Undo</td></tr>
+ <tr><td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td><td>Redo</td></tr>
+ <tr><td><kbd>Shift</kbd> (hold)</td><td>Click without snapping</td></tr>
+</table>
+
+<h2 id="problemas">14. Common problems and limitations</h2>
+<table>
+ <tr><th>Problem</th><th>Solution</th></tr>
+ <tr><td>When I open <code>Papirolas.html</code> the page has no styles or is blank.</td><td>The <code>css</code> or <code>js</code> folders are missing next to the file. Download the whole folder.</td></tr>
+ <tr><td>The 📲 Install button doesn't appear.</td><td>It only appears when the program is opened from the website (https), not by double-clicking, and if the browser allows it (Chrome, Edge, Android). On iPhone: Share → “Add to Home Screen”.</td></tr>
+ <tr><td>The camera doesn't open in “Compare your paper”.</td><td>The live camera only works from the website and needs permission. Use <b>🖼 Choose photo</b>.</td></tr>
+ <tr><td>The video doesn't record or comes out empty.</td><td>Use Chrome, Edge or Firefox and keep the tab open and visible while it records.</td></tr>
+ <tr><td>The template says my fold doesn't match, but I think it's right.</td><td>Check the fold type and the layers, undo and use the orange dots or the 💡 Hint.</td></tr>
+ <tr><td>In the workshop I get “That fold doesn't move any paper”.</td><td>The line doesn't cross the paper or you chose an empty side. Try other points or the other side.</td></tr>
+ <tr><td>“Read aloud” makes no sound.</td><td>The system has no voices installed in that language, or the volume is low. Try Chrome or Edge.</td></tr>
+ <tr><td>Classroom mode doesn't go full screen.</td><td>Some browsers block it; press <kbd>F11</kbd>.</td></tr>
+ <tr><td>Colours print very pale.</td><td>Turn on “Background graphics” in the print options.</td></tr>
+</table>
+<div class="aviso"><b>Limitations:</b> the simulator works with <b>flat</b> paper, as in diagrams. Squash and petal folds are shown as a transition between before and after. The Free workshop cannot do squash, petal or sink folds, and template practice only includes models that can be folded there. The “open model” 3D view and the modular assembly are approximate models. Papirolas is a program in development and is provided “as is”.</div>
+
+</main>
+</body>
+</html>

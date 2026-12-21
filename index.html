@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Papirolas — Por Eloi A.A.</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icono/icono-192.png">
 <meta name="description" content="Papiroflexia para clase: teoría y símbolos, figuras paso a paso con animación, taller libre para doblar con el ratón o el dedo y vista 3D. En el navegador y sin internet.">
 <style>
 :root{--fondo:#f4f2ee;--panel:#ffffff;--texto:#23262b;--suave:#626872;--borde:#dedad3;--acento:#005A9C;--acento2:#a8743f;--sombra:0 10px 30px rgba(30,25,15,.10)}
@@ -71,17 +73,22 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
     <article class="prog">
       <figure><img src="img/principal.jpg" alt="Grulla: el pliegue pétalo con su línea y su flecha"></figure>
       <div class="cuerpo">
-        <h2>Papirolas <span class="vers">v3.0</span></h2>
+        <h2>Papirolas <span class="vers">v4.0</span></h2>
         <p>Un libro de papiroflexia que se mueve: cada paso muestra la línea de pliegue y la flecha, y con un clic el papel se dobla delante del alumno.</p>
         <ul>
-          <li>Aprender: el papel, los consejos de oro, los símbolos (valle, monte, marcar, dar la vuelta…), pliegues animados, bases tradicionales y matemáticas con papel</li>
-          <li>26 figuras y bases tradicionales en orden de dificultad: vaso, sombrero, avión, comecocos, casa, barco, pajarita, molinillo, caja masu, estrella ninja, grulla, pájaro que bate las alas, lirio, rana…</li>
+          <li>Aprender: el papel, los consejos de oro, los símbolos (valle, monte, marcar, dar la vuelta…), pliegues animados, bases tradicionales y actividades de matemáticas con pregunta y solución (teorema de Haga, 60°, áreas, √2)</li>
+          <li>En castellano, valenciano e inglés (programa y manual)</li>
+          <li>33 figuras y bases en orden de dificultad: vaso, avión, planeador, comecocos, pingüino, casa, barco, pajarita, flor de loto, caja masu, caja estrella, grulla, lirio, rana… con buscador y filtros</li>
+          <li>Modulares con montaje animado en 3D: cubo sonobe, estrella sonobe de 12 piezas y estrella de 8 puntas</li>
+          <li>Mis figuras conseguidas, calculadora de tamaño y «compara tu papel» con una foto</li>
           <li>Bases preliminar, pájaro, rana y molino, con aplastados y pétalos</li>
           <li>Modo clase para la pizarra digital (pantalla completa, letra grande, avanza tocando) y lectura de los pasos en voz alta</li>
           <li>Vista 3D con Three.js: las capas separadas o la figura abierta; girar, desplazar y acercar</li>
           <li>Taller libre: dobla con el ratón o el dedo (punto sobre punto o por una línea), pliegues valle, monte, invertidos y cortes, puntos de tercios y cuartos, adornos</li>
+          <li>Practica con plantilla: el programa comprueba cada pliegue y da pistas</li>
           <li>Crea tus propios diagramas: explica, reordena y borra pasos, y guárdalos</li>
-          <li>Imprime el diagrama, fichas para el alumnado (escribir o dibujar los pasos) y la hoja con las líneas para recortar y doblar</li>
+          <li>Imprime el diagrama, fichas para el alumnado (con código QR que abre la figura animada) y la hoja con las líneas; graba la animación en vídeo WebM</li>
+          <li>Instalable como aplicación: funciona sin conexión</li>
           <li>Patrón de pliegues en SVG y DXF con capas para marcar en la láser o la CNC</li>
           <li>Enlaces a webs de origami y a los 18 diagramas de Jo Nakashima en su web, con el autor de cada diseño</li>
         </ul>
@@ -89,6 +96,8 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
           <a class="bt prim" href="Papirolas.html">Abrir el programa</a>
           <a class="bt" href="manual/manual.html" target="_blank" rel="noopener">Manual</a>
           <a class="bt" href="manual/manual.pdf" target="_blank" rel="noopener">PDF</a>
+          <a class="bt" href="manual/manual_va.html" target="_blank" rel="noopener">Manual VA</a>
+          <a class="bt" href="manual/manual_en.html" target="_blank" rel="noopener">Manual EN</a>
         </div>
       </div>
     </article>
@@ -115,7 +124,7 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
   <div class="descarga">
     <div>
       <h3 style="margin-bottom:6px">Para usarlo sin internet</h3>
-      <p>Descarga la carpeta completa, descomprímela y abre <b>index.html</b> o directamente <b>Papirolas.html</b>. Copia siempre la carpeta entera: el programa necesita <code>js</code>, <code>css</code> y <code>manual</code>.</p>
+      <p>Descarga la carpeta completa, descomprímela y abre <b>index.html</b> o directamente <b>Papirolas.html</b>. Copia siempre la carpeta entera: el programa necesita <code>js</code>, <code>css</code>, <code>img</code> y <code>manual</code>.</p>
     </div>
     <a class="bt prim" href="https://github.com/eloiaa-hub/Papirolas/archive/refs/heads/main.zip">Descargar (ZIP)</a>
   </div>
@@ -123,7 +132,7 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 
 <footer>
   <div class="envoltura">
-    <span>Programa: EUPL-1.2 · Manual: CC BY-SA 4.0 · Three.js: MIT · Diagramas de Jo Nakashima: © su autor (solo enlazados)</span>
+    <span>Programa: EUPL-1.2 · Manual: CC BY-SA 4.0 · Three.js, qrcode-generator y fix-webm-duration: MIT · Diagramas de Jo Nakashima: © su autor (solo enlazados)</span>
     <span>Parte de <a href="https://eloiaa-hub.github.io/">Eloiaasoft</a> · <a href="https://github.com/eloiaa-hub/Papirolas">Código en GitHub</a></span>
   </div>
 </footer>
